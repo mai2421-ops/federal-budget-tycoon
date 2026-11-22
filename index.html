@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Federal Budget Tycoon</title>
+<meta property="og:title" content="Federal Budget Tycoon">
+<meta property="og:description" content="Balance the federal budget, survive the debt ceiling, deal with the Fed — and keep the American people on your side. Play as President, Congress, a Lobbyist or a Citizen.">
+
+<link rel="icon" id="favi" href="data:,">
+<link rel="apple-touch-icon" id="touchi" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a33;--navy2:#12264a;--navy3:#1b3766;--gold:#e8b53a;--gold2:#ffd36e;--red:#e04a42;--green:#3fbf6b;--blue:#4a8fe7;--ink:#eef3fb;--dim:#9fb0cc;--card:#14284c;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#040a16;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--navy);padding-top:env(safe-area-inset-top)}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+.h{font-family:Oswald,Impact,sans-serif;letter-spacing:.4px;text-transform:uppercase}
+.top{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px 6px;background:#09152b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.stat{background:rgba(255,255,255,.05);border-radius:10px;padding:5px 4px;text-align:center}
+.stat .l{font-size:8.5px;color:var(--dim);letter-spacing:.8px;font-weight:700}
+.stat .v{font-size:13.5px;font-weight:800;white-space:nowrap}
+.bar{height:4px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;transition:width .5s}
+.sub{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:11px;color:var(--dim);background:#09152b}
+main{flex:1;padding-bottom:84px}
+.section{padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+.small{font-size:12px;color:var(--dim)}.tiny{font-size:10.5px;color:var(--dim)}
+.btn{background:var(--gold);color:#1a1300;font-weight:800;border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:0 3px 0 #9c7518}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9c7518}
+.btn[disabled]{background:#34425e;color:#7f8ba3;box-shadow:none}
+.btn.green{background:var(--green);color:#03210f;box-shadow:0 3px 0 #23753f}
+.btn.ghost{background:rgba(255,255,255,.09);color:var(--ink);box-shadow:none}
+.btn.wide{width:100%;padding:15px;font-size:15px}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,.08);color:var(--dim)}
+.pill.g{background:rgba(63,191,107,.18);color:#7fe3a2}.pill.r{background:rgba(224,74,66,.22);color:#ff9a94}.pill.y{background:rgba(232,181,58,.2);color:var(--gold2)}
+.hero{position:relative;height:230px;background-size:cover;background-position:center;border-radius:0 0 20px 20px;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,22,.1) 30%,rgba(4,10,22,.85))}
+.hero .ov{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;gap:10px;align-items:flex-end}
+.bigav{width:86px;height:86px;border-radius:16px;border:3px solid var(--gold);background-size:cover;background-position:center;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.role{font-size:22px;line-height:1.05}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.goal{background:rgba(255,255,255,.05);border-radius:10px;padding:8px;font-size:11.5px}
+.goal b{display:block;font-size:15px;margin-top:2px}
+.decision{background:linear-gradient(160deg,#1f3a6b,#132850);border:1px solid rgba(232,181,58,.4);border-radius:16px;padding:14px;margin:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.decision.crisis{border-color:var(--red);background:linear-gradient(160deg,#5a1a1f,#2a1022)}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.av{width:52px;height:52px;border-radius:50%;background-size:cover;background-position:center top;flex:none;border:2px solid rgba(255,255,255,.25)}
+.q{font-size:15px;line-height:1.42;font-weight:600;margin:6px 0 12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{border-radius:12px;padding:10px;text-align:left;color:#fff;font-weight:800;font-size:13px;background:#2e8b57}
+.choice.no{background:#a8322d}.choice.alt{background:#2b5d9a}.choice.alt2{background:#6a3a7a}
+.choice small{display:block;font-weight:500;font-size:10.5px;opacity:.88;margin-top:3px;line-height:1.3}
+.fx{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.crisis-img{height:110px;border-radius:12px;background-size:cover;background-position:center;margin:-2px 0 10px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:#071122;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:none;color:var(--dim);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;position:relative}
+nav button span{font-size:20px;filter:grayscale(.7)}nav button.on{color:var(--gold2)}nav button.on span{filter:none}
+nav .dot{position:absolute;top:2px;right:26%;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.slider{margin:10px 0 14px}
+.slider .top2{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.slider .amt{font-weight:800}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.ledger{position:sticky;top:76px;z-index:4;background:linear-gradient(#0f2245,#0c1c3a);border:1px solid rgba(232,181,58,.35);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.big{font-size:24px;font-weight:800}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;color:var(--dim)}.kv b{color:var(--ink)}
+.chart{width:100%;height:120px}
+.post{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.post:last-child{border:0}
+.pfp{width:38px;height:38px;border-radius:50%;flex:none;background-size:cover;background-position:center top;display:grid;place-items:center;font-size:18px}
+.post .name{font-weight:700;font-size:13px}.post .handle{color:var(--dim);font-weight:400;font-size:12px}
+.post .txt{font-size:13px;line-height:1.4;margin-top:2px}.post .meta{font-size:11px;color:var(--dim);margin-top:4px}
+.modal{position:fixed;inset:0;background:rgba(2,6,14,.82);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal .box{background:var(--navy2);border:1px solid rgba(232,181,58,.45);border-radius:18px;padding:18px;width:100%;max-width:430px;max-height:90vh;overflow:auto}
+.toast{position:fixed;top:calc(84px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#0e2142;border:1px solid var(--gold);padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}.toast.show{opacity:1}
+.title{position:fixed;inset:0;z-index:50;max-width:480px;margin:0 auto;background:#060d1c center top/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;overflow:auto}
+.title .inner{padding:20px 18px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(4,10,22,.92) 22%,#040a16)}
+.logo{font-family:Oswald;font-size:40px;line-height:.95;text-shadow:0 3px 0 rgba(0,0,0,.45)}.logo em{font-style:normal;color:var(--gold2)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.rolecard{background:rgba(20,40,76,.85);border:2px solid var(--line);border-radius:14px;padding:8px;text-align:left}
+.rolecard.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,181,58,.25)}
+.rolecard .pic{height:92px;border-radius:10px;background-size:cover;background-position:center 20%;margin-bottom:6px}
+.rolecard b{font-family:Oswald;font-size:16px;text-transform:uppercase;display:block}
+.rolecard span{font-size:10.5px;color:var(--dim);line-height:1.3;display:block}
+.datanote{font-size:10px;color:var(--dim);line-height:1.4}
+.meter{height:12px;border-radius:7px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}.meter i{display:block;height:100%}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.cos{display:flex;gap:10px;align-items:flex-end}
+.cosimg{width:92px;height:120px;border-radius:14px;background-size:cover;background-position:center top;flex:none;border:2px solid rgba(232,181,58,.5)}
+.chap{font-size:11px;color:var(--gold2);letter-spacing:1px}
+.choice3{display:grid;gap:8px}
+.choice3 .choice{background:#2b5d9a}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.platbtn{background:rgba(20,40,76,.85);border:2px solid var(--line);border-radius:12px;padding:8px;text-align:left}
+.platbtn.on{border-color:var(--gold)}
+.platbtn b{display:block;font-size:14px}.platbtn span{font-size:10.5px;color:var(--dim)}
+.intro{position:fixed;inset:0;z-index:80;background:#000;display:flex;align-items:center;justify-content:center}
+.intro video{width:100%;height:100%;max-width:480px;object-fit:cover}
+.intro .skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:7px 14px;font-weight:700;font-size:13px}
+.intro .tap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(#0b1a33,#000);color:#fff}
+.intro .tap .logo{font-size:44px;text-align:center}
+.tut-hi{position:relative;outline:3px solid #FFD36E;outline-offset:3px;border-radius:12px;animation:tutp 1.4s ease-in-out infinite}
+@keyframes tutp{0%,100%{box-shadow:0 0 0 4px rgba(255,211,110,.25),0 0 22px rgba(255,211,110,.5)}50%{box-shadow:0 0 0 9px rgba(255,211,110,.1),0 0 34px rgba(255,211,110,.85)}}
+.tut-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(456px,calc(100% - 24px));z-index:70;background:#0e2142;border:1px solid var(--gold);border-radius:16px;padding:12px;display:flex;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.65)}
+body.tut-on #main{padding-bottom:210px}
+.fb .q2{font-weight:700;font-size:14px;margin:12px 0 6px}
+.fb .opts{display:flex;gap:6px;flex-wrap:wrap}
+.fb .opt{flex:1;min-width:44px;padding:9px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#eef3fb;font-weight:700;font-size:14px}
+.fb .opt.on{background:var(--gold);color:#13213a;border-color:var(--gold)}
+.fb textarea{width:100%;box-sizing:border-box;min-height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#eef3fb;padding:9px;font:inherit;font-size:14px}
+.tut-sheet .cosimg{width:62px;height:82px;flex:none;border-radius:10px;background-size:cover;background-position:center top}
+.tut-sheet .tt{font-size:14px;line-height:1.38;color:#eef3fb}
+.tut-sheet .row2{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px}
+.intro .clipav{position:absolute;left:50%;bottom:24%;width:128px;height:128px;margin-left:-64px;border-radius:50%;background-size:cover;background-position:center top;border:4px solid #FFD36E;box-shadow:0 0 30px rgba(255,211,110,.7);opacity:0;transform:scale(.6);animation:clipav .6s ease-out 7.4s forwards}
+@keyframes clipav{to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<div id="app"><div class="top" id="top"></div><div class="sub" id="sub"></div><main id="main"></main><nav id="nav"></nav></div>
+<div class="toast" id="toast"></div><div id="modalRoot"></div><div id="titleRoot"></div>
+<script>
+/* ==========================================================
+   FEDERAL BUDGET TYCOON — v2.1
+   Starting numbers = real FY2026 actuals (Treasury Monthly
+   Treasury Statement / CBO Monthly Budget Review, Nov 2026),
+   Treasury Debt to the Penny (Oct 15 2026), statutory debt
+   limit ($41.1T), FOMC target range 3.75–4.00% (Oct 28 2026).
+   Everything after FY2026 is simulated.
+   v2: Public vs Base meters, results-based approval, chapters,
+   chief-of-staff narrator, cabinet picks, social posts.
+   ========================================================== */
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let IMG={};const CDN='https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/',CLIPURL={ceiling:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/2c323324-5ceb-4217-90d5-48708a8da27b.mp4',win:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/a39e0c28-8df7-4f3f-877b-7a00ae91fd5c.mp4',default:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/83658e56-3df3-41c6-beff-4b18a3a4e545.mp4',balanced:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/a3d8dc6b-6ede-460f-9f11-0229f7725a24.mp4',out:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/33e8b65f-6cdb-4f48-a791-4c9c7f37be5b.mp4',open_president:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/dac094d0-62af-456c-b8c5-caa7aab56283.mp4',open_congress:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/5569f5ce-a062-43e1-9657-009c89877c73.mp4',open_lobbyist:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/baf6f496-44d7-4fb6-98c5-fa1ce1ac2316.mp4',open_citizen:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/ea0ef0ff-23ad-4197-8191-1127acb7e065.mp4'};const A=n=>IMG[n]||'';
+function B(n){const s=n<0?'−':'';n=Math.abs(n);return n>=1000?`${s}$${(n/1000).toFixed(2)}T`:`${s}$${Math.round(n)}B`;}
+const pct=(x,d=1)=>`${x.toFixed(d)}%`;
+
+/* ---------- REAL FY2026 BASELINE ($ billions) ---------- */
+const REAL={
+  rev:{indiv:2846,payroll:1812,corp:381,customs:173,other:191},     // total 5,403
+  out:{ss:1654,medicare:1069,medicaid:723,defense:917,veterans:416,other:1475}, // + net interest 1,142 = 7,396
+  interest:1142, debtTotal:40388, debtPublic:32538, ceiling:41100,
+  gdp:32563, fedRate:3.875, inflation:3.0,
+};
+const REV=[
+  {k:'indiv',n:'Individual Income Tax',e:'🧾',el:.25,ap:-.26,min:-30,max:40},
+  {k:'payroll',n:'Payroll Tax (SS & Medicare)',e:'🏭',el:.15,ap:-.26,min:-30,max:40},
+  {k:'corp',n:'Corporate Income Tax',e:'🏢',el:.45,ap:-.03,min:-40,max:60},
+  {k:'customs',n:'Tariffs & Customs',e:'🚢',el:.55,ap:-.10,min:-50,max:150},
+];
+const OUT=[
+  {k:'ss',n:'Social Security',e:'👵',g:.055,ap:.34},
+  {k:'medicare',n:'Medicare',e:'🏥',g:.06,ap:.28},
+  {k:'medicaid',n:'Medicaid',e:'💊',g:.05,ap:.15},
+  {k:'defense',n:'Defense',e:'🛡️',g:.025,ap:.06},
+  {k:'veterans',n:'Veterans Affairs',e:'🎖️',g:.045,ap:.15},
+  {k:'other',n:'Everything Else (education, roads, science, agencies)',e:'🏛️',g:.03,ap:.07},
+];
+
+/* ---------- ROLES & PLATFORMS ---------- */
+const ROLES={
+  president:{n:'President',img:'p_president',bg:'bg_whitehouse',cap:15,cycle:4,startAp:47,
+    d:'Full budget control. Elected every 4 years, two-term limit.', title:'President of the United States',apName:'Approval',baseName:'Party',cos:'Chief of Staff'},
+  congress:{n:'Congress',img:'p_congress',bg:'bg_capitol',cap:10,cycle:2,startAp:44,
+    d:'Budget Committee chair. Re-election every 2 years — no term limits.', title:'Chair, House Budget Committee',apName:'Approval',baseName:'Party',cos:'Chief of Staff'},
+  lobbyist:{n:'Lobbyist',img:'p_lobbyist',bg:'bg_lincoln',cap:8,cycle:0,startAp:40,
+    d:'No elections. Keep your clients paid AND the public from turning on you.', title:'K Street Lobbyist',apName:'Public Trust',baseName:'Clients',cos:'Senior Partner'},
+  citizen:{n:'Citizen',img:'p_citizen',bg:'bg_capitol',cap:5,cycle:2,startAp:32,
+    d:'Start a movement. Build support, then run for Congress — and beyond.', title:'Citizen Activist',apName:'Public Support',baseName:'Movement',cos:'Lead Organizer'},
+};
+/* w = how much the base likes a +1 point move on each lever */
+const PLATFORMS={
+  eagle:{n:'Eagle Party',e:'🦅',d:'Lower taxes, smaller government, strong defense.',
+    w:{indiv:-1,payroll:-.5,corp:-.8,customs:.3,ss:-.15,medicare:-.15,medicaid:-.7,defense:1,veterans:.6,other:-1}},
+  torch:{n:'Torch Party',e:'🔥',d:'Protect benefits, tax the wealthy, invest at home.',
+    w:{indiv:.3,payroll:0,corp:1,customs:-.4,ss:1,medicare:1,medicaid:.9,defense:-.6,veterans:.4,other:.7}},
+  clients:{n:'Your Clients',e:'💼',d:'Defense contractors, drugmakers and Wall Street.',
+    w:{indiv:-.3,payroll:-.2,corp:-1.2,customs:-.6,ss:0,medicare:.6,medicaid:.2,defense:1.2,veterans:.3,other:0}},
+};
+const NPC={
+  treasury:{n:'Secretary Harold Brandt',r:'Treasury Secretary',img:'a_treasury'},
+  fed:{n:'Chair Evelyn Sato',r:'Federal Reserve Chair',img:'a_fed'},
+  omb:{n:'Director Claire Donovan',r:'Budget Director (OMB)',img:'a_omb'},
+  speaker:{n:'Speaker Walt Hennessey',r:'Speaker of the House',img:'a_speaker'},
+  anchor:{n:'Raj Malhotra',r:'Evening News Anchor',img:'a_anchor'},
+};
+const COS_NAME='Maya Cole';
+
+/* ---------- DECISION CARDS ----------
+   fx: ap (public), b:{eagle,torch,clients} (base), once ($B one-time, + = saves), g (growth pts this yr),
+   infl, grow:{k:Δ annual growth} permanent, rev:{k:Δ% permanent}, r (interest pts), pass (votes this yr) */
+const DECISIONS=[
+ {p:'omb',q:'Gradually raise the full Social Security retirement age from 67 to 69 over 20 years?',y:{ap:-6,grow:{ss:-.012},b:{eagle:4,torch:-9,clients:1},txt:'Long-term savings. Seniors groups are furious.'},n:{ap:1,b:{eagle:-2,torch:2},txt:'Retirement age untouched.'}},
+ {p:'treasury',q:'Close the carried-interest loophole and cap big corporate deductions?',y:{ap:3,rev:{corp:7,indiv:1},b:{eagle:-6,torch:5,clients:-9},g:-.1,txt:'Wall Street grumbles; voters cheer.'},n:{ap:-1,b:{eagle:2,torch:-4,clients:4},txt:'Loopholes stay open.'}},
+ {p:'omb',q:'Let Medicare negotiate prices on 50 more prescription drugs?',y:{ap:3,grow:{medicare:-.006},b:{eagle:-2,torch:4,clients:-10},txt:'Pharma lobby declares war.'},n:{ap:-1,b:{torch:-3,clients:3},txt:'Status quo on drug prices.'}},
+ {p:'speaker',q:'The Speaker wants $40B in district earmarks to secure votes for your budget. Accept?',y:{once:-40,ap:-1,pass:.15,b:{eagle:-2,torch:1,clients:2},txt:'Pork for votes. Budget odds up.'},n:{pass:-.1,ap:1,txt:'No pork. Votes get harder.'}},
+ {p:'fed',q:'Publicly pressure the Fed to cut rates before the next election?',y:{ap:2,r:-.15,infl:1,b:{eagle:-1,torch:1},txt:'Markets question Fed independence.'},n:{txt:'You respect Fed independence.'},yl:'Pressure',nl:'Stay out'},
+ {p:'treasury',q:'Fund 5,000 new IRS enforcement agents to close the tax gap?',y:{once:-20,rev:{indiv:2.5},ap:-2,b:{eagle:-5,torch:3,clients:-2},txt:'Collections climb over time.'},n:{ap:1,b:{eagle:2},txt:'Enforcement flat.'}},
+ {p:'anchor',q:'Prime-time interview: "Will you promise never to cut Social Security?"',y:{ap:5,lockSS:true,b:{torch:4,eagle:-2},txt:'Crowd-pleaser. SS cuts now cost double.'},n:{ap:-3,b:{eagle:2,torch:-3},txt:'"Everything is on the table." Ouch.'},yl:'Promise',nl:'Refuse'},
+ {p:'omb',q:'Cancel an over-budget fighter-jet program the Pentagon no longer wants?',y:{grow:{defense:-.01},ap:-1,b:{eagle:-5,torch:2,clients:-10},txt:'Contractors and their districts howl.'},n:{b:{eagle:1,clients:4},txt:'Program lives on.'}},
+ {p:'treasury',q:'Issue more long-term 30-year bonds to lock in today\'s rates?',y:{r:-.2,once:-40,ap:-1,txt:'Higher cost now, protection later.'},n:{txt:'Keep issuing short-term bills.'}},
+ {p:'speaker',q:'Pass a "Pay-As-You-Go" rule: every new program must be offset?',y:{grow:{other:-.006},pass:-.05,b:{eagle:3,torch:-4},txt:'Fiscal hawks applaud; allies grumble.'},n:{grow:{other:.004},b:{torch:2},txt:'Spending floodgates stay open.'}},
+ {p:'anchor',q:'A viral clip shows wasteful agency spending. Launch a waste-cutting task force?',y:{once:-25,grow:{other:-.003},ap:1,b:{torch:-2,eagle:1,clients:-2},txt:'Costs money now, saves later.'},n:{ap:-2,txt:'"Who cares?" trends nationally.'}},
+ {p:'omb',q:'Expand the Child Tax Credit by $1,000 per child?',y:{rev:{indiv:-3},ap:6,g:.1,b:{eagle:-2,torch:4},txt:'Families love it. Revenue drops.'},n:{ap:-2,b:{torch:-3},txt:'Credit unchanged.'}},
+ {p:'treasury',q:'Create a 1% tax on stock buybacks?',y:{rev:{corp:6},ap:2,g:-.1,b:{eagle:-5,torch:3,clients:-7},txt:'Boardrooms are not amused.'},n:{b:{clients:3,torch:-2},txt:'Buybacks untouched.'}},
+ {p:'fed',q:'Chair Sato warns inflation is sticky. Back her rate path publicly?',y:{infl:-.4,r:.15,ap:-1,txt:'Credibility up, borrowing costs up.'},n:{infl:.4,ap:1,txt:'Mixed signals to markets.'},yl:'Back her',nl:'Criticize'},
+ {p:'omb',q:'Invest $50B in AI and infrastructure to boost long-run growth?',y:{once:-50,g:.35,ap:2,b:{torch:2,eagle:-1},txt:'Shovels and servers.'},n:{txt:'No new investment.'}},
+ {p:'speaker',q:'Add a work requirement for able-bodied Medicaid recipients?',y:{grow:{medicaid:-.008},ap:-2,b:{eagle:4,torch:-6},txt:'Savings, but coverage drops.'},n:{ap:1,b:{eagle:-2,torch:2},txt:'Program rules unchanged.'}},
+ {p:'speaker',q:'Raise tariffs 10 points on imported electronics to "protect American jobs"?',y:{rev:{customs:15},infl:.4,ap:1,b:{eagle:2,torch:-1,clients:-4},g:-.15,txt:'Factories cheer. Prices creep up.'},n:{b:{clients:2},txt:'Free trade holds.'}},
+ {p:'anchor',q:'Veterans groups want faster VA disability claims. Hire 3,000 processors?',y:{once:-12,grow:{veterans:.003},ap:3,b:{eagle:1,torch:1},txt:'Backlog shrinking.'},n:{ap:-3,txt:'"They served. We wait." trends.'}},
+ {p:'treasury',q:'Lift the Social Security payroll-tax cap so wages above ~$184,000 are taxed too?',y:{ap:1,rev:{payroll:6},g:-.05,b:{eagle:-6,torch:5,clients:-3},txt:'Trust fund lifeline. High earners and employers balk.'},n:{b:{eagle:1,torch:-2},txt:'Cap stays put.'}},
+ {p:'omb',q:'Trim Social Security checks for retirees with incomes above $200,000?',y:{ap:-2,grow:{ss:-.004},b:{eagle:2,torch:-3},txt:'Wealthy seniors furious, savings modest.'},n:{txt:'Benefits stay universal.'}},
+ {p:'speaker',q:'Lock in two-year spending caps with automatic across-the-board cuts if Congress breaks them?',y:{grow:{other:-.006,defense:-.004},pass:-.05,ap:-1,b:{eagle:2,torch:-2,clients:-2},txt:'The sequester hammer is back.'},n:{txt:'No caps. No hammer.'}},
+ {p:'omb',q:'Sell off thousands of unused federal buildings and land parcels?',y:{once:15,ap:1,txt:'One-time cash, lower upkeep.'},n:{txt:'Empty buildings stay empty.'}},
+ {p:'treasury',q:'Cut the corporate tax rate from 21% to 15% to lure investment home?',y:{rev:{corp:-25},g:.25,ap:-2,b:{eagle:5,torch:-7,clients:9},txt:'CEOs celebrate. Revenue sinks.'},n:{b:{clients:-3,torch:2},txt:'Rate stays at 21%.'}},
+ {p:'anchor',q:'Mail $1,400 "inflation relief" checks to every family before the election?',y:{once:-350,ap:7,infl:.5,b:{eagle:-4,torch:3},txt:'Mailboxes full. Prices tick up.'},n:{ap:-1,txt:'"Where\'s my check?" trends.'},yl:'Send checks',nl:'No checks'},
+ {p:'fed',q:'Nominate a Fed governor who openly favors lower interest rates?',y:{r:-.1,infl:.3,ap:1,b:{torch:1},txt:'Doves gain a seat. Bond traders frown.'},n:{txt:'You pick a centrist.'},yl:'Nominate dove',nl:'Pick centrist'},
+ {p:'omb',q:'Require federal employees to contribute 2% more toward their pensions?',y:{grow:{other:-.002},b:{eagle:2,torch:-3},txt:'Federal unions protest outside OMB.'},n:{txt:'Pension rules unchanged.'}},
+ {p:'speaker',q:'Pass a $1.2 trillion, ten-year highway, bridge and broadband package?',y:{once:-60,grow:{other:.006},g:.3,ap:3,b:{eagle:-2,torch:3,clients:5},txt:'Ribbon cuttings in every district.'},n:{txt:'Potholes win again.'}},
+ {p:'treasury',q:'Impose a 2% yearly wealth tax on fortunes above $50 million?',y:{rev:{indiv:4},g:-.15,ap:2,b:{eagle:-8,torch:6,clients:-7},txt:'Billionaires lawyer up. Courts may balk.'},n:{b:{torch:-3,clients:3},txt:'No wealth tax.'}},
+ {p:'anchor',q:'Students demand up to $10,000 in federal loan forgiveness. Approve it?',y:{once:-300,ap:3,b:{eagle:-6,torch:5},txt:'Graduates cheer. Taxpayers grumble.'},n:{ap:-1,b:{torch:-2,eagle:2},txt:'Loans stay on the books.'}},
+ {p:'omb',q:'Cap yearly Medicare spending growth at the economy\'s growth plus 1%?',y:{grow:{medicare:-.01},ap:-4,b:{eagle:3,torch:-6},txt:'Hospitals and seniors push back hard.'},n:{ap:1,txt:'Medicare grows on autopilot.'}},
+ {p:'speaker',q:'Extend expiring income-tax cuts for another ten years?',y:{rev:{indiv:-4,corp:-2},g:.1,ap:2,b:{eagle:6,torch:-5,clients:5},txt:'Paychecks protected. Deficit grows.'},n:{rev:{indiv:2},ap:-2,b:{eagle:-3,torch:2},txt:'Tax cuts expire. Brace for attack ads.'}},
+ {p:'treasury',q:'Raise the federal gas tax 10 cents — the first increase since 1993?',y:{rev:{other:7},ap:-4,infl:.1,b:{eagle:-3,torch:-1},txt:'Highway fund refilled. Drivers fume.'},n:{txt:'Gas tax stays at 18.4 cents.'}},
+ {p:'omb',q:'Merge 40 overlapping federal job-training programs into one?',y:{grow:{other:-.002},ap:1,b:{torch:-1},txt:'Less red tape, fewer ribbon cuttings.'},n:{txt:'All 40 programs live on.'}},
+ {p:'fed',q:'Chair Sato floats raising the Fed\'s inflation target from 2% to 3%. Support her?',y:{infl:.6,r:-.2,ap:-1,b:{eagle:-2},txt:'Debt shrinks in real terms. Savers lose.'},n:{infl:-.1,txt:'Two percent it stays.'},yl:'Support',nl:'Oppose'},
+ {p:'speaker',q:'Approve a $95 billion emergency border-security package?',y:{once:-95,ap:2,b:{eagle:5,torch:-3,clients:3},txt:'Contracts flow. Debate rages.'},n:{b:{eagle:-2,torch:2},txt:'Package stalls.'}},
+ {p:'anchor',q:'Legalize and tax recreational cannabis nationwide?',y:{rev:{other:3},ap:3,b:{eagle:-3,torch:3},txt:'New tax stream. Culture war, too.'},n:{b:{eagle:1},txt:'Federal ban holds.'}},
+ {p:'treasury',q:'Join a 15% global minimum tax to stop profits moving to tax havens?',y:{rev:{corp:5},ap:2,b:{eagle:-2,torch:3,clients:-4},txt:'Offshore accounts get less sunny.'},n:{b:{clients:3},txt:'Havens stay open.'}},
+ {p:'omb',q:'Move new military recruits to a 401(k)-style retirement plan?',y:{grow:{veterans:-.004,defense:-.003},ap:-2,b:{eagle:-3,torch:1},txt:'Savings decades out. Veterans groups wary.'},n:{txt:'Traditional pensions stay.'}},
+ {p:'speaker',q:'Raise the federal minimum wage to $15 an hour?',y:{rev:{payroll:1},g:-.05,ap:3,b:{eagle:-4,torch:4,clients:-2},txt:'Workers celebrate. Small businesses worry.'},n:{b:{torch:-3},txt:'Wage floor unchanged.'}},
+ {p:'anchor',q:'Ban members of Congress from trading individual stocks?',y:{ap:5,pass:-.05,b:{eagle:1,torch:1,clients:-2},txt:'Voters love it. Colleagues don\'t.'},n:{ap:-1,txt:'"Insider trading caucus" trends.'},yl:'Ban it',nl:'Pass'},
+ {p:'omb',q:'Use AI to automate federal paperwork and shrink the workforce through attrition?',y:{once:-10,grow:{other:-.005},b:{eagle:2,torch:-3},txt:'Fewer forms, fewer hires.'},n:{txt:'Paper pushers keep pushing.'}},
+ {p:'treasury',q:'Raise federal tobacco and alcohol taxes?',y:{rev:{other:3},ap:-1,b:{eagle:-2,torch:1},txt:'Sin taxes up. Bar owners annoyed.'},n:{txt:'Excise taxes unchanged.'}},
+];
+const CRISES=[
+ {id:'recession',t:'RECESSION',img:'bg_protest',q:'Unemployment is spiking. Tax revenue is collapsing.',a:{l:'Stimulus package',s:'$400B now',fx:{once:-400,g:1.2,ap:4,b:{torch:3,eagle:-3}}},b:{l:'Ride it out',s:'Protect the books',fx:{ap:-6,b:{eagle:2}}},auto:{g:-2.5}},
+ {id:'war',t:'OVERSEAS CONFLICT',img:'bg_capitol',q:'An ally is attacked. Congress demands emergency aid.',a:{l:'Emergency funding',s:'$150B defense',fx:{once:-150,ap:3,b:{eagle:3,clients:8,torch:-2}}},b:{l:'Diplomacy only',s:'Save money',fx:{ap:-4,b:{eagle:-4,clients:-5,torch:2}}}},
+ {id:'hurricane',t:'CATEGORY 5 HURRICANE',img:'bg_protest',q:'A monster storm hit the Gulf Coast. FEMA is out of money.',a:{l:'Full disaster aid',s:'$90B',fx:{once:-90,ap:6}},b:{l:'Partial aid',s:'$30B',fx:{once:-30,ap:-5}}},
+ {id:'oil',t:'OIL PRICE SHOCK',img:'bg_fed',q:'Gas just hit $6. Inflation is surging.',a:{l:'Gas tax holiday',s:'Popular, costly',fx:{once:-45,ap:4,infl:-.3}},b:{l:'Do nothing',s:'Let markets adjust',fx:{ap:-4,infl:.8}}},
+ {id:'bonds',t:'BOND MARKET REVOLT',img:'bg_fed',q:'Investors are dumping Treasuries. Yields jumped a full point.',a:{l:'Announce deficit plan',s:'Credible cuts',fx:{r:.2,ap:-2,pass:.1}},b:{l:'Blame the markets',s:'Hope it passes',fx:{r:.6,ap:-1}},w:s=>{const d=defPctNow(s),dg=s.debtPublic/s.gdp*100;return (d>7?2.5:0)+(dg>110?1.5:0)+(d>8.5?2:0)}},
+ {id:'downgrade',t:'CREDIT DOWNGRADE',img:'bg_fed',q:'A ratings agency cut the U.S. credit rating, citing "governance and debt."',a:{l:'Bipartisan summit',s:'Show seriousness',fx:{ap:1,r:.1,b:{eagle:-1,torch:-1}}},b:{l:'Attack the agency',s:'Rally the base',fx:{ap:-1,r:.3,b:{eagle:3,torch:3}}},w:s=>defPctNow(s)>6.5?1.5:.4},
+ {id:'ai',t:'AI PRODUCTIVITY BOOM',img:'bg_lincoln',q:'Productivity is surging. Companies are booking record profits.',good:true,a:{l:'Bank the windfall',s:'Pay down debt',fx:{g:1,ap:2,b:{eagle:1}}},b:{l:'Tax rebate checks',s:'$1,000 each',fx:{g:1.2,once:-250,ap:7}}},
+ {id:'pandemic',t:'NEW PANDEMIC',img:'bg_protest',q:'A fast-moving virus is spreading. Hospitals are filling.',a:{l:'Full response',s:'$300B',fx:{once:-300,ap:5,g:-.8}},b:{l:'Minimal response',s:'$50B',fx:{once:-50,ap:-9,g:-1.8}},w:()=>.5},
+ {id:'tariffwar',t:'TRADE WAR',img:'bg_fed',q:'Trading partners retaliated against U.S. tariffs. Farmers are hurting.',a:{l:'Farm bailout',s:'$30B',fx:{once:-30,ap:2,g:-.3}},b:{l:'Hold firm',s:'No bailout',fx:{ap:-4,g:-.5,b:{eagle:2}}},w:s=>(s.pol.customs+s.revMod.customs)>8?2:0},
+ {id:'rally',t:'STOCK MARKET RALLY',img:'bg_whitehouse',q:'Markets hit record highs. Capital-gains receipts are pouring in.',good:true,a:{l:'Take credit',s:'Victory lap',fx:{ap:3,once:120}},b:{l:'Stay humble',s:'Quietly bank it',fx:{ap:1,once:150,b:{eagle:1,torch:1}}}},
+ {id:'scandal',t:'STAFF SCANDAL',img:'bg_capitol',q:'A senior aide was caught trading stocks ahead of your budget announcements.',a:{l:'Fire them today',s:'Take the hit fast',fx:{ap:-1,b:{eagle:-1,torch:-1}}},b:{l:'Defend them',s:'Loyalty first',fx:{ap:-6,b:{eagle:2,torch:2}}}},
+ {id:'cyber',t:'CYBERATTACK ON THE GRID',img:'bg_capitol',q:'Hackers knocked out power across three states. Utilities want federal help.',a:{l:'Emergency hardening',s:'$60B',fx:{once:-60,ap:4,g:.1}},b:{l:'Patch and pray',s:'$15B',fx:{once:-15,ap:-4,g:-.3}}},
+ {id:'wildfire',t:'WESTERN WILDFIRES',img:'bg_protest',q:'Record wildfires are burning through three Western states. Governors need aid.',a:{l:'Full disaster aid',s:'$50B',fx:{once:-50,ap:5}},b:{l:'Partial aid',s:'$15B',fx:{once:-15,ap:-4}}},
+ {id:'bankrun',t:'REGIONAL BANK FAILURE',img:'bg_fed',q:'A big regional bank collapsed overnight. Depositors are lining up at others.',a:{l:'Guarantee all deposits',s:'Stop the panic',fx:{once:-40,g:.2,ap:1,b:{eagle:-2,torch:-2}}},b:{l:'Let it fail',s:'No bailouts',fx:{g:-.6,ap:-3,b:{eagle:2}}},w:s=>s.fed>4.5?1.6:.7},
+ {id:'housing',t:'HOUSING SLUMP',img:'bg_protest',q:'Home prices are falling fast. Foreclosures are climbing.',a:{l:'Mortgage relief',s:'$120B',fx:{once:-120,g:.5,ap:4}},b:{l:'Let it correct',s:'Hands off',fx:{g:-.8,ap:-5}},w:s=>s.fed>5?1.5:.5},
+ {id:'railstrike',t:'NATIONAL RAIL STRIKE',img:'bg_capitol',q:'Freight rail workers walked off the job. Shelves could empty within weeks.',a:{l:'Broker a deal',s:'Pay raise, sick days',fx:{ap:2,g:.1,b:{torch:2,clients:-2}}},b:{l:'Force them back',s:'Pass a law',fx:{ap:-3,g:.05,b:{torch:-4,clients:3}}}},
+ {id:'supply',t:'SUPPLY-CHAIN SNARL',img:'bg_fed',q:'Ports are jammed and container costs tripled. Prices are climbing.',a:{l:'Fund port upgrades',s:'$25B',fx:{once:-25,infl:-.3,ap:2}},b:{l:'Wait it out',s:'Markets will adjust',fx:{infl:.5,ap:-2}}},
+ {id:'shutdown',t:'SHUTDOWN SHOWDOWN',img:'bg_capitol',q:'Funding runs out Friday. Hardliners on both sides refuse to budge.',a:{l:'Pass a stopgap',s:'Kick the can',fx:{ap:-1,pass:.05,b:{eagle:-2,torch:-1}}},b:{l:'Let it shut down',s:'Make a stand',fx:{ap:-5,g:-.2,once:5,b:{eagle:3,torch:2}}}},
+ {id:'energy',t:'ENERGY BREAKTHROUGH',img:'bg_lincoln',q:'A U.S. lab announced a cheap battery breakthrough. Investors are pouring in.',good:true,a:{l:'Back it big',s:'Speed it up',fx:{once:-20,g:.6,ap:3}},b:{l:'Collect the royalties',s:'Bank the cash',fx:{once:40,g:.3,ap:1}}},
+ {id:'olympics',t:'OLYMPIC BOOM',img:'bg_whitehouse',q:'The Summer Games in Los Angeles are a hit. Tourism and tax receipts are surging.',good:true,a:{l:'Victory lap',s:'Take credit',fx:{ap:3,g:.2}},b:{l:'Bank the windfall',s:'Quietly',fx:{once:30,ap:1}}},
+];
+/* Cabinet / team picks — each changes how the economy or Washington responds */
+const CABINET={
+ treasury:{seat:'Treasury Secretary',img:'a_treasury',q:'Who runs the Treasury? They decide how markets see you.',opts:[
+   {n:'Wall Street Veteran',d:'Markets trust him. Unions don\'t.',fx:{r:-.12,ap:-1,b:{eagle:4,torch:-4,clients:6}}},
+   {n:'Tax Enforcer',d:'Will chase every unpaid dollar.',fx:{rev:{indiv:1.5,corp:2},ap:-1,b:{eagle:-4,torch:3,clients:-6}}},
+   {n:'Steady Hand',d:'Boring. Reliable. Nobody notices.',fx:{passPerm:.04}}]},
+ omb:{seat:'Budget Director',img:'a_omb',q:'Who writes your budgets? They decide how hard Congress fights you.',opts:[
+   {n:'Spending Hawk',d:'Cuts waste ruthlessly — and makes enemies.',fx:{grow:{other:-.006},passPerm:-.04,b:{eagle:3,torch:-3}}},
+   {n:'Dealmaker',d:'Knows every committee chair by first name.',fx:{passPerm:.08}},
+   {n:'Policy Wonk',d:'Finds savings no one else sees.',fx:{once:25,grow:{medicare:-.002}}}]},
+ fed:{seat:'Fed Chair',img:'a_fed',q:'Chair Sato\'s term is up. Who leads the Federal Reserve?',opts:[
+   {n:'Inflation Hawk',d:'Crushes inflation, even if growth suffers.',fx:{fedMode:'hawk',b:{eagle:2}}},
+   {n:'Growth Dove',d:'Keeps rates low — inflation be damned.',fx:{fedMode:'dove',ap:2,b:{torch:2}}},
+   {n:'Reappoint Sato',d:'Stability. Markets exhale.',fx:{fedMode:'neutral',r:-.05}}]},
+};
+const BARGAIN={y:{rev:{indiv:4,corp:6},grow:{ss:-.01,medicare:-.008,other:-.004},ap:-3,pass:.1,b:{eagle:-6,torch:-6,clients:-4}},n:{ap:-1}};
+const FEEDS=[
+ {n:'Beltway Insider',h:'@beltwayinsider',e:'🏛️',c:'#2b4f8a'},
+ {n:'Fiscal Hawk',h:'@deficit_hawk',e:'🦅',c:'#5a3a1a'},
+ {n:'Main Street Mom',h:'@mainstreetmom',e:'🏡',c:'#3a6b3a'},
+ {n:'Bond Trader Bro',h:'@10yr_yield',e:'📈',c:'#2b2b6b'},
+ {n:'Seniors United',h:'@seniorsunited',e:'👵',c:'#6b3a5a'},
+ {n:'Meme Caucus',h:'@memecaucus',e:'😂',c:'#6b3a8a'},
+];
+const POSTS=[
+ {k:'wonk',l:'📊 Policy explainer',s:'Safe. Earns a little respect.',lines:['Thread 🧵: here is exactly where every dollar of the FY{fy} budget goes. Charts included.','Quick explainer on why interest costs now rival our defense budget. Numbers don\'t lie.']},
+ {k:'base',l:'📣 Fire up the base',s:'Base loves it. Public cringes.',lines:['The other side wants to spend your money like it\'s Monopoly cash. NOT ON MY WATCH.','We were elected to fight. And we are just getting started. 💪']},
+ {k:'joke',l:'😂 Go for viral',s:'Big win… or big embarrassment.',lines:['Me opening the national debt clock: 👁️👄👁️','Balanced budget? In this economy?? (yes. watch me.)']},
+];
+
+/* ---------- STATE ---------- */
+const KEY='fbs_v2';
+function fresh(role,platform){
+  const R=ROLES[role];
+  const pol={};REV.forEach(x=>pol[x.k]=0);OUT.forEach(x=>pol[x.k]=0);
+  const def0=REAL.out.ss+REAL.out.medicare+REAL.out.medicaid+REAL.out.defense+REAL.out.veterans+REAL.out.other+REAL.interest-5403;
+  return {role,platform:role==='lobbyist'?'clients':(platform||'eagle'),started:true,fy:2027,yearsIn:0,termStart:2027,
+    base:{rev:{...REAL.rev},out:{...REAL.out}},
+    grow:{ss:0,medicare:0,medicaid:0,defense:0,veterans:0,other:0}, revMod:{indiv:0,payroll:0,corp:0,customs:0,other:0},
+    pol, lastPol:{...pol}, gdp:REAL.gdp, infl:REAL.inflation, fed:REAL.fedRate, reff:REAL.interest/REAL.debtPublic*100,
+    debtPublic:REAL.debtPublic, debtTotal:REAL.debtTotal, ceiling:REAL.ceiling, intra:REAL.debtTotal-REAL.debtPublic,
+    ap:R.startAp, bs:55, startDebt:REAL.debtTotal,
+    hist:[{fy:2026,def:def0,defPct:def0/REAL.gdp*100,debt:REAL.debtTotal,ap:R.startAp,bs:55,fed:REAL.fedRate}],
+    cards:[], cardIdx:0, pass:0, passPerm:0, lockSS:false, once:0, gBoost:0, inflBoost:0, rBoost:0, conf:0, fedMode:'neutral', cab:{},
+    balanced:0, feed:[], unread:0, over:null, promoted:[], extMeasures:false, g:1.9, house:true, posted:0, spoke:0};
+}
+let S=null; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+let best=0; try{best=+localStorage.getItem(KEY+'_best')||0}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- PROJECTION ---------- */
+function project(st=S){
+  const nomG=1+(st.g+st.infl)/100;
+  const r={rev:{},out:{}};let R=0,O=0;
+  REV.forEach(x=>{const c=(st.pol[x.k]+st.revMod[x.k])/100;
+    const v=st.base.rev[x.k]*nomG*(1+c)*(1-x.el*Math.max(c,0));r.rev[x.k]=v;R+=v;});
+  r.rev.other=st.base.rev.other*nomG*(1+((st.revMod.other||0)/100));R+=r.rev.other;
+  OUT.forEach(x=>{const v=st.base.out[x.k]*(1+x.g+st.grow[x.k])*(1+st.pol[x.k]/100);r.out[x.k]=v;O+=v;});
+  r.interest=st.debtPublic*(st.reff/100);O+=r.interest;
+  O-=st.once;
+  r.R=R;r.O=O;r.def=O-R;r.defPct=r.def/(st.gdp*nomG)*100;
+  r.newTotal=st.debtTotal+r.def+st.intra*.02;
+  return r;
+}
+function defPctNow(st){return project(st).defPct}
+
+/* ---------- UI HELPERS ---------- */
+const bgS=n=>`background-image:url(${A(n)})`;
+function toast(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function modal(html,lock){$('#modalRoot').innerHTML=`<div class="modal" ${lock?'':'onclick="if(event.target===this)closeModal()"'}><div class="box">${html}</div></div>`}
+function closeModal(){$('#modalRoot').innerHTML=''}
+const R_=()=>ROLES[S.role];
+const PL=()=>PLATFORMS[S.platform];
+function baseFx(b){return b?(b[S.platform]||0):0}
+function fxPills(fx){if(!fx)return'';const p=[],R=R_();
+  if(fx.ap)p.push(`<span class="pill ${fx.ap>0?'g':'r'}">${fx.ap>0?'▲':'▼'} ${R.apName}</span>`);
+  const bb=baseFx(fx.b); if(bb)p.push(`<span class="pill ${bb>0?'g':'r'}">${bb>0?'▲':'▼'} ${R.baseName}</span>`);
+  if(fx.once)p.push(`<span class="pill ${fx.once>0?'g':'r'}">${fx.once>0?'Saves':'Costs'} $${Math.abs(fx.once)}B</span>`);
+  if(fx.grow||fx.rev){const sv=Object.values(fx.grow||{}).some(v=>v<0)||Object.values(fx.rev||{}).some(v=>v>0);p.push(`<span class="pill ${sv?'g':'r'}">${sv?'▼ Deficit':'▲ Deficit'} long-term</span>`)}
+  if(fx.g)p.push(`<span class="pill ${fx.g>0?'g':'r'}">${fx.g>0?'▲':'▼'} Growth</span>`);
+  if(fx.infl)p.push(`<span class="pill ${fx.infl<0?'g':'r'}">${fx.infl>0?'▲':'▼'} Inflation</span>`);
+  if(fx.r)p.push(`<span class="pill ${fx.r<0?'g':'r'}">${fx.r>0?'▲':'▼'} Interest cost</span>`);
+  if(fx.pass||fx.passPerm){const v=(fx.pass||0)+(fx.passPerm||0);p.push(`<span class="pill ${v>0?'g':'r'}">${v>0?'▲':'▼'} Votes</span>`)}
+  if(fx.lockSS)p.push(`<span class="pill r">🔒 SS cuts cost 2×</span>`);
+  if(fx.fedMode)p.push(`<span class="pill y">Fed: ${fx.fedMode}</span>`);
+  return p.join(' ')}
+function lineChart(vals,color,fmt){
+  if(vals.length<2)return `<div class="tiny">Chart fills in after your first year.</div>`;
+  const mn=Math.min(...vals),mx=Math.max(...vals),W=440,H=110,pad=6;
+  const pts=vals.map((v,i)=>[pad+i*(W-2*pad)/(vals.length-1),H-pad-(mx===mn?.5:(v-mn)/(mx-mn))*(H-2*pad)]);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline fill="none" stroke="${color}" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${color}"/>`).join('')}</svg>
+  <div class="row tiny" style="justify-content:space-between"><span>${fmt(vals[0])}</span><span>${fmt(vals[vals.length-1])}</span></div>`}
+const meterC=v=>v>=55?'var(--green)':v>=35?'var(--gold)':'var(--red)';
+
+/* ---------- TOP BAR ---------- */
+function renderTop(){
+  const p=project(), R=R_();
+  const head=S.ceiling-S.debtTotal;
+  $('#top').innerHTML=`
+   <div class="stat"><div class="l">NATIONAL DEBT</div><div class="v" style="color:var(--gold2)">${B(S.debtTotal)}</div></div>
+   <div class="stat"><div class="l">DEFICIT</div><div class="v" style="color:${p.def<=0?'#7fe3a2':'#ff9a94'}">${p.def<=0?'+'+B(-p.def):B(p.def)}</div></div>
+   <div class="stat"><div class="l">${R.apName.toUpperCase()}</div><div class="v">${Math.round(S.ap)}%</div><div class="bar"><i style="width:${S.ap}%;background:${meterC(S.ap)}"></i></div></div>
+   <div class="stat"><div class="l">${R.baseName.toUpperCase()}</div><div class="v">${Math.round(S.bs)}%</div><div class="bar"><i style="width:${S.bs}%;background:${meterC(S.bs)}"></i></div></div>`;
+  $('#sub').innerHTML=`<span>📅 FY${S.fy}</span><span>${nextElection()}</span><span>🏦 Fed ${pct(S.fed,2)}</span><span>🏛️ ${head>0?B(head)+' to ceiling':'<b style="color:#ff9a94">CEILING HIT</b>'}</span>`;
+}
+function nextElection(){
+  const R=R_();
+  if(S.role==='lobbyist')return `💼 ${PL().e} Clients`;
+  const left=R.cycle-((S.fy-S.termStart)%R.cycle);
+  return left===1?'🗳️ Election year':`🗳️ ${left} yrs to vote`;
+}
+function renderNav(){
+  const t=[['office','🏛️','Office'],['budget','📊','Budget'],['economy','🏦','Economy'],['polls','🗳️','Polls'],['news','📱','News']];
+  $('#nav').innerHTML=t.map(([id,e,l])=>`<button class="${tab===id?'on':''}" onclick="go('${id}')"><span>${e}</span>${l}${id==='news'&&S.unread?'<i class="dot"></i>':''}</button>`).join('');
+}
+let tab='office';
+function go(t){tab=t;if(t==='news')S.unread=0;render();window.scrollTo(0,0)}
+
+/* ---------- CHAPTERS & NARRATOR ---------- */
+function chapterTitle(){
+  const y=S.yearsIn, R=R_();
+  if(S.role==='president'){const t=y-(S.presStart||0);
+    return ['Chapter 1 · First 100 Days','Chapter 2 · The Midterms','Chapter 3 · The Grind','Chapter 4 · Re-Election','Chapter 5 · Second Term','Chapter 6 · Lame Duck?','Chapter 7 · Legacy','Chapter 8 · Final Budget'][Math.min(t,7)];}
+  if(S.role==='congress')return (R.cycle-((S.fy-S.termStart)%R.cycle)===1)?`Year ${y+1} · Campaign Season`:`Year ${y+1} · Committee Work`;
+  if(S.role==='lobbyist')return `Year ${y+1} · ${y<2?'Building the Book':'Power Broker'}`;
+  return `Year ${y+1} · ${S.ap<40?'Grassroots':'Momentum'}`;
+}
+function cosPose(){
+  const p=project();
+  if(S.ap<35||S.bs<20)return 'cos_warning';
+  if(p.newTotal>S.ceiling||p.defPct>7.5)return 'cos_worried';
+  if(S.ap>=58)return 'cos_happy';
+  return 'cos_neutral';
+}
+function briefingText(){
+  const p=project(), R=R_(), lines=[];
+  if(S.yearsIn===0){
+    lines.push({president:`Congratulations, Mr. President. You inherited a $2 trillion deficit and a debt ceiling we'll hit within months. Pick your team first — then the budget.`,
+      congress:`Welcome to the Budget Committee, Chair. The House writes the budget. Leadership expects results — and so does your district.`,
+      lobbyist:`Welcome to the firm. Our clients pay us to move this budget their way. Keep them happy — but if the public turns on us, nobody returns our calls.`,
+      citizen:`Your rant went viral. Thousands want to help. If we can grow this movement past 50% support by an election year, you can run for Congress.`}[S.role]);
+  } else {
+    if(p.newTotal>S.ceiling)lines.push(`We will hit the debt ceiling this year. Expect a showdown.`);
+    if(p.defPct>7)lines.push(`The deficit is ${pct(p.defPct)} of GDP. Bond traders are getting nervous — that means higher interest costs.`);
+    else if(p.def<=0)lines.push(`We're on track for a surplus. Don't blow it.`);
+    if(S.bs<25)lines.push(`Your ${R.baseName.toLowerCase()} is restless. Below 5% and they abandon you.`);
+    if(S.ap<38)lines.push(`Your ${R.apName.toLowerCase()} numbers are bad. Results fix numbers — speeches don't.`);
+    if(R.cycle&&R.cycle-((S.fy-S.termStart)%R.cycle)===1)lines.push(`It's an election year. Big cuts now will be remembered at the ballot box.`);
+    if(S.infl>3.5)lines.push(`Inflation is ${pct(S.infl)}. The Fed will keep hiking until it comes down.`);
+    if(!lines.length)lines.push(pick([`Steady year ahead. A good time for reforms that pay off later.`,`Markets are calm. Use the quiet to make hard choices.`,`Interest is our fastest-growing bill. Every point of deficit we cut now saves money for years.`]));
+  }
+  return lines.join(' ');
+}
+
+/* ---------- OFFICE ---------- */
+function goalsHTML(){
+  const p=project(), R=R_(), dd=S.debtTotal-S.startDebt;
+  const g=[
+    ['⚖️ Deficit goal', p.def<=0?'<span style="color:#7fe3a2">Balanced!</span>':pct(p.defPct)+' of GDP', `Best: ${TIERS[S.tier||0]}`],
+    [`👍 ${R.apName} / ${R.baseName}`, `${Math.round(S.ap)}% · ${Math.round(S.bs)}%`, S.ap>=55&&S.bs>=40?'Strong':S.ap<35||S.bs<20?'Danger':'Holding'],
+    ['⏳ Years in power', S.yearsIn, S.role==='president'?'Max 8':'No limit'],
+    ['📉 Debt vs. start', Math.abs(dd)<1?'—':(dd<0?'−':'+')+B(Math.abs(dd)), Math.abs(dd)<1?'Just started':dd<0?'Reduced!':'Still growing'],
+  ];
+  return `<div class="goals">${g.map(x=>`<div class="goal">${x[0]}<b>${x[1]}</b><span class="tiny">${x[2]}</span></div>`).join('')}</div>`;
+}
+function cardHTML(){
+  const c=S.cards[S.cardIdx]; if(!c) return '';
+  const R=R_(), tag=`<span class="pill y">${S.cardIdx+1}/${S.cards.length}</span>`;
+  if(c.type==='brief'){
+    return `<div class="decision"><div class="chap h">${chapterTitle()}</div>
+      <div class="cos" style="margin-top:6px"><div class="cosimg" style="${bgS(c.pose||cosPose())}"></div><div class="grow"><div style="font-weight:800">${COS_NAME}</div><div class="tiny">Your ${R.cos}</div>
+      <div class="q" style="font-weight:500;margin:6px 0 0">"${c.text}"</div></div></div>
+      <button class="btn wide" style="margin-top:12px" onclick="decide(1)">Let's get to work ▶</button></div>`;
+  }
+  if(c.type==='dec'){
+    const d=DECISIONS[c.i], p=NPC[d.p];
+    return `<div class="decision"><div class="who"><div class="av" style="${bgS(p.img)}"></div><div><div style="font-weight:800">${p.n}</div><div class="tiny">${p.r}</div></div><div class="grow"></div>${tag}</div>
+      <div class="q">"${d.q}"</div>
+      <div class="choices"><button class="choice" onclick="decide(1)">${d.yl||'YES'}<div class="fx">${fxPills(d.y)}</div></button>
+      <button class="choice no" onclick="decide(0)">${d.nl||'NO'}<div class="fx">${fxPills(d.n)}</div></button></div></div>`;
+  }
+  if(c.type==='cab'){
+    const C=CABINET[c.seat];
+    const verb={president:'Nominate',congress:'Back',lobbyist:'Push for',citizen:'Campaign for'}[S.role];
+    return `<div class="decision"><div class="who"><div class="av" style="${bgS(C.img)}"></div><div><div class="h" style="font-size:18px">${C.seat}</div><div class="tiny">${verb} a candidate</div></div><div class="grow"></div>${tag}</div>
+      <div class="q" style="font-weight:500">${C.q}</div>
+      <div class="choice3">${C.opts.map((o,i)=>`<button class="choice" onclick="decide(${i})">${o.n}<small>${o.d}</small><div class="fx">${fxPills(o.fx)}</div></button>`).join('')}</div></div>`;
+  }
+  if(c.type==='bargain'){
+    return `<div class="decision" style="border-color:var(--gold)"><div class="crisis-img" style="${bgS('bg_capitol')}"></div><div class="h" style="font-size:12px;color:var(--gold2)">⭐ Once-in-a-term opportunity</div><div class="h" style="font-size:22px">THE GRAND BARGAIN</div>
+      <div class="q" style="font-weight:500">Leaders from both parties offer a deal: higher taxes on top earners and corporations, slower growth in Social Security and Medicare, tighter agency budgets. Both bases will hate it. The deficit would shrink for years.</div>
+      <div class="choices"><button class="choice" onclick="decide(1)">Sign it<div class="fx">${fxPills(BARGAIN.y)}</div></button><button class="choice no" onclick="decide(0)">Walk away<div class="fx">${fxPills(BARGAIN.n)}</div></button></div></div>`;
+  }
+  if(c.type==='crisis'){
+    const x=CRISES.find(k=>k.id===c.id);
+    return `<div class="decision ${x.good?'':'crisis'}"><div class="crisis-img" style="${bgS(x.img)}"></div>
+      <div class="h" style="font-size:12px;color:${x.good?'var(--gold2)':'#ff9a94'}">${x.good?'✨ Opportunity':'⚠️ Crisis'}</div><div class="h" style="font-size:22px">${x.t}</div>
+      <div class="q" style="font-weight:500">${x.q}</div>
+      <div class="choices"><button class="choice alt" onclick="decide(1)">${x.a.l}<small>${x.a.s}</small><div class="fx">${fxPills(x.a.fx)}</div></button>
+      <button class="choice alt2" onclick="decide(0)">${x.b.l}<small>${x.b.s}</small><div class="fx">${fxPills(x.b.fx)}</div></button></div></div>`;
+  }
+  if(c.type==='ceiling'){
+    const p=project();
+    return `<div class="decision crisis"><div class="who"><div class="av" style="${bgS('a_treasury')}"></div><div><div style="font-weight:800">${NPC.treasury.n}</div><div class="tiny">${NPC.treasury.r}</div></div></div>
+      <div class="h" style="font-size:22px;color:#ff9a94">Debt Ceiling Showdown</div>
+      <div class="q" style="font-weight:500">"This budget pushes debt to ${B(p.newTotal)}, past the ${B(S.ceiling)} legal limit. Without action, Treasury runs out of cash and the U.S. defaults."</div>
+      <div class="choices">
+        <button class="choice alt" onclick="ceiling('raise')">Raise by $2T<small>Hawks angry</small><div class="fx"><span class="pill r">▼ ${R.apName}</span><span class="pill r">▼ ${S.platform==='eagle'?R.baseName:'Hawks'}</span></div></button>
+        <button class="choice alt2" onclick="ceiling('suspend')">Suspend 2 yrs<small>Kick the can</small><div class="fx"><span class="pill r">▼▼ ${R.apName}</span></div></button>
+        <button class="choice" style="background:#4a5a7a" ${S.extMeasures?'disabled':''} onclick="ceiling('ext')">Extraordinary measures<small>Buys one year, once</small><div class="fx"><span class="pill r">▲ Interest cost</span></div></button>
+        <button class="choice no" onclick="ceiling('default')">Refuse<small>Risk default</small><div class="fx"><span class="pill r">💥 Catastrophe</span></div></button>
+      </div></div>`;
+  }
+  return '';
+}
+function renderOffice(){
+  const R=R_(), p=project(), pending=S.cards.length>S.cardIdx;
+  return `<div class="hero" style="${bgS(R.bg)}"><div class="ov"><div class="bigav" style="${bgS(R.img)}"></div>
+    <div class="grow"><div class="tiny h" style="color:var(--gold2)">${R.title}${S.role!=='lobbyist'?' · '+PL().e+' '+PL().n:''}</div><div class="role h">${S.name||'You'}</div><div class="tiny" style="color:#cdd8ea">${chapterTitle()} · FY${S.fy}</div></div></div></div>
+  ${cardHTML()}
+  <div class="section">
+    ${goalsHTML()}
+    <div class="card" style="margin-top:10px">
+      <div class="row"><div class="grow h" style="font-size:15px">FY${S.fy} Budget Draft</div><button class="btn ghost" style="padding:7px 10px" onclick="go('budget')">Edit ▸</button></div>
+      <div class="kv"><span>Revenue</span><b>${B(p.R)}</b></div><div class="kv"><span>Spending (incl. interest)</span><b>${B(p.O)}</b></div>
+      <div class="kv"><span>Net interest on the debt</span><b style="color:#ff9a94">${B(p.interest)}</b></div>
+      <div class="kv"><span>${p.def<=0?'Surplus':'Deficit'}</span><b style="color:${p.def<=0?'#7fe3a2':'#ff9a94'}">${B(Math.abs(p.def))} (${pct(Math.abs(p.defPct))} of GDP)</b></div>
+    </div>
+    <button class="btn wide ${pending?'':'green'}" ${pending?'disabled':''} onclick="submitBudget()">${pending?'Answer the decisions above':'🖊️ Send FY'+S.fy+' Budget to '+(S.role==='president'?'Congress':S.role==='congress'?'the House Floor':S.role==='lobbyist'?'Your Allies':'the People')}</button>
+    <button class="btn ghost wide" style="margin-top:10px" onclick="startTut()">📘 Replay the 60-second tour</button>
+    <button class="btn ghost wide" style="margin-top:8px" onclick="openFeedback()">💬 Send feedback to the developer</button>
+    <p class="datanote" style="margin-top:12px">Starting numbers are real FY2026 actuals: revenue $5.40T, spending $7.40T, deficit ~$2.0T, debt $40.39T (Treasury/CBO); debt limit $41.1T; Fed funds 3.75–4.00%. Every year after FY2026 is simulated.</p>
+  </div>`;
+}
+
+/* ---------- BUDGET ---------- */
+function baseHint(k){const w=PL().w[k]||0;return w>=.6?`<span class="pill g">${PL().e} wants ↑</span>`:w<=-.6?`<span class="pill r">${PL().e} wants ↓</span>`:''}
+function renderBudget(){
+  const R=R_(), p=project();
+  const s=(x,isRev)=>{
+    const v=S.pol[x.k], last=S.lastPol[x.k], lo=Math.max(isRev?x.min:-35,last-R.cap), hi=Math.min(isRev?x.max:35,last+R.cap);
+    const amt=isRev?p.rev[x.k]:p.out[x.k];
+    return `<div class="slider"><div class="top2"><span>${x.e} ${x.n} ${baseHint(x.k)}</span><span class="amt">${B(amt)}</span></div>
+      <input type="range" min="${lo}" max="${hi}" step="1" value="${v}" oninput="setPol('${x.k}',this.value)">
+      <div class="row tiny" style="justify-content:space-between"><span>${lo>0?'+':''}${lo}%</span><b style="color:${v===0?'var(--dim)':(isRev?(v>0?'#7fe3a2':'#ff9a94'):(v<0?'#7fe3a2':'#ff9a94'))}">${v>0?'+':''}${v}% vs. current law</b><span>+${hi}%</span></div></div>`;
+  };
+  return `<div class="section">
+   <div class="ledger" id="ledger">${ledgerHTML(p)}</div>
+   <div class="small" style="margin-bottom:8px">As <b style="color:var(--ink)">${R.n}</b> you can move each line up to <b style="color:var(--gold2)">±${R.cap} points per year</b>. Tax hikes and benefit cuts cost ${R.apName.toLowerCase()} now; a shrinking deficit pays off later. Tags show what your ${R.baseName.toLowerCase()} wants.</div>
+   <div class="card"><div class="h" style="font-size:16px;color:#7fe3a2">Revenue</div>${REV.map(x=>s(x,true)).join('')}<div class="kv"><span>Other receipts (fees, Fed remittances)</span><b>${B(p.rev.other)}</b></div></div>
+   <div class="card"><div class="h" style="font-size:16px;color:#ff9a94">Spending</div>${OUT.map(x=>s(x,false)).join('')}
+     <div class="kv"><span>🏦 Net interest (set by debt × rates)</span><b style="color:#ff9a94">${B(p.interest)}</b></div>
+     ${S.once?`<div class="kv"><span>One-time items this year</span><b>${S.once>0?'−':'+'}${B(Math.abs(S.once))}</b></div>`:''}</div>
+   <button class="btn ghost wide" onclick="resetPol()">↺ Reset to last year's policy</button>
+  </div>`;
+}
+function previewBase(){let t=0;for(const k in S.pol)t+=(PL().w[k]||0)*(S.pol[k]-S.lastPol[k])*.45;return t}
+function ledgerHTML(p){
+  const bp=previewBase(), R=R_();
+  return `<div class="row"><div class="grow"><div class="tiny h">Projected FY${S.fy}</div><div class="big" style="color:${p.def<=0?'#7fe3a2':'#ff9a94'}">${p.def<=0?'Surplus '+B(-p.def):'Deficit '+B(p.def)}</div></div>
+   <div style="text-align:right"><div class="tiny">Passage odds</div><div class="big" style="font-size:20px">${S.role==='lobbyist'||S.role==='citizen'?'—':Math.round(passChance()*100)+'%'}</div></div></div>
+   <div class="row tiny" style="justify-content:space-between;margin-top:4px"><span>Revenue ${B(p.R)}</span><span>${R.baseName} ${bp>=0?'+':''}${bp.toFixed(1)}</span><span>Debt → ${B(p.newTotal)}</span></div>`;
+}
+function setPol(k,v){S.pol[k]=+v;const p=project();const L=$('#ledger');if(L)L.innerHTML=ledgerHTML(p);renderTop();
+  clearTimeout(setPol._t);setPol._t=setTimeout(()=>{const y=window.scrollY;render();window.scrollTo(0,y)},350);}
+function resetPol(){S.pol={...S.lastPol};render()}
+function polShift(){let t=0;for(const k in S.pol)t+=Math.abs(S.pol[k]-S.lastPol[k]);return t}
+function passChance(){if(polShift()===0)return 1;return clamp(.9-.008*polShift()+(S.ap-50)/120+(S.bs-50)/250+S.pass+S.passPerm+(S.house?0:-.15),.05,.98)}
+
+/* ---------- ECONOMY ---------- */
+function renderEconomy(){
+  const p=project(), dg=S.debtPublic/S.gdp*100, head=S.ceiling-S.debtTotal, used=clamp(S.debtTotal/S.ceiling*100,0,100);
+  const chair=S.cab.fed!=null?CABINET.fed.opts[S.cab.fed].n:'Chair Evelyn Sato';
+  return `<div class="hero" style="${bgS('bg_fed')};height:150px"><div class="ov"><div class="av" style="${bgS('a_fed')};width:60px;height:60px"></div><div><div class="h" style="font-size:18px">The Fed & The Debt</div><div class="tiny" style="color:#cdd8ea">${chair} sets rates (${S.fedMode}). You live with them.</div></div></div></div>
+  <div class="section">
+   <div class="card"><div class="h" style="font-size:15px">Debt Ceiling</div>
+     <div class="meter" style="margin:8px 0"><i style="width:${used}%;background:${used>97?'var(--red)':used>90?'var(--gold)':'var(--green)'}"></i></div>
+     <div class="kv"><span>Total debt</span><b>${B(S.debtTotal)}</b></div><div class="kv"><span>Legal limit</span><b>${B(S.ceiling)}</b></div>
+     <div class="kv"><span>Headroom</span><b style="color:${head<500?'#ff9a94':'var(--ink)'}">${head>0?B(head):'NONE'}</b></div></div>
+   <div class="card"><div class="h" style="font-size:15px">Interest Rates</div>
+     <div class="kv"><span>Fed funds rate</span><b>${pct(S.fed,2)}</b></div>
+     <div class="kv"><span>Avg. rate Treasury pays on debt</span><b>${pct(S.reff,2)}</b></div>
+     <div class="kv"><span>Net interest this year</span><b style="color:#ff9a94">${B(p.interest)}</b></div>
+     <div class="kv"><span>Interest vs. Defense budget</span><b>${(p.interest/p.out.defense).toFixed(2)}×</b></div>
+     <div class="kv"><span>Interest as % of revenue</span><b>${pct(p.interest/p.R*100,0)}</b></div>
+     <div class="tiny">Big deficits push inflation up and scare bond buyers. Both raise your interest bill. Shrinking the deficit lowers it — and boosts confidence the next year.</div></div>
+   <div class="card"><div class="h" style="font-size:15px">Economy</div>
+     <div class="kv"><span>GDP</span><b>${B(S.gdp)}</b></div><div class="kv"><span>Real growth (last year)</span><b>${pct(S.g)}</b></div>
+     <div class="kv"><span>Inflation</span><b style="color:${S.infl>3.5?'#ff9a94':'var(--ink)'}">${pct(S.infl)}</b></div>
+     <div class="kv"><span>Debt held by public / GDP</span><b style="color:${dg>110?'#ff9a94':'var(--ink)'}">${pct(dg,0)}</b></div>
+     <div class="kv"><span>Market confidence</span><b style="color:${S.conf>0?'#7fe3a2':S.conf<0?'#ff9a94':'var(--ink)'}">${S.conf>.2?'Rising':S.conf<-.2?'Falling':'Steady'}</b></div></div>
+   <div class="card"><div class="h" style="font-size:15px">National Debt History</div>${lineChart(S.hist.map(h=>h.debt),'#ffd36e',B)}</div>
+   <div class="card"><div class="h" style="font-size:15px">Deficit History</div>${lineChart(S.hist.map(h=>h.def),'#ff9a94',B)}</div>
+  </div>`;
+}
+
+/* ---------- POLLS ---------- */
+function renderPolls(){
+  const R=R_(), lastDefDrop=S.hist.length>1?(S.hist[S.hist.length-2].defPct-S.hist[S.hist.length-1].defPct):0;
+  const groups=[['Seniors',S.ap+(S.pol.ss+S.pol.medicare)*1.2-2],['Working families',S.ap-(S.pol.indiv+S.pol.payroll)*.8+2-(S.infl-2.5)*3],['Business owners',S.ap-S.pol.corp*.6-S.pol.customs*.1],['Veterans',S.ap+S.pol.veterans*1.2+S.pol.defense*.4],['Young voters',S.ap+(S.debtTotal<S.startDebt?8:-4)+lastDefDrop*3],['Fiscal hawks',S.ap+lastDefDrop*8-5]];
+  return `<div class="section">
+   <div class="card"><div class="row"><div class="av" style="${bgS(R.img)}"></div><div class="grow"><div class="h" style="font-size:18px">${R.apName}: ${Math.round(S.ap)}%</div><div class="small">${nextElection()}</div></div></div>
+     ${lineChart(S.hist.map(h=>h.ap),'#7fe3a2',v=>Math.round(v)+'%')}</div>
+   <div class="card"><div class="h" style="font-size:15px">${PL().e} ${R.baseName}: ${Math.round(S.bs)}%</div><div class="small">${PL().n}: ${PL().d} Below 5% they abandon you${S.role==='lobbyist'?' — you\'re fired':S.role==='citizen'?' — the movement fizzles':' — a primary challenger takes you out'}.</div>
+     ${lineChart(S.hist.map(h=>h.bs),'#ffd36e',v=>Math.round(v)+'%')}</div>
+   <div class="card"><div class="h" style="font-size:15px;margin-bottom:6px">Poll by group</div>
+     ${groups.map(([n,v])=>{v=clamp(v,3,97);return `<div class="kv"><span>${n}</span><b>${Math.round(v)}%</b></div><div class="meter" style="height:6px;margin-bottom:6px"><i style="width:${v}%;background:${meterC(v)}"></i></div>`}).join('')}</div>
+   ${S.role==='president'?`<div class="card"><div class="h" style="font-size:15px">Congress</div><div class="small">${S.house?'Your allies control the House.':'You lost the House at the midterms — every budget is a fight (−15% passage).'}</div></div>`:''}
+   ${S.role==='citizen'||S.role==='congress'?`<div class="card"><div class="h" style="font-size:15px">Career Ladder</div><div class="small">${S.role==='citizen'?'Reach 50%+ support in an election year to run for Congress. Below 15% your movement fizzles.':'Win re-election with 60%+ approval after 4 years to run for President.'}</div></div>`:''}
+   <div class="card"><div class="h" style="font-size:15px">Hall of Fame</div><div class="kv"><span>Your best score</span><b style="color:var(--gold2)">${best.toLocaleString()}</b></div><div class="kv"><span>Current run score</span><b>${score().toLocaleString()}</b></div></div>
+  </div>`;
+}
+function score(){return Math.round(S.yearsIn*100+S.ap*10+S.bs*3+[0,500,1500,3000][S.tier||0]+S.balanced*1000+Math.max(0,(S.startDebt-S.debtTotal))*2)}
+const TIERS=['None yet','🥉 Bronze (<5% GDP)','🥈 Silver (<3% GDP)','🥇 Gold (balanced)'];
+
+/* ---------- NEWS & SOCIAL ---------- */
+function post(i,txt,img){S.feed.unshift({i,txt,img,fy:S.fy,likes:Math.floor(rnd(40,9000))});S.feed=S.feed.slice(0,40);S.unread++}
+function renderNews(){
+  const R=R_(), canPost=S.posted!==S.fy;
+  return `<div class="section">
+   <div class="card"><div class="row" style="margin-bottom:8px"><div class="av" style="${bgS(R.img)}"></div><div class="grow"><div class="h" style="font-size:17px">Post to Flare</div><div class="small">${canPost?'One post per year. Choose your tone.':'You already posted this year.'}</div></div></div>
+    ${canPost?`<div class="choice3">${POSTS.map(pp=>`<button class="choice" onclick="socialPost('${pp.k}')">${pp.l}<small>${pp.s}</small></button>`).join('')}</div>`:''}</div>
+   <div class="row" style="margin:6px 0 10px"><div class="av" style="${bgS('a_anchor')}"></div><div class="grow"><div class="h" style="font-size:20px">The Feed</div><div class="small">What America is saying.</div></div>
+   <button class="btn" onclick="speech()">🎤 Address<br><span style="font-size:10.5px">the Nation</span></button></div>
+   <div class="card">${S.feed.length?S.feed.map(p=>{const h=p.i===-1?{n:S.name,h:'@official',c:'#1b3766'}:FEEDS[p.i];return `<div class="post"><div class="pfp" style="${p.img?bgS(p.img):'background:'+h.c}">${p.img?'':(h.e||'⭐')}</div><div class="grow"><div class="name">${h.n} <span class="handle">${h.h}</span></div><div class="txt">${p.txt}</div><div class="meta">♥ ${p.likes.toLocaleString()} • FY${p.fy}</div></div></div>`}).join(''):'<div class="small">Quiet… for now.</div>'}</div></div>`;
+}
+function socialPost(k){
+  if(S.posted===S.fy)return;
+  S.posted=S.fy; const pp=POSTS.find(x=>x.k===k); let msg;
+  S.feed.unshift({i:-1,img:R_().img,txt:pick(pp.lines).replace('{fy}',S.fy),fy:S.fy,likes:Math.floor(rnd(5000,90000))});
+  if(k==='wonk'){S.ap=clamp(S.ap+1,3,97);msg='Policy wonks approve. +1 '+R_().apName;}
+  if(k==='base'){S.bs=clamp(S.bs+5,0,100);S.ap=clamp(S.ap-2,3,97);msg=`${R_().baseName} +5, ${R_().apName} −2`;}
+  if(k==='joke'){if(Math.random()<.6){S.ap=clamp(S.ap+3,3,97);msg='It went viral — in a good way! +3';post(5,'ok that post was actually funny 😂');}else{S.ap=clamp(S.ap-4,3,97);msg='It went viral… for the wrong reasons. −4';post(1,'Who approved this post?? Delete your account.');}}
+  toast('📱 '+msg);save();render();
+}
+function speech(){
+  if(S.spoke===S.fy)return toast('You already addressed the nation this year');
+  S.spoke=S.fy;const gain=rnd(-1,3);S.ap=clamp(S.ap+gain,3,97);
+  post(0,gain>1.5?`Strong speech tonight on the budget. Even critics admit it landed.`:gain>0?`Speech was… fine. Markets shrugged.`:`That speech did NOT land. "Read the room" is trending.`);
+  toast(`🎤 ${R_().apName} ${gain>=0?'+':''}${gain.toFixed(1)}`);save();render();
+}
+
+/* ---------- TURN LOGIC ---------- */
+function pickCrisis(){
+  const pool=CRISES.map(c=>({c,w:c.w?c.w(S):1})).filter(x=>x.w>0);
+  let t=pool.reduce((a,x)=>a+x.w,0),r=Math.random()*t;
+  for(const x of pool){if((r-=x.w)<=0)return x.c}
+  return pool[0].c;
+}
+function dealCards(){
+  S.cards=[];S.cardIdx=0;
+  S.cards.push({type:'brief',text:briefingText(),pose:cosPose()});
+  if(S.yearsIn===0){S.cards.push({type:'cab',seat:'treasury'},{type:'cab',seat:'omb'});}
+  if(S.yearsIn===1)S.cards.push({type:'cab',seat:'fed'});
+  const pool=[...Array(DECISIONS.length).keys()].filter(i=>!(S.usedCards||[]).slice(-6).includes(i)).sort(()=>Math.random()-.5);
+  const n=S.yearsIn===0?1:2;
+  for(let i=0;i<n;i++){S.cards.push({type:'dec',i:pool[i]});S.usedCards=[...(S.usedCards||[]),pool[i]];}
+  if(S.yearsIn>=2&&!S.bargained&&S.ap>=42&&S.role!=='citizen'&&Math.random()<.45)S.cards.push({type:'bargain'});
+  if(Math.random()<.45&&S.yearsIn>0){const c=pickCrisis();S.cards.push({type:'crisis',id:c.id});if(c.auto&&c.auto.g)S.gBoost+=c.auto.g;}
+}
+function applyFx(fx){
+  if(!fx)return;
+  if(fx.ap)S.ap=clamp(S.ap+fx.ap,3,97);
+  const bb=baseFx(fx.b); if(bb)S.bs=clamp(S.bs+bb,0,100);
+  if(fx.once)S.once+=fx.once;
+  if(fx.g)S.gBoost+=fx.g; if(fx.infl)S.inflBoost+=fx.infl; if(fx.r)S.rBoost+=fx.r; if(fx.pass)S.pass+=fx.pass; if(fx.passPerm)S.passPerm+=fx.passPerm;
+  if(fx.grow)for(const k in fx.grow)S.grow[k]+=fx.grow[k];
+  if(fx.rev)for(const k in fx.rev)S.revMod[k]=(S.revMod[k]||0)+fx.rev[k];
+  if(fx.lockSS)S.lockSS=true;
+  if(fx.fedMode)S.fedMode=fx.fedMode;
+}
+function decide(ch){
+  const c=S.cards[S.cardIdx]; if(!c)return;
+  if(c.type==='dec'){const d=DECISIONS[c.i];const f=ch?d.y:d.n;applyFx(f);toast(f.txt||'Done');
+    if(Math.random()<.5)post(pick([0,1,2,3]),`${NPC[d.p].r} on: "${d.q.replace(/\?$/,'')}" — the answer was ${ch?(d.yl||'YES'):(d.nl||'NO')}. ${f.txt||''}`);}
+  else if(c.type==='cab'){const C=CABINET[c.seat],o=C.opts[ch];S.cab[c.seat]=ch;applyFx(o.fx);post(0,`New ${C.seat}: the "${o.n}" pick. ${o.d}`,C.img);toast(`${C.seat}: ${o.n}`);}
+  else if(c.type==='bargain'){S.bargained=true;applyFx(ch?BARGAIN.y:BARGAIN.n);post(0,ch?'HISTORIC: Washington strikes a Grand Bargain on the deficit. Both bases are furious.':'Grand Bargain talks collapse.','bg_capitol');toast(ch?'Grand Bargain signed':'Deal rejected');}
+  else if(c.type==='crisis'){const x=CRISES.find(k=>k.id===c.id);applyFx(ch?x.a.fx:x.b.fx);post(0,`${x.t}: Washington responds with "${(ch?x.a:x.b).l}."`,x.img);}
+  S.cardIdx++;save();render();
+}
+function ceiling(opt){
+  if(opt==='raise'){S.ceiling+=2000;S.ap=clamp(S.ap-3,3,97);if(S.platform==='eagle')S.bs=clamp(S.bs-5,0,100);post(1,`Debt ceiling raised by $2 trillion. Again.`);}
+  if(opt==='suspend'){S.ceiling=project().newTotal+project().def*1.6;S.ap=clamp(S.ap-5,3,97);if(S.platform==='eagle')S.bs=clamp(S.bs-3,0,100);post(1,`Debt limit SUSPENDED for two years. The can has been kicked.`);}
+  if(opt==='ext'){S.extMeasures=true;S.ceiling=project().newTotal+5;S.rBoost+=.15;post(3,`Treasury using "extraordinary measures." T-bill yields jumping. 📈`);}
+  if(opt==='default'){S.defaulted=true;S.gBoost-=4;S.rBoost+=1.5;S.ap=clamp(S.ap-22,3,97);S.ceiling=project().newTotal+5;post(3,`🚨 THE UNITED STATES HAS MISSED A DEBT PAYMENT. Markets in freefall.`,'bg_protest');}
+  S.cards.splice(S.cardIdx,1);save();render();if(opt==='default')playClip('default');finishYear();
+}
+function submitBudget(){
+  const p=project();
+  if(p.newTotal>S.ceiling && !S.cards.some(c=>c.type==='ceiling')){
+    S.cards.push({type:'ceiling'});save();render();window.scrollTo(0,0);toast('⚠️ Debt ceiling showdown!');if(!S.clipCeil){S.clipCeil=1;save();playClip('ceiling');}return;
+  }
+  finishYear();
+}
+function finishYear(){
+  const R=R_();
+  let passed=true;
+  if(S.role==='president'||S.role==='congress'){passed=Math.random()<passChance();}
+  if(!passed){S.pol={...S.lastPol};S.ap=clamp(S.ap-3,3,97);post(0,`Budget FAILS on the floor. Congress passes a continuing resolution — last year's policy stays.`);}
+  // 1) Policy-change pain (public) and base reaction
+  let dAp=0,dBs=0;
+  REV.forEach(x=>{const d=S.pol[x.k]-S.lastPol[x.k];dAp+=d*x.ap*(d>0?1:.45)});
+  OUT.forEach(x=>{const d=S.pol[x.k]-S.lastPol[x.k];const w=x.ap*(x.k==='ss'&&S.lockSS?2:1);dAp+=d>0?d*w*.35:d*w});
+  for(const k in S.pol)dBs+=(PL().w[k]||0)*(S.pol[k]-S.lastPol[k])*.45;
+  if(S.role==='citizen')dAp*=.6;
+  const p=project();
+  // 2) Economy
+  const revDelta=REV.reduce((a,x)=>a+REAL.rev[x.k]*(S.pol[x.k]/100),0)/S.gdp*100;
+  const spDelta=OUT.reduce((a,x)=>a+REAL.out[x.k]*(S.pol[x.k]/100),0)/S.gdp*100;
+  let g=2.1-.45*revDelta+.35*spDelta-.35*(S.fed-3.5)-(S.pol.customs>0?S.pol.customs*.006:0)+S.gBoost+S.conf+rnd(-.6,.6);
+  const dg=S.debtPublic/S.gdp*100; if(dg>120)g-=(dg-120)*.02;
+  let infl=.55*S.infl+.45*2.4+.25*(g-1.9)+.15*Math.max(0,p.defPct-5)+(S.pol.customs>0?S.pol.customs*.008:0)+S.inflBoost+rnd(-.3,.3);
+  infl=clamp(infl,-1,12); g=clamp(g,-8,7);
+  const nominal=1+(g+infl)/100;
+  S.debtPublic+=p.def; S.intra*=1.02; S.debtTotal=S.debtPublic+S.intra;
+  S.gdp*=nominal;
+  REV.forEach(x=>S.base.rev[x.k]*=nominal); S.base.rev.other*=nominal;
+  OUT.forEach(x=>S.base.out[x.k]*=(1+x.g+S.grow[x.k]));
+  // 3) Fed reaction and debt rollover
+  let tgt=1.0+infl+.5*(infl-2)+.5*(g-1.9);
+  if(S.fedMode==='hawk')tgt+=.4*(infl-2)+.25; if(S.fedMode==='dove')tgt-=.6;
+  tgt=clamp(tgt,.125,12);
+  let newFed=Math.round(clamp(S.fed+(tgt-S.fed)*.55,.125,12)*8)/8;
+  const fedMove=newFed-S.fed; S.fed=newFed;
+  const prem=Math.max(0,(dg-105)*.015)+Math.max(0,p.defPct-6.5)*.08+S.rBoost;
+  S.reff=clamp(S.reff+.3*((S.fed-.15+prem)-S.reff),.5,15);
+  // 4) Results-based public reaction (outsiders are blamed less for results)
+  const prev=S.hist[S.hist.length-1], drop=prev.defPct-p.defPct, blame=(S.role==='citizen'||S.role==='lobbyist')?.5:1;
+  let res=2.0*(g-1.9)-1.8*Math.max(0,infl-3);
+  res+=clamp(drop*(drop>0?2.5:.6),-1,5);
+  res-=Math.max(0,p.defPct-7)*1.0;                          // runaway deficits catch up with you
+  res-=Math.max(0,p.interest/p.R*100-22)*.15;                // interest crowding out everything
+  dAp+=res*blame;
+  if(p.def<=0)dAp+=5;
+  dAp+=(52-S.ap)*.15;
+  dBs+=(55-S.bs)*.06+(p.def<=0&&S.platform==='eagle'?3:0)-(S.role==='lobbyist'?9:0);
+  if(!passed)dBs-=3;
+  S.conf=clamp(drop*.3,-.5,.8);                             // next year's confidence boost/drag
+  S.ap=clamp(S.ap+dAp,3,97); S.bs=clamp(S.bs+dBs,0,100);
+  if(p.def<=0)S.balanced++;
+  const tierNow=p.defPct<=0?3:p.defPct<3?2:p.defPct<5?1:0;
+  if(tierNow>(S.tier||0)){S.tier=tierNow;post(0,['','🥉 BRONZE: deficit under 5% of GDP for the first time in years.','🥈 SILVER: deficit under 3% of GDP — the level economists call sustainable.','🥇 GOLD: the federal budget is BALANCED.'][tierNow]);}
+  S.hist.push({fy:S.fy,def:p.def,defPct:p.defPct,debt:S.debtTotal,ap:S.ap,bs:S.bs,fed:S.fed});
+  const fy=S.fy;S.yearsIn++;S.fy++;S.g=g;S.infl=infl;
+  S.lastPol={...S.pol};S.once=0;S.gBoost=0;S.inflBoost=0;S.rBoost*=.5;S.pass=0;
+  // midterms (president, end of 2nd year)
+  let mid='';
+  if(S.role==='president'&&S.yearsIn-(S.presStart||0)===2){S.house=S.ap+rnd(-4,4)>=46;mid=`<div class="card" style="margin-top:10px;border-color:${S.house?'var(--green)':'var(--red)'}"><div class="h" style="font-size:16px">🗳️ Midterms</div><div class="small">${S.house?'Your allies hold the House.':'You lost the House. Budgets just got harder to pass.'}</div></div>`;post(0,S.house?'Midterms: the President\'s allies hold the House.':'Midterm shock: the President loses the House.');}
+  if(S.role==='president'&&S.yearsIn-(S.presStart||0)===6){S.house=S.ap+rnd(-4,4)>=46;}
+  post(3,`FY${fy} ${p.def<=0?'SURPLUS':'deficit'}: ${B(Math.abs(p.def))}. Debt now ${B(S.debtTotal)}. ${p.def<=0?'Bond market loves it.':'Yields '+(S.reff>4?'climbing':'steady')+'.'}`);
+  post(0,`Fed ${fedMove>0?'RAISES':fedMove<0?'CUTS':'holds'} rates${fedMove?` by ${Math.abs(fedMove*100).toFixed(0)} bps`:''} to ${pct(S.fed,2)}.`,'a_fed');
+  if(Math.random()<.6)post(pick([2,4,5]),pick(S.ap>55?[`Honestly? Things feel like they're moving in the right direction.`,`Gas is cheaper, paycheck's stretching further. I'll take it.`]:[`Groceries up AGAIN. Who is running this country?`,`Interest on the debt is bigger than the defense budget and nobody's talking about it?!`,`me checking the national debt clock like it's a horror movie 😱`]));
+  const elec=checkElection();
+  const pose=elec.over?'cos_worried':dAp>=3?'cos_celebrate':dAp>0?'cos_happy':dAp<-4?'cos_facepalm':'cos_worried';
+  const quip=elec.over?'It\'s been an honor.':dAp>=3?'That is how you run a government!':dAp>0?'Solid year. Let\'s keep building.':dAp<-4?'Well… that happened. We regroup.':'Rough patch. We need results, not excuses.';
+  modal(`<div class="cos" style="margin-bottom:8px"><div class="cosimg" style="${bgS(pose)};width:80px;height:104px"></div><div><div class="h" style="color:var(--gold2);font-size:13px">FY${fy} Year-End Report</div>
+   <div class="h" style="font-size:24px;margin:2px 0 4px">${passed?(p.def<=0?'Budget Balanced! 🎉':'Budget Passed'):'Budget Failed — CR'}</div><div class="small">${COS_NAME}: "${quip}"</div></div></div>
+   <div class="kv"><span>${p.def<=0?'Surplus':'Deficit'}</span><b style="color:${p.def<=0?'#7fe3a2':'#ff9a94'}">${B(Math.abs(p.def))} (${pct(Math.abs(p.defPct))} GDP)</b></div>
+   <div class="kv"><span>National debt</span><b>${B(S.debtTotal)}</b></div>
+   <div class="kv"><span>Real GDP growth</span><b>${pct(g)}</b></div>
+   <div class="kv"><span>Inflation</span><b>${pct(infl)}</b></div>
+   <div class="kv"><span>Fed funds rate</span><b>${pct(S.fed,2)} ${fedMove>0?'▲':fedMove<0?'▼':''}</b></div>
+   <div class="kv"><span>Interest paid</span><b>${B(p.interest)}</b></div>
+   <div class="kv"><span>${R.apName}</span><b style="color:${dAp>=0?'#7fe3a2':'#ff9a94'}">${Math.round(S.ap)}% (${dAp>=0?'+':''}${dAp.toFixed(1)})</b></div>
+   <div class="kv"><span>${PL().e} ${R.baseName}</span><b style="color:${dBs>=0?'#7fe3a2':'#ff9a94'}">${Math.round(S.bs)}% (${dBs>=0?'+':''}${dBs.toFixed(1)})</b></div>
+   ${mid}${elec.html||''}
+   <button class="btn wide" style="margin-top:12px" onclick="closeModal();${elec.over?'gameOver()':''}">${elec.over?'See final results':'Next fiscal year ▶'}</button>`,true);
+  if(!elec.over){dealCards();}
+  save();render();
+  if(p.def<=0&&!S.clipBal){S.clipBal=1;save();playClip('balanced');}
+  if(winClip){winClip=false;playClip('win');}
+  if(promoClip){playClip(promoClip);promoClip=null;}
+}
+function checkElection(){
+  const R=R_();
+  if(S.bs<5){
+    const t={president:['PRIMARIED','Your own party abandoned you. A challenger takes the nomination.'],congress:['PRIMARIED','Your party ran a challenger against you — and won.'],lobbyist:['FIRED BY CLIENTS','Your clients took their retainers elsewhere.'],citizen:['MOVEMENT FIZZLED','Your core supporters walked away.']}[S.role];
+    S.over={t:t[0],d:t[1]};return{over:true,html:`<p class="small" style="color:#ff9a94">${t[1]}</p>`};
+  }
+  if(S.role==='lobbyist'){
+    if(S.ap<15){S.over={t:'SCANDAL',d:'Public trust collapsed. No one will return your calls.'};return{over:true,html:`<p class="small" style="color:#ff9a94">Public trust has collapsed.</p>`}}
+    return{};
+  }
+  const yrs=S.fy-S.termStart; if(yrs%R.cycle!==0)return{};
+  if(S.role==='citizen'){
+    if(S.ap<15){S.over={t:'MOVEMENT FIZZLED',d:'Your supporters drifted away.'};return{over:true,html:`<p class="small" style="color:#ff9a94">Your movement has fizzled out.</p>`}}
+    if(S.ap<50)return{html:`<div class="card" style="margin-top:10px"><div class="h" style="font-size:16px">🗳️ Election Year</div><div class="small">Support is ${Math.round(S.ap)}% — not enough to run for Congress (need 50%). Keep building.</div></div>`};
+  }
+  const vote=clamp(S.ap+(S.bs-50)*.12+(S.role==='congress'?10:7)+rnd(-4,4),5,95), won=vote>=50;
+  let html=`<div class="card" style="margin-top:10px;border-color:${won?'var(--green)':'var(--red)'}"><div class="h" style="font-size:18px">🗳️ Election Night</div><div class="kv"><span>Your vote share</span><b>${vote.toFixed(1)}%</b></div><div class="small">${won?'You WIN.':'You LOSE.'}</div></div>`;
+  if(!won){S.over={t:'VOTED OUT',d:`The voters have spoken. You served ${S.yearsIn} years.`};return{over:true,html}}
+  post(0,`${S.role==='citizen'?'Movement candidate':'Incumbent'} wins with ${vote.toFixed(1)}%.`);winClip=true;
+  if(S.role==='citizen'){promote('congress');html+=`<p class="small" style="color:var(--gold2)">🎉 Your movement sent you to Congress! You're now Budget Committee chair.</p>`}
+  else if(S.role==='congress'&&S.ap>=60&&S.yearsIn>=4){promote('president');html+=`<p class="small" style="color:var(--gold2)">🇺🇸 You ran for President — and WON. Welcome to the White House.</p>`}
+  else if(S.role==='president'&&S.yearsIn-(S.presStart||0)>=8){winClip=false;S.over={t:'TERM LIMITED',d:'Two full terms. History will judge your budgets.'};return{over:true,html:html+`<p class="small">You've served the constitutional maximum.</p>`}}
+  return{html};
+}
+function promote(role){promoClip='open_'+role;S.promoted.push(S.role);S.role=role;S.termStart=S.fy;if(role==='president'){S.presStart=S.yearsIn;S.house=true;}}
+function gameOver(){
+  if(S.over&&S.over.t!=='TERM LIMITED'&&!S.clipOut){S.clipOut=1;save();playClip('out');}
+  const sc=score();if(sc>best){best=sc;try{localStorage.setItem(KEY+'_best',best)}catch(e){}}
+  modal(`<div style="text-align:center"><div class="bigav" style="${bgS(R_().img)};margin:0 auto 10px"></div>
+   <div class="h" style="font-size:30px;color:var(--gold2)">${S.over.t}</div><p class="small">${S.over.d}</p>
+   <div class="card" style="text-align:left"><div class="kv"><span>Years in power</span><b>${S.yearsIn}</b></div><div class="kv"><span>Deficit medal</span><b>${TIERS[S.tier||0]}</b></div><div class="kv"><span>Balanced budgets</span><b>${S.balanced}</b></div>
+   <div class="kv"><span>Final ${R_().apName.toLowerCase()}</span><b>${Math.round(S.ap)}%</b></div><div class="kv"><span>Debt change</span><b>${S.debtTotal<=S.startDebt?'−':'+'}${B(Math.abs(S.debtTotal-S.startDebt))}</b></div>
+   <div class="kv"><span>SCORE</span><b style="color:var(--gold2);font-size:18px">${sc.toLocaleString()}</b></div><div class="kv"><span>Best</span><b>${best.toLocaleString()}</b></div></div>
+   <button class="btn wide green" onclick="openFeedback()">💬 Send feedback to the developer</button>
+   <button class="btn wide" style="margin-top:8px" onclick="newGame()">Play Again</button></div>`,true);
+}
+function newGame(){S=null;try{localStorage.removeItem(KEY)}catch(e){};closeModal();renderTitle()}
+
+/* ---------- TITLE / ROLE SELECT ---------- */
+let selRole='president', selPlat='eagle';
+function renderTitle(){
+  const showPlat=selRole!=='lobbyist';
+  $('#titleRoot').innerHTML=`<div class="title" style="${bgS('title')}"><div class="inner">
+   <div class="logo h">Federal<br>Budget <em>Tycoon</em></div>
+   <button class="btn ghost" style="padding:6px 10px;font-size:12px;margin-top:6px" onclick="playIntro(true)">▶ Watch intro</button>
+   <p class="small" style="color:#cdd8ea;margin:8px 0 2px">The U.S. owes $40.4 trillion. The deficit is $2 trillion a year. Interest alone costs more than the military. Your turn.</p>
+   <div class="roles">${Object.entries(ROLES).map(([k,r])=>`<button class="rolecard ${selRole===k?'on':''}" onclick="selRole='${k}';renderTitle()"><div class="pic" style="${bgS(r.img)}"></div><b>${r.n}</b><span>${r.d}</span></button>`).join('')}</div>
+   ${showPlat?`<div class="tiny h" style="margin-bottom:6px">Your ${selRole==='citizen'?'movement\'s cause':'party'}</div><div class="plat">${['eagle','torch'].map(k=>`<button class="platbtn ${selPlat===k?'on':''}" onclick="selPlat='${k}';renderTitle()"><b>${PLATFORMS[k].e} ${PLATFORMS[k].n}</b><span>${PLATFORMS[k].d}</span></button>`).join('')}</div>`:''}
+   <input id="pname" maxlength="22" placeholder="Your name" value="" style="width:100%;margin:0 0 10px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e2142;color:#fff;font-size:15px;font-family:inherit">
+   <button class="btn wide" onclick="startGame()">Take Office as ${ROLES[selRole].n}</button>
+   <p class="datanote" style="text-align:center;margin-top:10px">Real FY2026 data from Treasury, CBO & the Federal Reserve. Parties and people are fictional. Not affiliated with any government agency.</p>
+  </div></div>`;
+}
+function startGame(){
+  const el=$('#pname'), nm=el?(el.value||'').trim():'';
+  TEL.games=(TEL.games||0)+1;telSave();
+  S=fresh(selRole,selPlat);S.name=nm||({president:'President Morgan',congress:'Rep. Ellis',lobbyist:'Chase Whitmore',citizen:'Danny Reyes'})[selRole];
+  dealCards();
+  post(0,`Day one: ${S.name} takes on a $${(REAL.debtTotal/1000).toFixed(1)}T debt and a $2.0T deficit. Good luck.`);
+  post(1,`Reminder: net interest was $1.14 TRILLION last year — more than the entire defense budget. 🦅`);
+  $('#titleRoot').innerHTML='';tab='office';save();render();
+  if(!tutSeen())pendingTut=true;
+  playClip('open_'+S.role);
+}
+function render(){
+  if(!S)return;
+  renderTop();renderNav();
+  $('#main').innerHTML={office:renderOffice,budget:renderBudget,economy:renderEconomy,polls:renderPolls,news:renderNews}[tab]();
+}
+/* ---------- TESTER TELEMETRY (stays on the device; only sent if the tester emails feedback) ---------- */
+const FB_TO='iverycapital2002@gmail.com', BUILD='2026.11.22';
+let TEL={};try{TEL=JSON.parse(localStorage.getItem('fbt_tel')||'{}')}catch(e){TEL={}}
+function telSave(){try{localStorage.setItem('fbt_tel',JSON.stringify(TEL))}catch(e){}}
+TEL.sessions=(TEL.sessions||0)+1;TEL.first=TEL.first||Date.now();telSave();
+setInterval(()=>{if(document.visibilityState==='visible'){TEL.playSec=(TEL.playSec||0)+15;telSave();}},15000);
+function devName(){const u=navigator.userAgent;const d=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Other';
+  const b=/CriOS|Chrome/.test(u)&&!/Edg/.test(u)?'Chrome':/Edg/.test(u)?'Edge':/Firefox|FxiOS/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'Browser';return d+' / '+b;}
+let FB={};
+function fbPick(k,v,el){FB[k]=v;el.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+function fbOpts(k,vals){return `<div class="opts">${vals.map(v=>`<button class="opt${FB[k]===v?' on':''}" onclick="fbPick('${k}','${v}',this)">${v}</button>`).join('')}</div>`}
+function openFeedback(){
+  modal(`<div class="fb"><div class="h" style="font-size:22px;color:var(--gold2)">💬 Tester feedback</div>
+   <p class="small" style="margin:4px 0 0">Two minutes, brutally honest. Your answers plus a few game stats go to the developer by email. No personal data is collected.</p>
+   <div class="q2">How fun was it? (1 = boring, 5 = hooked)</div>${fbOpts('fun',['1','2','3','4','5'])}
+   <div class="q2">Did you understand what to do?</div>${fbOpts('clear',['Yes','Mostly','No'])}
+   <div class="q2">Would you play again?</div>${fbOpts('again',['Yes','Maybe','No'])}
+   <div class="q2">Would you pay $2.99 for the full game?</div>${fbOpts('pay',['Yes','Maybe','No'])}
+   <div class="q2">Where did you get confused, bored, or want to quit?</div><textarea id="fbConf" placeholder="Be specific — the screen or moment.">${FB.conf||''}</textarea>
+   <div class="q2">One thing you'd change?</div><textarea id="fbChange">${FB.change||''}</textarea>
+   <button class="btn wide green" style="margin-top:14px" onclick="sendFeedback()">✉️ Send feedback</button>
+   <button class="btn ghost wide" style="margin-top:8px" onclick="copyFeedback()">📋 Copy instead (no email app)</button>
+   <button class="btn ghost wide" style="margin-top:8px" onclick="fbBack()">← Back</button></div>`,true);
+}
+function fbBack(){FB.conf=($('#fbConf')||{}).value||FB.conf;FB.change=($('#fbChange')||{}).value||FB.change;if(S&&S.over)gameOver();else closeModal();}
+function fbBody(){
+  FB.conf=($('#fbConf')||{}).value||'';FB.change=($('#fbChange')||{}).value||'';
+  const L=[`FEDERAL BUDGET TYCOON - TESTER FEEDBACK (build ${BUILD})`,'',
+   `Fun (1-5): ${FB.fun||'-'}`,`Understood what to do: ${FB.clear||'-'}`,`Play again: ${FB.again||'-'}`,`Pay $2.99: ${FB.pay||'-'}`,
+   `Confused/bored/quit: ${FB.conf||'-'}`,`Would change: ${FB.change||'-'}`,'','--- auto stats ---'];
+  if(S&&S.started){const p=project();L.push(`Role: ${S.role}${S.role!=='lobbyist'?' / '+S.platform:''}`,`Years played: ${S.yearsIn}`,`Ending: ${S.over?S.over.t:'still playing'}`,
+    `Final ${R_().apName}: ${Math.round(S.ap)}% | ${R_().baseName}: ${Math.round(S.bs)}%`,`Deficit now: ${pct(Math.abs(p.defPct))} of GDP | Medal: ${TIERS[S.tier||0]}`,`Defaulted: ${S.defaulted?'yes':'no'}`);}
+  L.push(`Games started: ${TEL.games||0} | Sessions: ${TEL.sessions||1} | Play time: ${Math.round((TEL.playSec||0)/60)} min`,
+   `Intro: ${TEL.intro||'not seen'}`,`Tutorial: ${TEL.tut||'not seen'}`,`Cutscenes skipped: ${TEL.clipSkips||0} of ${TEL.clips||0}`,`Device: ${devName()}`);
+  return L.join('\n');
+}
+function sendFeedback(){const body=fbBody();const subj=`FBT Feedback - ${S&&S.started?S.role:'no game'} - fun ${FB.fun||'?'}/5`;
+  TEL.fbSent=(TEL.fbSent||0)+1;telSave();
+  location.href=`mailto:${FB_TO}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  setTimeout(()=>toast('Thanks! If no email opened, use "Copy instead".'),800);}
+function copyFeedback(){const t=`To: ${FB_TO}\n\n`+fbBody();
+  const done=()=>toast('Copied — paste it into a text or email to the developer.');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>prompt('Copy this:',t));else prompt('Copy this:',t);}
+/* ---------- 60-SECOND TUTORIAL (first game, replayable) ---------- */
+let tutI=-1, pendingTut=false;
+function tutSeen(){try{return localStorage.getItem('fbt_tut')==='1'}catch(e){return true}}
+const TUT=[
+ {tab:'office',sel:()=>document.getElementById('top'),pose:'cos_happy',t:()=>`I'm ${COS_NAME}, your ${R_().cos}. Sixty-second tour. Up top: <b>${R_().apName}</b> and your <b>${R_().baseName}</b>. Let either one collapse and you're finished.`},
+ {tab:'office',sel:()=>document.querySelector('#main .decision'),pose:'cos_neutral',t:()=>`Every year I'll bring you decisions. The tags show what each choice moves: <b style="color:#7fe3a2">green helps</b>, <b style="color:#ff9a94">red hurts</b>.`},
+ {tab:'budget',sel:()=>document.getElementById('ledger'),pose:'cos_worried',t:()=>`This is the real federal budget. Spending runs about <b>$2 trillion</b> more than revenue. That gap is the <b>deficit</b>, and every dollar of it is added to the <b>debt</b>.`},
+ {tab:'budget',sel:()=>document.querySelector('#main .slider'),pose:'cos_neutral',t:()=>`Drag the sliders to raise taxes or cut spending, up to <b>±${R_().cap} points a year</b>. The pain hits now. The credit comes later, when results show up.`},
+ {tab:'budget',sel:()=>[...document.querySelectorAll('#main .kv')].find(e=>e.textContent.includes('Net interest')),pose:'cos_worried',t:()=>`Watch <b>net interest</b>. More debt plus higher Fed rates means bigger interest bills, money that buys nothing. Push the debt past the legal <b>ceiling</b> and you'll face a showdown.`},
+ {tab:'office',sel:()=>document.querySelector('#main button[onclick^="submitBudget"]'),pose:'cos_celebrate',t:()=>`Answer the decisions, then send your budget. Shrink the deficit, keep the public with you, and survive your elections. Good luck, boss.`},
+];
+function startTut(){if(!S)return;document.body.classList.add('tut-on');tutI=0;showTut();}
+function showTut(){
+  document.querySelectorAll('.tut-hi').forEach(e=>e.classList.remove('tut-hi'));
+  const old=document.getElementById('tutRoot');if(old)old.remove();
+  if(tutI<0||tutI>=TUT.length){endTut();return;}
+  const st=TUT[tutI];
+  if(tab!==st.tab){tab=st.tab;render();}
+  const el=st.sel(); if(el){el.classList.add('tut-hi');try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+  const last=tutI===TUT.length-1;
+  const d=document.createElement('div');d.id='tutRoot';d.className='tut-sheet';
+  d.innerHTML=`<div class="cosimg" style="${bgS(st.pose)}"></div><div class="grow"><div class="tt">${st.t()}</div><div class="row2"><button class="btn ghost" style="padding:6px 10px;font-size:12px" onclick="endTut()">Skip tour</button><span class="tiny">${tutI+1} / ${TUT.length}</span><button class="btn" style="padding:7px 14px" onclick="tutI++;showTut()">${last?"Let's go ▶":'Next ▸'}</button></div></div>`;
+  document.body.appendChild(d);
+}
+function endTut(){if(tutI>=0){TEL.tut=tutI>=TUT.length?'completed':'skipped at step '+(tutI+1)+' of '+TUT.length;telSave();}tutI=-1;pendingTut=false;document.body.classList.remove('tut-on');document.querySelectorAll('.tut-hi').forEach(e=>e.classList.remove('tut-hi'));const r=document.getElementById('tutRoot');if(r)r.remove();try{localStorage.setItem('fbt_tut','1')}catch(e){};if(S&&S.started){tab='office';render();window.scrollTo(0,0);}}
+/* ---------- SECTION CUTSCENES (skippable) ---------- */
+let winClip=false,promoClip=null;
+let clipQ=[];const CLIPV=2;
+function playClip(name){
+  if(document.getElementById('clipRoot')){clipQ.push(name);return;}
+  const root=document.createElement('div');root.className='intro';root.id='clipRoot';
+  const av=(name==='win'&&S)?`<div class="clipav" style="${bgS(R_().img)}"></div>`:'';
+  root.innerHTML=`<video id="clipVid" playsinline preload="auto" src="${CLIPURL[name]}"></video>${av}<button class="skip" onclick="endClip()">Skip ▶</button>`;
+  document.body.appendChild(root);
+  const v=document.getElementById('clipVid');const done=()=>{if(document.getElementById('clipRoot')===root)endClip();};v.onended=done;v.onerror=done;
+  v.muted=false;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{if(!root.isConnected)return;v.muted=true;v.play().catch(done);});
+}
+function endClip(){const r=document.getElementById('clipRoot');if(r){const v=r.querySelector('video');if(v){TEL.clips=(TEL.clips||0)+1;if(!v.ended&&(v.currentTime||0)<(v.duration||10)-.6)TEL.clipSkips=(TEL.clipSkips||0)+1;telSave();v.pause();}r.remove();}if(clipQ.length)playClip(clipQ.shift());else if(pendingTut){pendingTut=false;setTimeout(startTut,350);}}
+/* ---------- INTRO CINEMATIC (first launch, skippable) ---------- */
+let seenIntro=false; try{seenIntro=localStorage.getItem('fbt_intro')==='1'}catch(e){}
+function playIntro(fromButton){
+  const root=document.createElement('div');root.className='intro';root.id='introRoot';
+  root.innerHTML=`<video id="introVid" playsinline preload="auto" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/90df963d-9824-47d9-af9e-7f7195f9053b.mp4"></video><button class="skip" onclick="endIntro()">Skip ▶</button>`+
+    (fromButton?'':`<div class="tap" id="introTap" onclick="startIntroVid()"><div class="logo h">Federal<br>Budget <em>Tycoon</em></div><div class="small" style="color:#cdd8ea">Tap to begin</div></div>`);
+  document.body.appendChild(root);
+  const v=document.getElementById('introVid'); v.onended=endIntro; v.onerror=endIntro;
+  if(fromButton)startIntroVid();
+}
+function startIntroVid(){const t=document.getElementById('introTap');if(t)t.remove();const v=document.getElementById('introVid');if(!v)return;v.muted=false;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().catch(endIntro);});}
+function endIntro(){const r=document.getElementById('introRoot');if(r){const v=r.querySelector('video');if(v){const t=Math.round(v.currentTime||0);TEL.intro=(v.ended||t>=29)?'watched all 30s':'skipped at '+t+'s';telSave();v.pause();}r.remove();}try{localStorage.setItem('fbt_intro','1')}catch(e){};seenIntro=true;}
+function boot(){if(S&&S.started){render();if(S.over)gameOver();}else{renderTitle();if(!seenIntro)playIntro(false);}}
+(function(){const L=document.createElement('div');L.id='bootLoad';L.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#07111f;color:#FFD36E;font:800 18px Montserrat,system-ui;z-index:99';L.textContent='Loading Federal Budget Tycoon…';document.body.appendChild(L);
+ const done=()=>{L.remove();try{if(IMG['icon-180']){document.getElementById('favi').href=IMG['icon-180'];document.getElementById('touchi').href=IMG['icon-180'];}}catch(e){};boot();};
+ fetch(CDN+'8b9f5f2c-1d53-4b0e-a2ca-20427bfd0559.json').then(r=>r.json()).then(j=>{IMG=j;done();}).catch(done);})();
+</script>
+</body>
+</html>
