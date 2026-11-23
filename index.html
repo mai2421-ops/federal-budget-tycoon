@@ -135,7 +135,7 @@ const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-let IMG={};const CDN='https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/',CLIPURL={ceiling:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/2c323324-5ceb-4217-90d5-48708a8da27b.mp4',win:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/a39e0c28-8df7-4f3f-877b-7a00ae91fd5c.mp4',default:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/83658e56-3df3-41c6-beff-4b18a3a4e545.mp4',balanced:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/a3d8dc6b-6ede-460f-9f11-0229f7725a24.mp4',out:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/33e8b65f-6cdb-4f48-a791-4c9c7f37be5b.mp4',open_president:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/dac094d0-62af-456c-b8c5-caa7aab56283.mp4',open_congress:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/5569f5ce-a062-43e1-9657-009c89877c73.mp4',open_lobbyist:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/baf6f496-44d7-4fb6-98c5-fa1ce1ac2316.mp4',open_citizen:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/ea0ef0ff-23ad-4197-8191-1127acb7e065.mp4'};const A=n=>IMG[n]||'';
+let IMG={};const CDN='https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/',CLIPURL={ceiling:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/2c323324-5ceb-4217-90d5-48708a8da27b.mp4',win:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/a39e0c28-8df7-4f3f-877b-7a00ae91fd5c.mp4',default:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/83658e56-3df3-41c6-beff-4b18a3a4e545.mp4',balanced:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/a3d8dc6b-6ede-460f-9f11-0229f7725a24.mp4',out:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/33e8b65f-6cdb-4f48-a791-4c9c7f37be5b.mp4',open_president:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/dac094d0-62af-456c-b8c5-caa7aab56283.mp4',open_congress:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/5569f5ce-a062-43e1-9657-009c89877c73.mp4',open_lobbyist:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/baf6f496-44d7-4fb6-98c5-fa1ce1ac2316.mp4',open_citizen:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/ea0ef0ff-23ad-4197-8191-1127acb7e065.mp4',cr_econ:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/c1186b12-28bc-4dec-a61c-488e64a07218.mp4',cr_disaster:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/388431bf-9d8b-4145-9060-74fff7d399d9.mp4',cr_strike:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/b0ea5676-8821-4aa1-8fe7-6020fa1e1545.mp4',cr_finance:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/d966deeb-01f3-4209-bfbb-750cac1f9b83.mp4',legacy:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ABoQGYUVlt2YQTERKUZSm9qYMv/4508e45d-da39-4053-9b21-9e54c6feefed.mp4'};const A=n=>IMG[n]||'';
 function B(n){const s=n<0?'−':'';n=Math.abs(n);return n>=1000?`${s}$${(n/1000).toFixed(2)}T`:`${s}$${Math.round(n)}B`;}
 const pct=(x,d=1)=>`${x.toFixed(d)}%`;
 
@@ -258,7 +258,19 @@ const CRISES=[
  {id:'shutdown',t:'SHUTDOWN SHOWDOWN',img:'bg_capitol',q:'Funding runs out Friday. Hardliners on both sides refuse to budge.',a:{l:'Pass a stopgap',s:'Kick the can',fx:{ap:-1,pass:.05,b:{eagle:-2,torch:-1}}},b:{l:'Let it shut down',s:'Make a stand',fx:{ap:-5,g:-.2,once:5,b:{eagle:3,torch:2}}}},
  {id:'energy',t:'ENERGY BREAKTHROUGH',img:'bg_lincoln',q:'A U.S. lab announced a cheap battery breakthrough. Investors are pouring in.',good:true,a:{l:'Back it big',s:'Speed it up',fx:{once:-20,g:.6,ap:3}},b:{l:'Collect the royalties',s:'Bank the cash',fx:{once:40,g:.3,ap:1}}},
  {id:'olympics',t:'OLYMPIC BOOM',img:'bg_whitehouse',q:'The Summer Games in Los Angeles are a hit. Tourism and tax receipts are surging.',good:true,a:{l:'Victory lap',s:'Take credit',fx:{ap:3,g:.2}},b:{l:'Bank the windfall',s:'Quietly',fx:{once:30,ap:1}}},
+ {id:'teachers',t:'NATIONAL TEACHERS STRIKE',img:'bg_protest',q:'Teachers in 30 states walked out over pay and class sizes. Schools are closed and parents are furious.',a:{l:'Federal pay grants',s:'$40B',fx:{once:-40,ap:4,b:{torch:4,eagle:-3}}},b:{l:'Stay out of it',s:"States' problem",fx:{ap:-4,g:-.1,b:{eagle:2,torch:-4}}}},
+ {id:'laborstrike',t:'GENERAL LABOR STRIKE',img:'bg_protest',q:'Auto, port and warehouse unions launched a coordinated strike. Supply lines are seizing up.',a:{l:'Broker a deal',s:'Wage settlement',fx:{ap:2,infl:.3,g:.1,b:{torch:3,clients:-3}}},b:{l:'Order them back',s:'Emergency powers',fx:{ap:-4,g:.05,b:{torch:-5,clients:4,eagle:2}}}},
+ {id:'capflight',stress:true,w:()=>0,t:'CORPORATE EXODUS',img:'bg_lincoln',q:'Three Fortune 100 companies announce they will move their headquarters overseas, citing lower taxes abroad.',a:{l:'Match with tax breaks',s:'Corporate rate cut',fx:{rev:{corp:-12},ap:-2,b:{clients:6,torch:-4}}},b:{l:'Let them go',s:'Hold the line',fx:{rev:{corp:-8},g:-.3,ap:1,b:{torch:2,clients:-6}}}},
+ {id:'globalrec',stress:true,w:()=>0,t:'GLOBAL RECESSION',img:'bg_fed',q:'A financial crisis overseas has dragged the world economy into recession. Tax revenue is collapsing.',a:{l:'Stimulus package',s:'$300B',fx:{once:-300,g:.8,ap:3}},b:{l:'Ride it out',s:'Protect the budget',fx:{g:-1.4,ap:-5}}},
+ {id:'bondvig',stress:true,w:()=>0,t:'BOND VIGILANTES',img:'bg_fed',q:'Big investors are betting your budget discipline will not last. They are demanding higher interest rates.',a:{l:'Lock in long-term debt',s:'Pay a bit more now',fx:{r:.4}},b:{l:'Ignore them',s:'Risk a spike',fx:{r:.9,ap:-2}}},
+ {id:'retirees',stress:true,w:()=>0,t:'RETIREMENT WAVE',img:'bg_capitol',q:'Baby boomers are retiring at a record pace. Social Security and Medicare costs are surging.',a:{l:'Raise retirement age',s:'Phase in to 69',fx:{grow:{ss:-.006},ap:-6,b:{torch:-4}}},b:{l:'Pay the bills',s:'Costs rise',fx:{grow:{ss:.006,medicare:.004},ap:1}}},
 ];
+const CRISIS_CAT={recession:'econ',oil:'econ',tariffwar:'econ',housing:'econ',supply:'econ',globalrec:'econ',capflight:'econ',
+ hurricane:'disaster',wildfire:'disaster',pandemic:'disaster',cyber:'disaster',
+ railstrike:'strike',teachers:'strike',laborstrike:'strike',
+ bonds:'finance',downgrade:'finance',bankrun:'finance',bondvig:'finance'};
+CRISES.forEach(c=>{if(CRISIS_CAT[c.id])c.cat=CRISIS_CAT[c.id];});
+const STRESS_IDS=CRISES.filter(c=>c.stress).map(c=>c.id);
 /* Cabinet / team picks — each changes how the economy or Washington responds */
 const CABINET={
  treasury:{seat:'Treasury Secretary',img:'a_treasury',q:'Who runs the Treasury? They decide how markets see you.',opts:[
@@ -455,7 +467,7 @@ function cardHTML(){
   if(c.type==='crisis'){
     const x=CRISES.find(k=>k.id===c.id);
     return `<div class="decision ${x.good?'':'crisis'}"><div class="crisis-img" style="${bgS(x.img)}"></div>
-      <div class="h" style="font-size:12px;color:${x.good?'var(--gold2)':'#ff9a94'}">${x.good?'✨ Opportunity':'⚠️ Crisis'}</div><div class="h" style="font-size:22px">${x.t}</div>
+      <div class="h" style="font-size:12px;color:${x.good?'var(--gold2)':'#ff9a94'}">${x.good?'✨ Opportunity':x.stress?'🔥 Stress test: can your budget survive this?':'⚠️ Crisis'}</div><div class="h" style="font-size:22px">${x.t}</div>
       <div class="q" style="font-weight:500">${x.q}</div>
       <div class="choices"><button class="choice alt" onclick="decide(1)">${x.a.l}<small>${x.a.s}</small><div class="fx">${fxPills(x.a.fx)}</div></button>
       <button class="choice alt2" onclick="decide(0)">${x.b.l}<small>${x.b.s}</small><div class="fx">${fxPills(x.b.fx)}</div></button></div></div>`;
@@ -489,6 +501,8 @@ function renderOffice(){
     </div>
     <button class="btn wide ${pending?'':'green'}" ${pending?'disabled':''} onclick="submitBudget()">${pending?'Answer the decisions above':'🖊️ Send FY'+S.fy+' Budget to '+(S.role==='president'?'Congress':S.role==='congress'?'the House Floor':S.role==='lobbyist'?'Your Allies':'the People')}</button>
     <button class="btn ghost wide" style="margin-top:10px" onclick="startTut()">📘 Replay the 60-second tour</button>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" style="flex:1" onclick="toggleAudio('music')">🎵 Music: ${AUDS.music?'On':'Off'}</button><button class="btn ghost" style="flex:1" onclick="toggleAudio('voice')">🗣️ Narration: ${AUDS.voice?'On':'Off'}</button></div>
+    <button class="btn ghost wide" style="margin-top:8px" onclick="openStore()">⭐ Store (coming soon)</button>
     <button class="btn ghost wide" style="margin-top:8px" onclick="openFeedback()">💬 Send feedback to the developer</button>
     <p class="datanote" style="margin-top:12px">Starting numbers are real FY2026 actuals: revenue $5.40T, spending $7.40T, deficit ~$2.0T, debt $40.39T (Treasury/CBO); debt limit $41.1T; Fed funds 3.75–4.00%. Every year after FY2026 is simulated.</p>
   </div>`;
@@ -617,7 +631,9 @@ function dealCards(){
   const n=S.yearsIn===0?1:2;
   for(let i=0;i<n;i++){S.cards.push({type:'dec',i:pool[i]});S.usedCards=[...(S.usedCards||[]),pool[i]];}
   if(S.yearsIn>=2&&!S.bargained&&S.ap>=42&&S.role!=='citizen'&&Math.random()<.45)S.cards.push({type:'bargain'});
-  if(Math.random()<.45&&S.yearsIn>0){const c=pickCrisis();S.cards.push({type:'crisis',id:c.id});if(c.auto&&c.auto.g)S.gBoost+=c.auto.g;}
+  let stressed=false;
+  if(S.yearsIn>0&&((S.lowStreak||0)>=2||S.legacy)){const left=STRESS_IDS.filter(id=>!(S.stressUsed||[]).includes(id));if(left.length&&Math.random()<.45){const id=pick(left);S.stressUsed=[...(S.stressUsed||[]),id];S.cards.push({type:'crisis',id});stressed=true;}}
+  if(!stressed&&Math.random()<.45&&S.yearsIn>0){const c=pickCrisis();S.cards.push({type:'crisis',id:c.id});if(c.auto&&c.auto.g)S.gBoost+=c.auto.g;}
 }
 function applyFx(fx){
   if(!fx)return;
@@ -649,12 +665,12 @@ function ceiling(opt){
 function submitBudget(){
   const p=project();
   if(p.newTotal>S.ceiling && !S.cards.some(c=>c.type==='ceiling')){
-    S.cards.push({type:'ceiling'});save();render();window.scrollTo(0,0);toast('⚠️ Debt ceiling showdown!');if(!S.clipCeil){S.clipCeil=1;save();playClip('ceiling');}return;
+    S.cards.push({type:'ceiling'});save();render();window.scrollTo(0,0);toast('⚠️ Debt ceiling showdown!');playClip('ceiling');return;
   }
   finishYear();
 }
 function finishYear(){
-  const R=R_();
+  const R=R_(); const prevDebt=S.debtTotal;
   let passed=true;
   if(S.role==='president'||S.role==='congress'){passed=Math.random()<passChance();}
   if(!passed){S.pol={...S.lastPol};S.ap=clamp(S.ap-3,3,97);post(0,`Budget FAILS on the floor. Congress passes a continuing resolution — last year's policy stays.`);}
@@ -701,6 +717,7 @@ function finishYear(){
   if(p.def<=0)S.balanced++;
   const tierNow=p.defPct<=0?3:p.defPct<3?2:p.defPct<5?1:0;
   if(tierNow>(S.tier||0)){S.tier=tierNow;post(0,['','🥉 BRONZE: deficit under 5% of GDP for the first time in years.','🥈 SILVER: deficit under 3% of GDP — the level economists call sustainable.','🥇 GOLD: the federal budget is BALANCED.'][tierNow]);}
+  S.lowStreak=p.defPct<3?(S.lowStreak||0)+1:0;
   S.hist.push({fy:S.fy,def:p.def,defPct:p.defPct,debt:S.debtTotal,ap:S.ap,bs:S.bs,fed:S.fed});
   const fy=S.fy;S.yearsIn++;S.fy++;S.g=g;S.infl=infl;
   S.lastPol={...S.pol};S.once=0;S.gBoost=0;S.inflBoost=0;S.rBoost*=.5;S.pass=0;
@@ -731,12 +748,17 @@ function finishYear(){
   if(p.def<=0&&!S.clipBal){S.clipBal=1;save();playClip('balanced');}
   if(winClip){winClip=false;playClip('win');}
   if(promoClip){playClip(promoClip);promoClip=null;}
+  if(S.debtTotal<prevDebt){dcFrom=prevDebt;dcTo=S.debtTotal;playClip('debtclock');}
 }
 function checkElection(){
   const R=R_();
   if(S.bs<5){
     const t={president:['PRIMARIED','Your own party abandoned you. A challenger takes the nomination.'],congress:['PRIMARIED','Your party ran a challenger against you — and won.'],lobbyist:['FIRED BY CLIENTS','Your clients took their retainers elsewhere.'],citizen:['MOVEMENT FIZZLED','Your core supporters walked away.']}[S.role];
     S.over={t:t[0],d:t[1]};return{over:true,html:`<p class="small" style="color:#ff9a94">${t[1]}</p>`};
+  }
+  if(S.legacy){
+    if(S.ap<20){S.over={t:'LEGACY TARNISHED',d:'Public approval collapsed. The history books will not be kind.'};return{over:true,html:`<p class="small" style="color:#ff9a94">Your approval fell below 20%.</p>`}}
+    return{};
   }
   if(S.role==='lobbyist'){
     if(S.ap<15){S.over={t:'SCANDAL',d:'Public trust collapsed. No one will return your calls.'};return{over:true,html:`<p class="small" style="color:#ff9a94">Public trust has collapsed.</p>`}}
@@ -757,7 +779,21 @@ function checkElection(){
   return{html};
 }
 function promote(role){promoClip='open_'+role;S.promoted.push(S.role);S.role=role;S.termStart=S.fy;if(role==='president'){S.presStart=S.yearsIn;S.house=true;}}
+function legacyTitle(){const dd=S.debtTotal-S.startDebt;
+  if((S.tier||0)>=3&&dd<0)return ['🏛️ The Great Balancer','You balanced the budget AND cut the national debt. Presidents get monuments for less.'];
+  if((S.tier||0)>=3)return ['⚖️ The Balancer','You did what no president has done since 2001: balanced the federal budget.'];
+  if((S.tier||0)>=2)return ['🛡️ Fiscal Steward','You left the deficit at a sustainable level. Your successors inherit a fighting chance.'];
+  if((S.tier||0)>=1)return ['🧭 Steady Hand','You bent the curve. Not a revolution, but real progress.'];
+  if(dd>8000)return ['💸 The Big Spender','The debt soared on your watch. Historians will have notes.'];
+  return ['📜 The Caretaker','You kept the lights on. The hard choices are still waiting.'];}
+function legacyCard(){const L=legacyTitle(),dd=S.debtTotal-S.startDebt,best=Math.min(...S.hist.map(h=>h.defPct));
+  return `<div class="card" style="text-align:left;border-color:var(--gold)"><div class="h" style="font-size:13px;color:var(--gold2)">YOUR LEGACY</div><div class="h" style="font-size:22px;margin:2px 0">${L[0]}</div><p class="small" style="margin:0 0 6px">${L[1]}</p>
+   <div class="kv"><span>National debt</span><b style="color:${dd<=0?'#7fe3a2':'#ff9a94'}">${dd<=0?'−':'+'}${B(Math.abs(dd))}</b></div>
+   <div class="kv"><span>Balanced budgets</span><b>${S.balanced}</b></div><div class="kv"><span>Best deficit</span><b>${pct(best)} of GDP</b></div>
+   <div class="kv"><span>Leaving-office ${R_().apName.toLowerCase()}</span><b>${Math.round(S.ap)}%</b></div></div>`;}
+function continueLegacy(){S.legacy=true;S.over=null;closeModal();post(0,'Former President takes the helm of the bipartisan Fiscal Commission. No more campaigns, just results.','bg_capitol');dealCards();save();tab='office';render();window.scrollTo(0,0);toast('Legacy Mode: no more elections. Keep approval above 20% and the debt falling.');}
 function gameOver(){
+  if(S.over&&S.over.t==='TERM LIMITED'&&!S.clipLeg){S.clipLeg=1;save();playClip('legacy');}
   if(S.over&&S.over.t!=='TERM LIMITED'&&!S.clipOut){S.clipOut=1;save();playClip('out');}
   const sc=score();if(sc>best){best=sc;try{localStorage.setItem(KEY+'_best',best)}catch(e){}}
   modal(`<div style="text-align:center"><div class="bigav" style="${bgS(R_().img)};margin:0 auto 10px"></div>
@@ -765,7 +801,8 @@ function gameOver(){
    <div class="card" style="text-align:left"><div class="kv"><span>Years in power</span><b>${S.yearsIn}</b></div><div class="kv"><span>Deficit medal</span><b>${TIERS[S.tier||0]}</b></div><div class="kv"><span>Balanced budgets</span><b>${S.balanced}</b></div>
    <div class="kv"><span>Final ${R_().apName.toLowerCase()}</span><b>${Math.round(S.ap)}%</b></div><div class="kv"><span>Debt change</span><b>${S.debtTotal<=S.startDebt?'−':'+'}${B(Math.abs(S.debtTotal-S.startDebt))}</b></div>
    <div class="kv"><span>SCORE</span><b style="color:var(--gold2);font-size:18px">${sc.toLocaleString()}</b></div><div class="kv"><span>Best</span><b>${best.toLocaleString()}</b></div></div>
-   <button class="btn wide green" onclick="openFeedback()">💬 Send feedback to the developer</button>
+   ${S.over.t==='TERM LIMITED'?legacyCard()+`<button class="btn wide" style="margin-top:4px" onclick="continueLegacy()">🏛️ Continue in Legacy Mode</button>`:''}
+   <button class="btn wide green" style="margin-top:8px" onclick="openFeedback()">💬 Send feedback to the developer</button>
    <button class="btn wide" style="margin-top:8px" onclick="newGame()">Play Again</button></div>`,true);
 }
 function newGame(){S=null;try{localStorage.removeItem(KEY)}catch(e){};closeModal();renderTitle()}
@@ -802,7 +839,7 @@ function render(){
   $('#main').innerHTML={office:renderOffice,budget:renderBudget,economy:renderEconomy,polls:renderPolls,news:renderNews}[tab]();
 }
 /* ---------- TESTER TELEMETRY (stays on the device; only sent if the tester emails feedback) ---------- */
-const FB_TO='iverycapital2002@gmail.com', BUILD='2026.11.22';
+const FB_TO='iverycapital2002@gmail.com', BUILD='2026.11.23-v2';
 let TEL={};try{TEL=JSON.parse(localStorage.getItem('fbt_tel')||'{}')}catch(e){TEL={}}
 function telSave(){try{localStorage.setItem('fbt_tel',JSON.stringify(TEL))}catch(e){}}
 TEL.sessions=(TEL.sessions||0)+1;TEL.first=TEL.first||Date.now();telSave();
@@ -825,6 +862,15 @@ function openFeedback(){
    <button class="btn ghost wide" style="margin-top:8px" onclick="copyFeedback()">📋 Copy instead (no email app)</button>
    <button class="btn ghost wide" style="margin-top:8px" onclick="fbBack()">← Back</button></div>`,true);
 }
+const STORE=[
+ {id:'fullterm',e:'🇺🇸',n:'Full Term Unlock',p:'$2.99',d:'Play every year of every term. First 4 years stay free.'},
+ {id:'hints',e:'🧠',n:'Advisor Hints (10)',p:'$0.99',d:'Maya tells you which choice protects your numbers.'},
+ {id:'office',e:'🛋️',n:'Office Makeover',p:'$1.99',d:'Redecorate your office and unlock new portraits.'},
+ {id:'second',e:'⏪',n:'Second Chance',p:'$0.99',d:'Undo one crisis decision per game.'}];
+function openStore(){modal(`<div class="h" style="font-size:22px;color:var(--gold2)">⭐ Store</div><p class="small" style="margin:4px 0 10px">Coming in the App Store version. Tap anything you'd actually buy — it tells the developer what to build first.</p>
+  ${STORE.map(x=>`<div class="card" style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div style="font-size:28px">${x.e}</div><div class="grow"><b>${x.n}</b><div class="tiny">${x.d}</div></div><button class="btn" style="padding:8px 12px" onclick="storeTap('${x.id}')">${x.p}</button></div>`).join('')}
+  <button class="btn ghost wide" onclick="closeModal()">Close</button>`);}
+function storeTap(id){TEL.store=TEL.store||{};TEL.store[id]=(TEL.store[id]||0)+1;telSave();toast('Coming soon in the App Store version. Your vote was counted, thanks!');}
 function fbBack(){FB.conf=($('#fbConf')||{}).value||FB.conf;FB.change=($('#fbChange')||{}).value||FB.change;if(S&&S.over)gameOver();else closeModal();}
 function fbBody(){
   FB.conf=($('#fbConf')||{}).value||'';FB.change=($('#fbChange')||{}).value||'';
@@ -834,7 +880,7 @@ function fbBody(){
   if(S&&S.started){const p=project();L.push(`Role: ${S.role}${S.role!=='lobbyist'?' / '+S.platform:''}`,`Years played: ${S.yearsIn}`,`Ending: ${S.over?S.over.t:'still playing'}`,
     `Final ${R_().apName}: ${Math.round(S.ap)}% | ${R_().baseName}: ${Math.round(S.bs)}%`,`Deficit now: ${pct(Math.abs(p.defPct))} of GDP | Medal: ${TIERS[S.tier||0]}`,`Defaulted: ${S.defaulted?'yes':'no'}`);}
   L.push(`Games started: ${TEL.games||0} | Sessions: ${TEL.sessions||1} | Play time: ${Math.round((TEL.playSec||0)/60)} min`,
-   `Intro: ${TEL.intro||'not seen'}`,`Tutorial: ${TEL.tut||'not seen'}`,`Cutscenes skipped: ${TEL.clipSkips||0} of ${TEL.clips||0}`,`Device: ${devName()}`);
+   `Intro: ${TEL.intro||'not seen'}`,`Store taps: ${TEL.store?Object.entries(TEL.store).map(([k,v])=>k+' x'+v).join(', '):'none'}`,`Audio: music ${AUDS.music?'on':'off'}, narration ${AUDS.voice?'on':'off'}`,`Tutorial: ${TEL.tut||'not seen'}`,`Cutscenes skipped: ${TEL.clipSkips||0} of ${TEL.clips||0}`,`Device: ${devName()}`);
   return L.join('\n');
 }
 function sendFeedback(){const body=fbBody();const subj=`FBT Feedback - ${S&&S.started?S.role:'no game'} - fun ${FB.fun||'?'}/5`;
@@ -845,6 +891,7 @@ function copyFeedback(){const t=`To: ${FB_TO}\n\n`+fbBody();
   const done=()=>toast('Copied — paste it into a text or email to the developer.');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>prompt('Copy this:',t));else prompt('Copy this:',t);}
 /* ---------- 60-SECOND TUTORIAL (first game, replayable) ---------- */
+setTimeout(()=>{const _r=render;render=function(){_r.apply(this,arguments);setTimeout(cardHook,60);};},0);
 let tutI=-1, pendingTut=false;
 function tutSeen(){try{return localStorage.getItem('fbt_tut')==='1'}catch(e){return true}}
 const TUT=[
@@ -867,13 +914,60 @@ function showTut(){
   const d=document.createElement('div');d.id='tutRoot';d.className='tut-sheet';
   d.innerHTML=`<div class="cosimg" style="${bgS(st.pose)}"></div><div class="grow"><div class="tt">${st.t()}</div><div class="row2"><button class="btn ghost" style="padding:6px 10px;font-size:12px" onclick="endTut()">Skip tour</button><span class="tiny">${tutI+1} / ${TUT.length}</span><button class="btn" style="padding:7px 14px" onclick="tutI++;showTut()">${last?"Let's go ▶":'Next ▸'}</button></div></div>`;
   document.body.appendChild(d);
+  stopVO();playVO(tutI===0?'t1_'+S.role:'t'+(tutI+1));
 }
-function endTut(){if(tutI>=0){TEL.tut=tutI>=TUT.length?'completed':'skipped at step '+(tutI+1)+' of '+TUT.length;telSave();}tutI=-1;pendingTut=false;document.body.classList.remove('tut-on');document.querySelectorAll('.tut-hi').forEach(e=>e.classList.remove('tut-hi'));const r=document.getElementById('tutRoot');if(r)r.remove();try{localStorage.setItem('fbt_tut','1')}catch(e){};if(S&&S.started){tab='office';render();window.scrollTo(0,0);}}
+function endTut(){stopVO();if(tutI>=0){TEL.tut=tutI>=TUT.length?'completed':'skipped at step '+(tutI+1)+' of '+TUT.length;telSave();}tutI=-1;pendingTut=false;document.body.classList.remove('tut-on');document.querySelectorAll('.tut-hi').forEach(e=>e.classList.remove('tut-hi'));const r=document.getElementById('tutRoot');if(r)r.remove();try{localStorage.setItem('fbt_tut','1')}catch(e){};if(S&&S.started){tab='office';render();window.scrollTo(0,0);}}
+/* ---------- AUDIO: narration (one sprite file) + background music ---------- */
+const AUD={vo:CDN+'e45ed6d4-bbdd-498b-bafe-c5a1d01bd2cd.mp3',music:CDN+'1789e822-c73f-4114-ad70-044acf490685.mp3'};
+const VOMAP={"d0":[0.0,6.77],"d1":[7.32,11.61],"d2":[12.16,16.21],"d3":[16.76,22.81],"d4":[23.36,26.85],"d5":[27.4,32.33],"d6":[32.88,36.93],"d7":[37.48,42.57],"d8":[43.12,47.01],"d9":[47.56,52.01],"d10":[52.56,58.05],"d11":[58.6,62.73],"d12":[63.28,66.45],"d13":[67.0,72.25],"d14":[72.8,77.89],"d15":[78.44,81.77],"d16":[82.32,87.65],"d17":[88.2,94.09],"d18":[94.64,102.21],"d19":[102.76,108.65],"d20":[109.2,115.09],"d21":[115.64,119.37],"d22":[119.92,125.41],"d23":[125.96,132.09],"d24":[132.64,137.09],"d25":[137.64,142.41],"d26":[142.96,148.53],"d27":[149.08,153.61],"d28":[154.16,159.41],"d29":[159.96,164.81],"d30":[165.36,169.25],"d31":[169.8,175.93],"d32":[176.48,181.01],"d33":[181.56,188.17],"d34":[188.72,193.09],"d35":[193.64,197.21],"d36":[197.76,203.17],"d37":[203.72,207.93],"d38":[208.48,211.57],"d39":[212.12,215.13],"d40":[215.68,220.77],"d41":[221.32,223.93],"c_recession":[224.48,229.49],"c_war":[230.04,235.21],"c_hurricane":[235.76,241.73],"c_oil":[242.28,247.93],"c_bonds":[248.48,254.37],"c_downgrade":[254.92,261.21],"c_ai":[261.76,268.37],"c_pandemic":[268.92,273.85],"c_tariffwar":[274.4,280.69],"c_rally":[281.24,287.21],"c_scandal":[287.76,293.17],"c_cyber":[293.72,300.89],"c_wildfire":[301.44,308.85],"c_bankrun":[309.4,316.81],"c_housing":[317.36,322.93],"c_railstrike":[323.48,330.01],"c_supply":[330.56,337.17],"c_shutdown":[337.72,344.09],"c_energy":[344.64,351.25],"c_olympics":[351.8,359.61],"c_teachers":[360.16,369.41],"c_laborstrike":[369.96,377.93],"c_capflight":[378.48,387.49],"c_globalrec":[388.04,396.73],"c_bondvig":[397.28,406.21],"c_retirees":[406.76,414.33],"t1_president":[414.88,426.61],"t1_congress":[427.16,438.97],"t1_lobbyist":[439.52,450.45],"t1_citizen":[451.0,462.17],"t2":[462.72,470.69],"t3":[471.24,481.69],"t4":[482.24,490.13],"t5":[490.68,503.21],"t6":[503.76,514.29]};
+let AUDS={music:true,voice:true};try{Object.assign(AUDS,JSON.parse(localStorage.getItem('fbt_audio')||'{}'))}catch(e){}
+const bgm=new Audio();bgm.loop=true;bgm.volume=.22;bgm.preload='none';
+const vo=new Audio();vo.preload='none';let voEnd=0,pendingVO=null,audInit=false;
+function audSrc(){if(audInit)return;audInit=true;bgm.src=AUD.music;vo.src=AUD.vo;}
+vo.addEventListener('timeupdate',()=>{if(voEnd&&vo.currentTime>=voEnd){vo.pause();voEnd=0;duck(false);}});
+function duck(on){bgm.volume=on?.06:.22;}
+function busy(){return !!(document.getElementById('clipRoot')||document.getElementById('introRoot'));}
+function musicStart(){if(!AUDS.music||busy())return;audSrc();if(bgm.paused)bgm.play().catch(()=>{});}
+document.addEventListener('click',()=>musicStart());
+function playVO(k){
+  if(!AUDS.voice||!VOMAP[k])return;
+  if(busy()){pendingVO=k;return;}
+  audSrc();const [st,en]=VOMAP[k];
+  const go=()=>{try{vo.currentTime=st}catch(e){};voEnd=en;duck(true);vo.play().catch(()=>{voEnd=0;duck(false);});};
+  if(vo.readyState>=1)go();else{vo.addEventListener('loadedmetadata',go,{once:true});vo.load();}
+}
+function stopVO(){pendingVO=null;try{vo.pause()}catch(e){};voEnd=0;duck(false);}
+function toggleAudio(k){AUDS[k]=!AUDS[k];try{localStorage.setItem('fbt_audio',JSON.stringify(AUDS))}catch(e){}
+  if(k==='music'){AUDS.music?musicStart():bgm.pause();}else if(!AUDS.voice)stopVO();render();toast((k==='music'?'Music ':'Narration ')+(AUDS[k]?'on':'off'));}
+function cardHook(){
+  if(!S||!S.started||S.over||tutI>=0||tab!=='office')return;
+  const c=S.cards&&S.cards[S.cardIdx];if(!c||c.shown)return;c.shown=1;save();
+  if(c.type==='crisis'){const x=CRISES.find(k=>k.id===c.id);if(x&&x.cat)playClip('cr_'+x.cat);playVO('c_'+c.id);}
+  else if(c.type==='dec')playVO('d'+c.i);
+}
+let dcFrom=0,dcTo=0;
+function showDebtClock(){
+  const root=document.createElement('div');root.className='intro';root.id='clipRoot';root.style.background='radial-gradient(circle at 50% 40%,#0f3a2a,#03110b 70%)';
+  root.innerHTML=`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px">
+    <div class="h" style="font-size:15px;color:#7fe3a2;letter-spacing:2px">🎉 FOR THE FIRST TIME IN DECADES 🎉</div>
+    <div class="h" style="font-size:30px;color:#fff;margin:8px 0 18px">THE NATIONAL DEBT<br>IS FALLING</div>
+    <div style="background:#000;border:3px solid #2b5;border-radius:12px;padding:14px 12px;box-shadow:0 0 30px rgba(60,220,120,.45)"><div class="tiny" style="color:#7fe3a2;letter-spacing:3px">U.S. NATIONAL DEBT CLOCK</div>
+    <div id="dcNum" style="font:800 26px 'Courier New',monospace;color:#5dff9a;letter-spacing:1px;margin-top:6px">$0</div></div>
+    <div id="dcDelta" class="h" style="font-size:20px;color:#FFD36E;margin-top:16px;opacity:0;transition:opacity .6s">▼ ${B(dcFrom-dcTo)} paid down this year</div>
+    <div class="tiny" style="margin-top:22px;color:#9fb">Tap to continue</div></div>`;
+  root.onclick=()=>endClip();document.body.appendChild(root);
+  const el=root.querySelector('#dcNum'),t0=performance.now(),dur=3800;
+  const step=now=>{if(!root.isConnected)return;const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3),v=dcFrom+(dcTo-dcFrom)*e;
+    el.textContent='$'+Math.round(v*1e9).toLocaleString('en-US');if(k<1)requestAnimationFrame(step);else{root.querySelector('#dcDelta').style.opacity=1;setTimeout(()=>{if(root.isConnected)endClip();},3000);}};
+  requestAnimationFrame(step);
+}
 /* ---------- SECTION CUTSCENES (skippable) ---------- */
 let winClip=false,promoClip=null;
 let clipQ=[];const CLIPV=2;
 function playClip(name){
   if(document.getElementById('clipRoot')){clipQ.push(name);return;}
+  bgm.pause();try{vo.pause()}catch(e){};voEnd=0;duck(false);
+  if(name==='debtclock'){showDebtClock();return;}
   const root=document.createElement('div');root.className='intro';root.id='clipRoot';
   const av=(name==='win'&&S)?`<div class="clipav" style="${bgS(R_().img)}"></div>`:'';
   root.innerHTML=`<video id="clipVid" playsinline preload="auto" src="${CLIPURL[name]}"></video>${av}<button class="skip" onclick="endClip()">Skip ▶</button>`;
@@ -881,7 +975,7 @@ function playClip(name){
   const v=document.getElementById('clipVid');const done=()=>{if(document.getElementById('clipRoot')===root)endClip();};v.onended=done;v.onerror=done;
   v.muted=false;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{if(!root.isConnected)return;v.muted=true;v.play().catch(done);});
 }
-function endClip(){const r=document.getElementById('clipRoot');if(r){const v=r.querySelector('video');if(v){TEL.clips=(TEL.clips||0)+1;if(!v.ended&&(v.currentTime||0)<(v.duration||10)-.6)TEL.clipSkips=(TEL.clipSkips||0)+1;telSave();v.pause();}r.remove();}if(clipQ.length)playClip(clipQ.shift());else if(pendingTut){pendingTut=false;setTimeout(startTut,350);}}
+function endClip(){const r=document.getElementById('clipRoot');if(r){const v=r.querySelector('video');if(v){TEL.clips=(TEL.clips||0)+1;if(!v.ended&&(v.currentTime||0)<(v.duration||10)-.6)TEL.clipSkips=(TEL.clipSkips||0)+1;telSave();v.pause();}r.remove();}if(clipQ.length){playClip(clipQ.shift());return;}if(pendingTut){pendingTut=false;setTimeout(startTut,350);}musicStart();if(pendingVO){const k=pendingVO;pendingVO=null;setTimeout(()=>playVO(k),300);}}
 /* ---------- INTRO CINEMATIC (first launch, skippable) ---------- */
 let seenIntro=false; try{seenIntro=localStorage.getItem('fbt_intro')==='1'}catch(e){}
 function playIntro(fromButton){
