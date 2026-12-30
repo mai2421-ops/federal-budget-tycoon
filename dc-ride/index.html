@@ -169,6 +169,23 @@ button{font:inherit;color:inherit}
 #splat.k1{background:radial-gradient(circle at 50% 45%,rgba(210,240,255,.55) 0 9%,transparent 22%),radial-gradient(circle at 35% 60%,rgba(210,240,255,.35) 0 5%,transparent 12%)}
 #splat.k2{background:radial-gradient(circle at 46% 40%,rgba(255,200,40,.9) 0 4%,rgba(255,252,240,.85) 5% 11%,transparent 15%)}
 @media (max-width:700px){.metrogrid{grid-template-columns:1fr}}
+
+.card{max-height:calc(100dvh - 32px)}
+.pledges button.on{border-color:#ffd23f;background:rgba(255,211,110,.16)}
+.pledges small.po{color:#ffd36e;opacity:.95;margin-top:2px}
+.pd{font-style:normal;font:700 10px/1 var(--cond);letter-spacing:.08em;padding:2px 5px;border-radius:3px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
+.pdA{background:#1f6b3a;color:#cfffdc}.pdM{background:#6b5a1f;color:#fff1c2}.pdH{background:#7a3a12;color:#ffd9c2}.pdV{background:#7a1f2c;color:#ffd0d6}
+.brk{display:block;color:#ff9a94;font:700 12px/1.3 var(--cond);letter-spacing:.05em;margin-top:2px}
+.opt small,.pledges small,.card .tiny{color:#c9d3e0}
+.gl{border-bottom:1.5px dotted #2ee6ff;cursor:help}
+#gtip{position:fixed;z-index:60;max-width:280px;background:rgba(8,14,28,.96);border:1px solid rgba(46,230,255,.6);border-radius:6px;padding:9px 11px;font:14px/1.4 system-ui;color:#eef3fa;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none}
+#gtip.on{display:block}#gtip b{display:block;color:#2ee6ff;margin-bottom:3px;text-transform:capitalize}
+#goBtn{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom));padding:10px 14px;font:800 15px/1 var(--cond);letter-spacing:.08em;color:#fff;border:1px solid rgba(255,211,110,.7);cursor:pointer;z-index:12}
+#saved{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font:700 13px/1 var(--cond);letter-spacing:.1em;color:#9fe8b8;background:rgba(8,14,28,.75);padding:5px 10px;border-radius:4px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:30}
+#saved.on{opacity:1}
+body.bigtext .card{font-size:118%}body.bigtext .card p,body.bigtext .opt small,body.bigtext .pledges small{font-size:16px}body.bigtext .card .q{font-size:21px}
+body.bigtext #objT{font-size:18px}body.bigtext #objD,body.bigtext #comms span,body.bigtext #pledge{font-size:15px}body.bigtext .stat b{font-size:26px}
+@media (max-width:700px){#pledge span{display:none}#comms span{font-size:12.5px}#goBtn{bottom:calc(230px + env(safe-area-inset-bottom))}body.bigtext .stat b{font-size:20px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -217,7 +234,7 @@ button{font:inherit;color:inherit}
   <span class="segl">CHOOSE YOUR RIDE <em id="bankS"></em></span><div class="vgrid" id="vehSeg"></div>
   <span class="segl">YOUR PARTY</span><div class="seg" id="partySeg"><button data-p="eagle">🦅 EAGLE</button><button data-p="torch">🔥 TORCH</button></div>
   <span class="segl">TIME OF DAY</span><div class="seg" id="todSeg"><button data-tod="day">DAY</button><button data-tod="sunset">SUNSET</button><button data-tod="night">NIGHT</button></div>
-  <div class="btns" style="justify-content:center"><button class="btn" id="startBtn">START RIDING</button><button class="btn ghost" id="freeBtn">JUST EXPLORE</button></div>
+  <div class="btns" style="justify-content:center"><button class="btn hidden" id="contBtn">CONTINUE</button><button class="btn" id="startBtn">START A FULL TERM</button><button class="btn ghost" id="quickBtn">QUICK TERM · 15 MIN</button><button class="btn ghost" id="freeBtn">JUST EXPLORE</button></div>
 </div></div>
 
 <script type="module">
@@ -1376,7 +1393,7 @@ function endGame__old(){
 function showJournal(){if(!G)return;const items=G.journal.length?G.journal.map(e=>{const dap=e.a.ap-e.b.ap,dd=Math.round((e.a.def-e.b.def)*100)/100;return `<li><b>Y${e.y}</b> · ${e.why}<br><em>${dap?`Approval ${dap>0?'+':'−'}${Math.abs(dap)}`:''}${dap&&dd?' · ':''}${dd?`Deficit ${dd>0?'+':'−'}${Math.abs(dd).toFixed(2)} pts`:''}${!dap&&!dd?'No change':''}</em></li>`;}).join(''):'<li>No decisions yet. Follow the gold beacon.</li>';
   showCard(`<div class="k">JOURNAL</div><h2>Every decision and what it did</h2><ul class="log">${items}</ul><div class="btns"><button class="btn" data-act="resume">BACK TO RIDING</button></div>`);}
 function toggleMenu(){if(state!=='ride')return;if(MODAL_OPEN&&$('#card').dataset.menu){hideCard();return;}if(MODAL_OPEN)return;
-  showCard(`<div class="k">PAUSED</div><h2>Menu</h2><div class="btns" style="flex-direction:column"><button class="btn" data-act="close">RESUME</button><button class="btn ghost" data-act="econ">📊 ECONOMY</button><button class="btn ghost" data-act="capital">🎯 POLITICAL CAPITAL: 🪙 ${FUN.bank}</button><button class="btn ghost" data-act="runs">🏁 TIMED RUNS</button><button class="btn ghost" data-act="radio">📻 RADIO: ${STATIONS.find(x=>x.id===RADIO.st).n.toUpperCase()}</button><button class="btn ghost" data-act="journal">JOURNAL</button><button class="btn ghost" data-act="veh">RIDE: ${VEH[VK].name.toUpperCase()} (tap to change)</button><button class="btn ghost" data-act="tod">TIME: ${TODS[TODk].label} (tap to change)</button><button class="btn ghost" data-act="narr">NARRATION: ${NARR.on?'ON':'OFF'} (tap to switch)</button><button class="btn ghost" data-act="scenes">SCENES: ${SCENES_ON?'ON':'OFF'} (tap to switch)</button><button class="btn ghost" data-act="quality">GRAPHICS: ${HQ?'HIGH':'FAST'} (tap to switch)</button><button class="btn ghost" data-act="help">CONTROLS</button><button class="btn ghost" data-act="feedback">SEND FEEDBACK</button><button class="btn ghost" data-act="restart">RESTART</button></div>`,true);}
+  showCard(`<div class="k">PAUSED</div><h2>Menu</h2><div class="btns" style="flex-direction:column"><button class="btn" data-act="close">RESUME</button><button class="btn ghost" data-act="econ">📊 ECONOMY</button><button class="btn ghost" data-act="capital">🎯 POLITICAL CAPITAL: 🪙 ${FUN.bank}</button><button class="btn ghost" data-act="runs">🏁 TIMED RUNS</button><button class="btn ghost" data-act="radio">📻 RADIO: ${STATIONS.find(x=>x.id===RADIO.st).n.toUpperCase()}</button><button class="btn ghost" data-act="journal">JOURNAL</button><button class="btn ghost" data-act="veh">RIDE: ${VEH[VK].name.toUpperCase()} (tap to change)</button><button class="btn ghost" data-act="tod">TIME: ${TODS[TODk].label} (tap to change)</button><button class="btn ghost" data-act="narr">NARRATION: ${NARR.on?'ON':'OFF'} (tap to switch)</button>${settingsHTML()}<button class="btn ghost" data-act="scenes">SCENES: ${SCENES_ON?'ON':'OFF'} (tap to switch)</button><button class="btn ghost" data-act="quality">GRAPHICS: ${HQ?'HIGH':'FAST'} (tap to switch)</button><button class="btn ghost" data-act="help">CONTROLS</button><button class="btn ghost" data-act="feedback">SEND FEEDBACK</button><button class="btn ghost" data-act="restart">RESTART</button></div>`,true);}
 function helpHTML(){return isTouch?`<div><b>Left thumb</b>: drag to steer and pedal</div><div><b>BOOST</b>: sprint</div><div><b>Right side</b>: drag to look around</div><div><b>🔔</b>: ring the bell</div>`
   :`<div><b>W / ↑</b> pedal · <b>S / ↓</b> brake</div><div><b>A D / ← →</b> steer</div><div><b>Shift</b> boost · <b>B</b> horn · <b>R</b> radio</div><div><b>Mouse drag</b> look · <b>J</b> journal · <b>Esc</b> menu</div>`;}
 function feedback(){const p=E?project():null;const body=encodeURIComponent(`FBT DC RIDE FEEDBACK\n\nFun (1-5): \nStory and narration made it clear what to do (1-5): \nBudget screen helped me understand the deficit and debt (1-5): \nPlay again (Yes/Maybe/No): \nWhere did you get stuck or confused: \nBugs or slowdowns: \nWhat would you change: \n\n--- auto stats ---\nFY: ${E?E.fy:'-'} | Years played: ${E?E.yearsIn:'-'} | Pledge: ${E&&E.pledge?PLEDGES[E.pledge].short:'-'}\nApproval: ${E?Math.round(E.ap):'-'}% | Deficit: ${p?p.defPct.toFixed(1):'-'}% of GDP | Debt: ${E?fmtB(E.debtTotal):'-'}\nStops: ${G?G.stops:0} | Landmarks: ${G?G.disc.size:0}/${LANDMARKS.length} | Neighborhoods visited: ${(E&&E.visitsDone||[]).length} | Metro used: ${METRO.used?'yes':'no'}\nRide: ${VEH[VK].name} | Narration: ${NARR.on?'on':'off'} | Graphics: ${HQ?'high':'fast'} | Device: ${isTouch?'touch':'desktop'} | FPS ~${Math.round(FPS.v)}\n`);
@@ -1668,7 +1685,7 @@ function updateRun(dt){
   if(RUN.state==='go'){const p=RUN.c.pts[RUN.i];const cf=camera.getWorldDirection(tmpV);const rel=Math.atan2(p[0]-P.x,p[1]-P.z)-Math.atan2(cf.x,cf.z);$('#runA').style.transform=`rotate(${-rel}rad)`;}}
 let bigTO=0;function bigText(t,col,ms){const e=$('#bigT');e.textContent=t;e.style.color=col;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(bigTO);bigTO=setTimeout(()=>e.classList.remove('pop'),ms);}
 function updateFun(dt,t){if(FUN.comboT>0){FUN.comboT-=dt;if(FUN.comboT<=0&&FUN.combo>1){toast(`Near-miss combo ×${FUN.combo} banked`,'g');FUN.combo=0;}}
-  if(state==='ride'){updateRun(dt);updateWhip(dt);updateStory(dt);watchdog(dt);if(!MODAL_OPEN&&(FPS.n&7)===0)hudFx();if((FPS.n&63)===0)storyCheck();}updateRivals(dt);updateDebtClock(dt);updateFireworks(dt);syncZone();updateMetro(dt);updateMotorcade(dt);updateRiot(dt);if(cpRing&&cpRing.visible){cpRing.scale.setScalar(1+Math.sin(t*4)*.05);}
+  if(state==='ride'){updateRun(dt);updateWhip(dt);updateStory(dt);watchdog(dt);if(!MODAL_OPEN&&(FPS.n&7)===0)hudFx();if((FPS.n&63)===0)storyCheck();}updateRivals(dt);updateDebtClock(dt);updateFireworks(dt);syncZone();updateMetro(dt);updateMotorcade(dt);updateRiot(dt);updateR6(dt);if(cpRing&&cpRing.visible){cpRing.scale.setScalar(1+Math.sin(t*4)*.05);}
   if(SHK>0&&state==='ride'){SHK=Math.max(0,SHK-dt*1.4);camera.rotateX((Math.random()-.5)*SHK*.06);camera.rotateY((Math.random()-.5)*SHK*.06);}}
 function drawRunOnMinimap(g,R2,sc){drawRivals(g,R2,sc);drawWhip(g,R2,sc);if(RUN.state==='off'){for(const c of COURSES){const dx=(c.pts[0][0]-P.x)*sc,dz=(c.pts[0][1]-P.z)*sc;if(Math.hypot(dx,dz)<R2-10){g.fillStyle='#2ee6ff';g.beginPath();g.arc(R2+dx,R2+dz,7,0,7);g.fill();}}return;}
   const p=RUN.c.pts[RUN.i];let dx=(p[0]-P.x)*sc,dz=(p[1]-P.z)*sc;const d=Math.hypot(dx,dz),m=R2-16;if(d>m){dx*=m/d;dz*=m/d;}g.fillStyle='#2ee6ff';g.strokeStyle='#04222a';g.lineWidth=3;g.beginPath();g.arc(R2+dx,R2+dz,11,0,7);g.fill();g.stroke();}
@@ -2024,7 +2041,7 @@ function planYear(){E.strike=false;const Q=[];
   const usedLoc=new Set(Q.map(q=>q.loc));const pool=[...E_DEC.keys()].filter(i=>!E.usedCards.slice(-10).includes(i)).sort(()=>Math.random()-.5);
   let n=E.yearsIn===0?1:2;for(const i of pool){if(!n)break;const loc=decLoc(E_DEC[i]);if(usedLoc.has(loc))continue;usedLoc.add(loc);Q.push({type:'dec',i,loc});E.usedCards.push(i);n--;}
   if(E.yearsIn>=2&&!E.bargained&&E.ap>=42&&Math.random()<.45)Q.push({type:'bargain',loc:'capitol'});
-  let x=null;if(E.yearsIn>0&&(E.lowStreak>=2||E.legacy)){const left=E_STRESS.filter(id=>!E.stressUsed.includes(id));if(left.length&&Math.random()<.45){x=E_CRISES.find(c=>c.id===pick(left));E.stressUsed.push(x.id);}}
+  let x=null;if(E.yearsIn>0&&(E.lowStreak>=2||E.legacy)){const left=E_STRESS.filter(id=>!E.stressUsed.includes(id));if(left.length&&Math.random()<.45){{const sid=pick(left);x=E_CRISES.find(c=>c.id===sid);}E.stressUsed.push(x.id);}}
   if(!x&&E.yearsIn>0&&Math.random()<.7)x=pickECrisis();
   if(x){let loc=crisisLoc(x);if(usedLoc.has(loc)&&loc!=='capitol')loc=x.good?'castle':'whitehouse';Q.splice(Math.min(Q.length,1+Math.floor(Math.random()*2)),0,{type:'crisis',id:x.id,loc});if(x.auto&&x.auto.g)E.gBoost+=x.auto.g;if(x.cat==='strike')E.strike=true;}
   if(!E.legacy&&Math.random()<(E.yearsIn===0?.35:.5))Q.splice(Math.min(Q.length,2),0,{type:'rebut',loc:'triangle'});
@@ -2132,7 +2149,7 @@ function ceilingPick(opt){const p=project();if(opt==='raise'){E.ceiling+=2000;eF
   if(opt==='ext'){E.ceiling=p.newTotal+5;E.rBoost+=.15;}
   if(opt==='default'){E.defaulted=true;E.gBoost-=4;E.rBoost+=1.5;eFx({ap:-22});E.ceiling=p.newTotal+5;}
   G.ceilingPending=false;syncG();updHUD();showVote();}
-function finishYearE(){const prevDebt=E.debtTotal;const passed=Math.random()<passChance();const prevA=E.prevActual||{R:5403,O:7396,interest:1142,once:0};const onceNow=E.once;
+function finishYearE(){const prevDebt=E.debtTotal;const passed=Math.random()<passChance();const prevA=E.prevActual||{R:5403,O:7304,interest:1050,once:0};const onceNow=E.once;
   if(passed&&(E.pol.indiv>Math.min(0,E.lastPol.indiv)||E.pol.payroll>Math.min(0,E.lastPol.payroll))&&(E.pol.indiv>0||E.pol.payroll>0))E.taxBroken=true;
   if(!passed){E.pol={...E.lastPol};E.ap=clamp(E.ap-3,3,97);}
   let dAp=0,dBs=0;REV.forEach(x=>{const d=E.pol[x.k]-E.lastPol[x.k];dAp+=d*x.ap*(d>0?1:.45);});
@@ -2172,7 +2189,7 @@ function finishYearE(){const prevDebt=E.debtTotal;const passed=Math.random()<pas
 function checkElectionE(){if(E.bs<5){G.over={t:'PRIMARIED',d:'Your own party abandoned you. A challenger takes the nomination.'};return{over:true,html:`<p class="b">${G.over.d}</p>`};}
   if(E.legacy){if(E.ap<20){G.over={t:'LEGACY TARNISHED',d:'Public approval collapsed. The history books will not be kind.'};return{over:true,html:'<p class="b">Approval fell below 20%.</p>'};}return{};}
   const yrs=E.fy-E.termStart;if(yrs%TERM_CYCLE!==0)return{};
-  const pb=pledgeElectionBonus();const vote=clamp(E.ap+(E.bs-50)*.12+7+pb.v+rnd(-4,4),5,95),won=vote>=50;RADIO.event=won?'electionwin':'electionloss';
+  const pb=pledgeElectionBonus();const vote=clamp(E.ap+(E.bs-50)*.12+10+pb.v+rnd(-4,4),5,95),won=vote>=50;RADIO.event=won?'electionwin':'electionloss';
   let html=pb.html+`<div class="elec ${won?'g':'b'}"><b>🗳️ ELECTION NIGHT</b><span>Your vote share: <b>${vote.toFixed(1)}%</b>. ${won?`You beat ${RIVAL} and WIN another term!`:`${RIVAL} wins the White House.`}</span></div>`;
   if(!won){G.over={t:'VOTED OUT',d:`The voters have spoken. You served ${E.yearsIn} years.`};return{over:true,html};}
   if(E.yearsIn-(E.presStart||0)>=8){G.over={t:'TERM LIMITED',d:'Two full terms. History will judge your budgets.'};return{over:true,won:true,html:html+'<p>You have served the constitutional maximum.</p>'};}
@@ -2280,7 +2297,7 @@ let commsTO=0;function comms(text,who='Maya Cole',icon='📋',voice=null,ms=8000
 const PERSONA_LEAD={treasury:'Secretary Brandt has a revenue question waiting for you at the Treasury.',fed:'Chair Sato wants a word at the Fed. Interest rates are on the table.',omb:'Your budget director needs a spending call at the White House.',
   speaker:'Speaker Hennessey wants to deal over breakfast on Capitol Hill. He always wants something in return.',anchor:'Raj Malhotra has a camera crew at Freedom Plaza. Whatever you say leads the evening news.'};
 function leadIn(it){if(!it||FREE)return;const L=LOC[it.loc];let t='',v=null;
-  if(it.type==='cab'){t=`Markets want to know who'll run the ${E_CAB[it.seat].seat.replace(/^Fed Chair$/,'Federal Reserve')}. Crane's people are calling it your first test. Ride to the ${L.n}.`;v='n_cab';}
+  if(it.type==='cab'){t=`Markets want to know who your ${E_CAB[it.seat].seat} will be. Crane's people are calling it your first test. Ride to the ${L.n}.`;v='n_cab';}
   else if(it.type==='dec'){const d=E_DEC[it.i];t=it.loc==='pentagon'?'The Pentagon brass want a decision, and Crane is watching every defense dollar.':it.loc==='castle'?'Families are gathered at the Smithsonian Castle. They want to hear about their wallets.':it.loc==='lincoln'?'Veterans groups are waiting at the Lincoln Memorial.':it.loc==='jefferson'?'Reporters staked out the Jefferson Memorial. This one is about trust.':PERSONA_LEAD[d.p]||`Next stop: the ${L.n}.`;v='n_dec';}
   else if(it.type==='crisis'){v='n_crisis';}
   else if(it.type==='draft'){t=`Budget time. Your pledge: <b>${PLEDGES[E.pledge].short}</b>. Right now: ${PLEDGES[E.pledge].prog()}. Ride to the White House.`;v=E.yearsIn===0?'n_draft1':'n_draft2';}
@@ -2396,6 +2413,7 @@ const MSTN={
   pentagon:{n:'Pentagon',sub:'Arlington',x:-1630,z:500,sp:[-1648,505,-Math.PI/2]}};
 ZDEF.forEach(([k,n])=>{const Z=ZONES[k];if(Z.joined)return;MSTN[k]={n,sub:{georgetown:'M Street',dupont:'The Circle',adams:'18th Street',ustreet:'U Street corridor',wharf:'Waterfront',navyyard:'Ballpark'}[k],x:Z.b.x0+9,z:Z.cz,sp:[Z.b.x0+26,Z.cz,Math.PI/2],zone:k};});
 for(const k in MSTN)if(!MSTN[k].zone)MSTN[k].zone='main';
+Object.assign(MSTN.adams,{n:'Woodley Park',sub:'Short ride to Adams Morgan'});Object.assign(MSTN.wharf,{n:'Waterfront',sub:'The Wharf'});Object.assign(MSTN.navyyard,{n:'Navy Yard–Ballpark',sub:'Ballpark'});Object.assign(MSTN.ustreet,{sub:'U Street corridor'});
 
 // extra materials
 Object.assign(LMAT,{redp:stdMat({color:0xa8262a,roughness:.55}),whitep:stdMat({color:0xf2efe8,roughness:.6}),gold:stdMat({color:0xd4a437,roughness:.35,metalness:.8}),
@@ -2656,12 +2674,12 @@ function buildRiot(){const cols=[0x2f5fa8,0xc23b3b,0x3c8a5a,0xe0b13a,0x222222,0x
       const sm=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeT,transparent:true,depthWrite:false,opacity:.6}));sm.scale.set(4,4,1);sm.position.set(0,4.5,0);bx.add(sm);g.add(bx);fires.push({fl,sm});}
     scene.add(g);RIOT.crowds.push({g,ppl,fires,t:0,throwT:1});}
   const projG=new THREE.SphereGeometry(.13,8,6);RIOT.mats=[stdMat({color:0xd8261c,roughness:.5}),stdMat({color:0x3a8a4a,roughness:.15,transparent:true,opacity:.85}),stdMat({color:0xf4efe2,roughness:.6})];RIOT.projG=projG;}
-function riotWanted(){if(!E||FREE||G.ended)return false;const p=project();return E.ap<15&&(E.g<1||(p.defPct||0)>8||WORLD.rec);}
+function riotWanted(){if(!E||FREE||G.ended)return false;const p=project();return E.ap<35&&(E.g<1||(p.defPct||0)>8||WORLD.rec);}
 function placeCrowd(c){for(let tries=0;tries<14;tries++){const ang=P.h+(Math.random()-.5)*1.4,d=45+Math.random()*50;const x=P.x+Math.sin(ang)*d,z=P.z+Math.cos(ang)*d;
     if(outBounds(x,z)||isWater(x,z)||hits(x,z,4)||!nearRoad(x,z,4))continue;c.g.position.set(x,0,z);c.g.visible=true;c.t=18+Math.random()*10;return true;}return false;}
 function updateRiot(dt){if(!RIOT.crowds.length)return;RIOT.checkT-=dt;
   if(RIOT.checkT<=0){RIOT.checkT=2;const want=state==='ride'&&riotWanted();
-    if(want&&!RIOT.on){RIOT.on=true;comms('Approval is under 15% and the economy is in trouble. Protests have turned into riots. People are throwing things. Keep moving.','Maya Cole','📋','n_riot',10000);bigText('RIOTS IN THE STREETS','#ff5a5a',1600);}
+    if(want&&!RIOT.on){RIOT.on=true;if(SET.family){comms('Approval has collapsed and the economy is in trouble. Angry crowds are out in the streets booing you. Win them back.','Maya Cole','📋',null,10000);bigText('PROTESTS IN THE STREETS','#ffb347',1600);}else{comms('Approval has collapsed and the economy is in trouble. Protests have turned into riots, and people are throwing things. Keep moving.','Maya Cole','📋',null,10000);bigText('RIOTS IN THE STREETS','#ff5a5a',1600);}}
     else if(!want&&RIOT.on){RIOT.on=false;RIOT.crowds.forEach(c=>c.g.visible=false);comms('The streets are calming down. Keep your numbers up.','Maya Cole','📋');}}
   if(!RIOT.on){RIOT.proj.forEach(p=>scene.remove(p.m));RIOT.proj.length=0;return;}
   const tt=performance.now()/1000;
@@ -2673,7 +2691,7 @@ function updateRiot(dt){if(!RIOT.crowds.length)return;RIOT.checkT-=dt;
     if(d<7&&Math.abs(P.v)>3){P.v*=Math.pow(.25,dt);}}
   for(let i=RIOT.proj.length-1;i>=0;i--){const p=RIOT.proj[i];p.t+=dt;const k=p.t;p.m.position.set(p.x0+p.vx*k,p.y0+p.vy*k-4.9*k*k,p.z0+p.vz*k);p.m.rotation.x+=dt*9;
     if(p.t>=p.T){if(Math.hypot(p.m.position.x-P.x,p.m.position.z-P.z)<1.9&&state==='ride')riotHit(p.kind);scene.remove(p.m);RIOT.proj.splice(i,1);}}}
-function throwAt(c){const who=c.ppl[Math.floor(Math.random()*c.ppl.length)];who.updateMatrixWorld();const o=new THREE.Vector3();who.getWorldPosition(o);
+function throwAt(c){if(SET.family){if(Math.random()<.5)tone(180+Math.random()*60,.5,'sawtooth',.02);return;}const who=c.ppl[Math.floor(Math.random()*c.ppl.length)];who.updateMatrixWorld();const o=new THREE.Vector3();who.getWorldPosition(o);
   const kind=Math.floor(Math.random()*3);const m=new THREE.Mesh(RIOT.projG,RIOT.mats[kind]);if(kind===1)m.scale.set(.7,1.8,.7);scene.add(m);
   const lead=Math.random()<.65?1:0;const d=Math.hypot(P.x-o.x,P.z-o.z),T=clamp(d/17,.6,1.7);const tx=P.x+Math.sin(P.h)*P.v*T*lead+(Math.random()-.5)*2.2,tz=P.z+Math.cos(P.h)*P.v*T*lead+(Math.random()-.5)*2.2;
   const y0=2,yT=VEH[VK].rider?1.3:1.5;RIOT.proj.push({m,kind,t:0,T,x0:o.x,y0,z0:o.z,vx:(tx-o.x)/T,vz:(tz-o.z)/T,vy:(yT-y0+4.9*T*T)/T});tone(420,.12,'triangle',.03);}
@@ -2698,7 +2716,7 @@ arrive0=function(){const it=G.cur;if(it&&it.type==='visit'){P.v=0;SFX.ding();set
   arrive0__base();};
 const choose__base=choose;
 choose=function(k){const it=G&&G.cur;if(!G.ceilingPending&&it&&it.type==='visit'){const v=VISITS[it.i],o=k==='y'?v.y:v.n;const b=snapshot();G._fx=o.fx;eFx(o.fx);
-    if(o.fx.coins){FUN.bank+=o.fx.coins;funSave();updCoins();}
+    if(o.fx.coins){FUN.bank+=o.fx.coins;funSave();updCoins();}if(o.fx.scandal){E.scandals=(E.scandals||[]).concat([{p:o.fx.scandal,who:o.fx.scWho||'the donations',age:0}]);}
     syncG();updHUD();const a=snapshot();const why=`${L_(it.loc)}: ${o.l}`;G.yearLog.push({why,b,a});G.journal.push({y:E.fy,why,b,a});G.stops++;((a.ap-b.ap)-(a.def-b.def)*6>=0?SFX.good:SFX.bad)();
     showCard(`<div class="k">WHAT CHANGED</div><h2>${o.l}</h2><p class="story">${o.fx.txt||''}</p>${o.fx.coins?`<p class="g">🪙 +${o.fx.coins} coins for political capital</p>`:''}${changeTable(b,a)}<div class="btns"><button class="btn" data-act="next">RIDE ON</button><button class="btn ghost" data-act="journal">JOURNAL</button></div>`);
     reaction(b,a,G._fx);G._fx=null;G.cur=null;return;}
@@ -2715,9 +2733,128 @@ setObj=function(){setObj__base();if(!G||!G.cur||G.cur.type==='whip')return;const
 
 window.__zw=1;
 
+
+// ================= ROUND 6: fixes from the 1,000-game simulation + persona panel =================
+// ---------- settings ----------
+const SET={relaxed:false,family:false,big:false};
+try{SET.relaxed=localStorage.getItem('dcride_relaxed')==='on';SET.family=localStorage.getItem('dcride_family')==='on';SET.big=localStorage.getItem('dcride_big')==='on';}catch(_){}
+function applySettings(){document.body.classList.toggle('bigtext',SET.big);if(beacon){beacon.material.depthTest=false;beacon.renderOrder=50;}if(ringM){ringM.material.depthTest=false;ringM.renderOrder=50;}updGoBtn();}
+function saveSet(k){try{localStorage.setItem('dcride_'+k,SET[k]?'on':'off');}catch(_){}}
+
+// ---------- pledges: winnable, honest, something for both parties ----------
+const PLEDGE_ODDS={taxes:['Achievable','about 4 in 5 keep it with smart play'],ss:['Achievable','about 4 in 5 keep it with smart play'],half:['Moderate','about 2 in 3 keep it with smart play'],
+  debt:['Hard','about 1 in 2 keep it with smart play'],prices:['Hard','about 1 in 2 keep it with smart play'],balance:['Very hard','about 2 in 5 keep it, even with smart play']};
+Object.assign(PLEDGES,{
+  half:{...PLEDGES.half,goal:2.7},
+  debt:{...PLEDGES.debt,goal:3.3,front:1},
+  taxes:{...PLEDGES.taxes,goal:4.6,d:'Never raise individual income or payroll taxes (in your budget or by decision), AND get the deficit under 5% by Election Day.'},
+  ss:{n:'Protect Social Security',d:'Never cut Social Security benefits or raise the retirement age, AND keep the deficit under 5.5% by Election Day.',short:'Protect Social Security',goal:5.1,check:()=>!E.ssCut&&E.hist[E.hist.length-1].defPct<5.5,prog:()=>E.ssCut?'BROKEN: you cut Social Security':`deficit ${fpct(defPctNow(E))} → target 5.5%`},
+  prices:{n:'Bring prices down',d:'Get inflation to 2.5% or lower by Election Day. Smaller deficits and a steady Fed help.',short:'Inflation ≤ 2.5% by election',goal:4.3,check:()=>E.infl<=2.5,prog:()=>`inflation ${fpct(E.infl)} → target 2.5%`},
+  balance:{...PLEDGES.balance,goal:1.6},
+  quick:{n:'Shrink this year\'s deficit',d:'Get this year\'s deficit at least half a point below where you started.',short:'Deficit down 0.5 pts this year',get goal(){return E&&E.pledgeStart?E.pledgeStart.def-.7:5.2;},check:()=>E.hist[E.hist.length-1].defPct<=E.pledgeStart.def-.5,prog:()=>`deficit ${fpct(defPctNow(E))} → target ${fpct(E.pledgeStart.def-.5)}`}});
+// display order
+const PLEDGE_ORDER=['taxes','ss','half','prices','debt','balance'];
+pledgeTarget=function(){return (PLEDGES[E.pledge]||{}).goal||4;};
+pledgePace=function(){const yrs=Math.max(1,(E.quick?1:4)-(E.yearsIn%4));const now=E.hist[E.hist.length-1].defPct,goal=pledgeTarget();const P_=PLEDGES[E.pledge]||{};
+  if(P_.front)return Math.min(now,goal);return now-(now-goal)/yrs*1.25;};
+PRESETS.pledgeMix={n:'Match my pledge',d:'',p:{corp:4,customs:1,medicare:-1,medicaid:-1.5,defense:-2,other:-3.5}};
+applyPreset=function(k){E.pol={...E.lastPol};if(k==='pledge'){const tgt=pledgePace();let best=0;for(let s=0;s<=6.01;s+=.25){setPresetScaled('pledgeMix',s);best=s;if(defPctNow(E)<=tgt)break;}setPresetScaled('pledgeMix',best);}else if(k!=='reset')setPresetScaled(k,1);
+  if(E.taxBroken===undefined)E.taxBroken=false;showDraft();};
+pledgeHTML=function(){return `<div class="pledges">${PLEDGE_ORDER.map(k=>{const p=PLEDGES[k],o=PLEDGE_ODDS[k];return `<button data-act="pledge" data-k="${k}"><b>🎯 ${p.n} <i class="pd pd${o[0][0]}">${o[0]}</i></b><small>${p.d}</small><small class="po">${o[1]}</small></button>`;}).join('')}</div>`;};
+// what breaks a pledge
+function breaksPledge(fx){if(!E||!fx||!E.pledge)return false;if(E.pledge==='ss'&&fx.grow&&(fx.grow.ss||0)<0)return true;if(E.pledge==='taxes'&&fx.rev&&((fx.rev.indiv||0)>0||(fx.rev.payroll||0)>0))return true;return false;}
+const eFx__r6=eFx;eFx=function(fx){if(fx&&E&&!FREE){if(fx.grow&&(fx.grow.ss||0)<0)E.ssCut=true;if(fx.rev&&((fx.rev.indiv||0)>0||(fx.rev.payroll||0)>0))E.taxBroken=true;}return eFx__r6(fx);};
+const opt2__r6=opt2;opt2=function(label,sub,fx,k){let h=opt2__r6(label,sub,fx,k);if(breaksPledge(fx))h=h.replace('</b>','</b><span class="brk">⚠ breaks your pledge</span>');return h;};
+// a balanced Social Security revenue option
+E_DEC.push({p:'treasury',q:'Raise the Social Security payroll tax by 1 point (half on workers, half on employers) to keep full benefits flowing longer?',yl:'Raise it 1 point',nl:'Leave it',
+  y:{ap:-3,rev:{payroll:6},b:{eagle:-5,torch:2,clients:-2},txt:'The trust fund gets years of breathing room. Paychecks shrink a little.'},n:{ap:1,b:{eagle:1,torch:-1},txt:'Payroll tax unchanged. The trust fund shortfall is still coming.'}});
+
+// ---------- money with strings attached ----------
+(function(){const k=VISITS.find(v=>v.loc==='kstreet');k.q='"Keep my clients\' special tax credits and subsidies in your budget and our donors will fund your campaign. Nobody needs to know."';
+  k.y.s='+🪙250 coins, but a 50% chance it leaks as a scandal (−6 approval)';k.y.fx.scandal=.5;k.y.fx.scWho='K Street donations';
+  k.n.s='+🪙75 from small donors who like clean hands';k.n.fx.coins=75;
+  const g=VISITS.find(v=>v.loc==='georgetown');g.q='"We\'ll back you if you drop the plan to raise taxes on large estates. It hits family businesses and farms when owners die."';
+  g.y.s='+🪙150 coins, less revenue, 30% chance of a "pay to play" story';g.y.fx.scandal=.3;g.y.fx.scWho='the Georgetown donor dinner';
+  g.n.s='Revenue stays, +🪙50 from grassroots donors';g.n.fx.coins=50;
+  const d=VISITS.find(v=>v.loc==='dupont');d.n.s='Saves money; close to what private-sector workers got';})();
+function scandalCheck(){if(!E||!E.scandals||!E.scandals.length)return;const keep=[];for(const s of E.scandals){if(Math.random()<s.p){eFx({ap:-6,party:-2});G.journal&&G.journal.push({y:E.fy,why:`SCANDAL: reporters exposed ${s.who}`,b:snapshot(),a:snapshot()});
+    setTimeout(()=>comms(`Breaking: reporters exposed ${s.who}. ${RIVAL} is all over it. (−6 approval)`,'Maya Cole','📋',null,10000),400);}else if(s.age<1){keep.push({...s,age:(s.age||0)+1});}}E.scandals=keep;}
+const finishYearE__r6=finishYearE;finishYearE=function(){if(E&&!FREE){scandalCheck();if(E.pol.ss<Math.min(0,E.lastPol.ss))E.ssCut=true;}const r=finishYearE__r6();saveGame();return r;};
+
+// ---------- autosave + continue ----------
+let SAVE_OK=true;
+function saveGame(){if(FREE||!G||!E||G.ended||G.over||state!=='ride')return;try{const d=serState();if(!d)return;localStorage.setItem('dcride_save',JSON.stringify(d));flashSaved();}catch(_){SAVE_OK=false;}}
+function flashSaved(){const e=$('#saved');if(!e)return;e.classList.add('on');clearTimeout(flashSaved.t);flashSaved.t=setTimeout(()=>e.classList.remove('on'),1400);}
+function savedGame(){try{const d=JSON.parse(localStorage.getItem('dcride_save')||'null');return d&&d.E?d:null;}catch(_){return null;}}
+function clearSave(){try{localStorage.removeItem('dcride_save');}catch(_){}}
+function continueGame(){const d=savedGame();if(!d){begin(false);return;}$('#start').classList.add('hidden');$('#hud').classList.remove('hidden');if(isTouch){$('#touchBtns').classList.remove('hidden');$('#joyHint').classList.remove('hidden');}
+  state='ride';if(!restore(d)){clearSave();begin(false);return;}setStation(RADIO.st,false);syncZone();setObj();updHUD();updPledge();toast(`Welcome back. FY${E.fy}, Chapter ${E.yearsIn+1}.`,'g');setTimeout(()=>{if(!G.cur&&!MODAL_OPEN)resumeTerm();},600);}
+const nextObjective__r6=nextObjective;nextObjective=function(){nextObjective__r6();if(SET.relaxed&&G&&G.cur&&(G.cur.type==='crisis'||G.cur.type==='rebut'))G.timer=Math.round(G.timer*2.5);saveGame();updGoBtn();};
+const endGame__r6=endGame;endGame=function(){clearSave();return endGame__r6();};
+
+// ---------- quick term (one year, ~15 minutes) ----------
+let QUICK=false;
+const planYear__r6=planYear;planYear=function(){planYear__r6();if(!E||FREE)return;
+  if(QUICK&&E.yearsIn===0&&!E.quick){E.quick=true;E.termStart=E.fy-3;E.pledge='quick';E.pledgeStart={dg:E.debtPublic/E.gdp,def:defPctNow(E)};E.partyPicked=E.partyPicked||false;}
+  if(E.quick){const q=G.queue;const dec=q.find(x=>x.type==='dec'),vis=q.find(x=>x.type==='visit'),cr=q.find(x=>x.type==='crisis');G.queue=[dec,vis,cr].filter(Boolean).concat(q.filter(x=>['draft','whip','vote'].includes(x.type)));syncG();}};
+const checkElectionE__r6=checkElectionE;checkElectionE=function(){const r=checkElectionE__r6();if(E&&E.quick&&!r.over){G.over={t:'QUICK TERM: RE-ELECTED',d:'You won the quick term. Try the full 4-year game next.'};r.over=true;r.won=true;}return r;};
+
+// ---------- party is a real choice ----------
+function partyHTML(){return `<div class="k">BEFORE YOU START</div><h2>Pick your party</h2><p>Both parties can win. Pick the one whose ideas you want to try. Your party cheers some choices and boos others, so it changes which budgets pass.</p>
+  <div class="pledges">${Object.entries(E_PLAT).filter(([k])=>k==='eagle'||k==='torch').map(([k,p])=>`<button data-act="party" data-k="${k}"${E.platform===k?' class="on"':''}><b>${p.e} ${p.n}</b><small>${p.d}</small></button>`).join('')}</div>`;}
+const yearIntro__r6=yearIntro;yearIntro=function(){if(E&&!FREE&&E.yearsIn===0&&!E.partyPicked){showCard(partyHTML());return;}
+  if(E&&E.quick&&E.yearsIn===0){const p=project();showCard(`<div class="k">QUICK TERM · FY${E.fy}</div><h2>One year to prove it</h2><p class="story">You have one budget year, then the voters decide. Your promise: <b>${PLEDGES.quick.n.toLowerCase()}</b> (from ${fpct(p.defPct)} to ${fpct(E.pledgeStart.def-.5)} or lower) without losing the country.</p>
+    <p><b>This year:</b> one policy decision, one neighborhood stop, maybe a crisis. Then draft your budget at the White House, whip votes and win the floor vote.</p><div class="btns"><button class="btn" data-act="next">LET'S RIDE</button><button class="btn ghost" data-act="econ">ECONOMY</button></div>`);updPledge();return;}
+  return yearIntro__r6();};
+ACT_EXT.party=b=>{const k=b.dataset.k;E.platform=k;PLATFORM=k;E.partyPicked=true;try{localStorage.setItem('dcride_party',k);}catch(_){}updParty();updHUD();hideCard();yearIntro();};
+
+// ---------- relaxed mode: longer timers, take-me-there, calmer camera ----------
+const startWhip__r6=startWhip;startWhip=function(){startWhip__r6();if(SET.relaxed&&WHIP.on)WHIP.t=Math.round(WHIP.t*2.5);};
+function updGoBtn(){const b=$('#goBtn');if(!b)return;const show=SET.relaxed&&state==='ride'&&G&&G.cur&&G.cur.type!=='whip'&&!FREE;b.classList.toggle('hidden',!show);}
+function goToStop(){if(!G||!G.cur||MODAL_OPEN||G.cur.type==='whip')return;const L=locOf(G.cur);if(!L)return;const z=L.zone||'main';
+  let f=$('#fade');if(!f){f=document.createElement('div');f.id='fade';document.body.appendChild(f);}f.innerHTML=`<div><div class="mline">🧭</div><b>${L.n}</b><span>Taking you there</span></div>`;f.classList.add('on');
+  setTimeout(()=>{CURZONE=z;Object.assign(BOUNDS,ZONES[z].b);let best=null;for(let r=16;r<=40&&!best;r+=4)for(let a=0;a<16;a++){const t=a/16*Math.PI*2,x=L.x+Math.cos(t)*r,zz=L.z+Math.sin(t)*r;if(!hits(x,zz,1.6)&&!isWater(x,zz)&&!outBounds(x,zz)&&nearRoad(x,zz,6)){best=[x,zz];break;}}
+    if(!best)best=[L.x+16,L.z];P.x=best[0];P.z=best[1];P.h=Math.atan2(L.x-P.x,L.z-P.z);P.v=0;const V=VEH[VK];camera.position.set(P.x-Math.sin(P.h)*V.cam[0],V.cam[1],P.z-Math.cos(P.h)*V.cam[0]);lookS.set(P.x+Math.sin(P.h)*3.4,1.3,P.z+Math.cos(P.h)*3.4);if(MOTOR.on)MOTOR.reset=true;setObj();},600);
+  setTimeout(()=>f.classList.remove('on'),1400);}
+ACT_EXT.relaxed=()=>{SET.relaxed=!SET.relaxed;saveSet('relaxed');applySettings();toggleMenu();toggleMenu();};
+ACT_EXT.family=()=>{SET.family=!SET.family;saveSet('family');toggleMenu();toggleMenu();};
+ACT_EXT.big=()=>{SET.big=!SET.big;saveSet('big');applySettings();toggleMenu();toggleMenu();};
+function settingsHTML(){return `<button class="btn ghost" data-act="relaxed">RELAXED MODE: ${SET.relaxed?'ON':'OFF'} <small style="opacity:.7">(longer timers, take-me-there button)</small></button><button class="btn ghost" data-act="family">FAMILY-FRIENDLY: ${SET.family?'ON':'OFF'} <small style="opacity:.7">(protests boo, nobody throws things)</small></button><button class="btn ghost" data-act="big">TEXT SIZE: ${SET.big?'LARGE':'NORMAL'}</button>`;}
+function updateR6(dt){if(SET.relaxed&&state==='ride'){SHK=0;if(Math.abs(camera.fov-62)>.01){camera.fov=62;camera.updateProjectionMatrix();}}if((FPS.n&15)===0)updGoBtn();}
+
+// ---------- tap-to-explain glossary ----------
+const GLOSS=[
+ ['debt/GDP','Debt compared with the size of the whole economy. If it goes down, the debt is getting easier to carry, even if it is still growing in dollars.'],
+ ['of GDP','A share of everything the country produces in a year (GDP). A 5% deficit means the government borrows an amount equal to 5% of the whole economy.'],
+ ['deficit','How much more the government spends than it collects in one year. It has to borrow the difference.'],
+ ['national debt','All the money the government has borrowed over the years and not paid back yet.'],
+ ['whip','Rounding up votes. You ride to lawmakers and ask for their support before the budget vote.'],
+ ['payroll tax','The tax taken out of every paycheck that pays for Social Security and Medicare.'],
+ ['Social Security','Monthly checks for retirees and people with disabilities, paid for mostly by payroll taxes.'],
+ ['Medicare','Health insurance for people 65 and older.'],
+ ['Medicaid','Health coverage for people with low incomes, shared with the states.'],
+ ['inflation','How fast prices are rising. 3% inflation means things cost about 3% more than last year.'],
+ ['interest','What the government pays to borrow. The bigger the debt and the higher the rates, the bigger this bill.'],
+ ['Fed','The Federal Reserve, the central bank. It raises or lowers interest rates to fight inflation or help the economy.'],
+ ['debt ceiling','A legal limit on how much the government can borrow. Congress has to raise it or the government can\'t pay its bills.'],
+ ['continuing resolution','When Congress can\'t pass a new budget, last year\'s spending just continues.'],
+ ['tariff','A tax on goods brought in from other countries.'],
+ ['approval','The share of voters who think you\'re doing a good job. You need about half of the vote to win re-election.']];
+function glossify(root){if(!root)return;const used=new Set();const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('button,.gl,textarea,a,.btns,svg')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){for(const [term,def] of GLOSS){if(used.has(term))continue;const i=node.nodeValue.toLowerCase().indexOf(term.toLowerCase());if(i<0)continue;const pre=i>0?node.nodeValue[i-1]:' ',post=node.nodeValue[i+term.length]||' ';if(/[a-z]/i.test(pre)||/[a-z]/i.test(post))continue;
+    const r=document.createRange();r.setStart(node,i);r.setEnd(node,i+term.length);const span=document.createElement('span');span.className='gl';span.dataset.g=def;try{r.surroundContents(span);used.add(term);}catch(_){}break;}}}
+const showCard__r6=showCard;showCard=function(html,menu=false){showCard__r6(html,menu);try{glossify($('#card'));}catch(_){}};
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.gl');let tip=$('#gtip');if(!g){if(tip)tip.classList.remove('on');return;}e.preventDefault();e.stopPropagation();
+  if(!tip){tip=document.createElement('div');tip.id='gtip';document.body.appendChild(tip);}tip.innerHTML=`<b>${g.textContent}</b>${g.dataset.g}`;const r=g.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-288,r.left))+'px';tip.style.top=(r.bottom+6)+'px';tip.classList.add('on');},true);
+
+function initTitleR6(){const d=savedGame(),b=$('#contBtn');if(!b)return;if(d&&d.E){b.textContent=`CONTINUE · FY${d.E.fy}, CHAPTER ${d.E.yearsIn+1}${d.E.quick?' (QUICK)':''}`;b.classList.remove('hidden');$('#startBtn').classList.add('ghost');}
+  if(!$('#goBtn')){const g=document.createElement('button');g.id='goBtn';g.className='panel hidden';g.textContent='🧭 TAKE ME THERE';g.addEventListener('click',e=>{e.stopPropagation();ac();goToStop();});$('#hud').appendChild(g);}
+  if(!$('#saved')){const s=document.createElement('div');s.id='saved';s.textContent='💾 Saved';document.body.appendChild(s);}}
+
 // ---------- full reset ----------
 const PROGRESS_KEYS=['dcride_bank','dcride_runs','dcride_unl','dcride_best','dcride_party','dcride_veh'];
-function fullReset(wipeAll){try{if(RUN&&RUN.state!=='off')endRun(true);}catch(_){}
+function fullReset(wipeAll){clearSave();try{if(RUN&&RUN.state!=='off')endRun(true);}catch(_){}
   try{if(wipeAll)PROGRESS_KEYS.forEach(k=>localStorage.removeItem(k));sessionStorage.setItem('dcride_fresh','1');}catch(_){}
   try{const h=window.claude&&window.claude.hot;h&&h.snapshot&&h.snapshot(()=>null);}catch(_){}
   try{if(RADIO&&RADIO.a)RADIO.a.pause();if(NARR&&NARR.a)NARR.a.pause();}catch(_){}
@@ -2737,7 +2874,7 @@ async function boot(){
   await loadAssets();upgradeTextures();
   loadS('Surveying the National Mall');await new Promise(r=>setTimeout(r,10));
   buildWorld();loadS('Assembling the city');await new Promise(r=>setTimeout(r,10));
-  finalize();buildTraffic();buildTrafficTypes();buildFoodTrucks();buildPeople();buildPedPool();makeBike();buildVehicles();buildVehicles2();useVehicleModels();useVehicleModels2();buildBeacon();buildMinimap();buildWorldReact();buildDebtClock();buildFireworks();addZoneLocs();buildMotorcade();buildRiot();buildCoins();buildRuns();applyVehicle(VK);updCoins();refreshVehUI();buildRadio();
+  finalize();buildTraffic();buildTrafficTypes();buildFoodTrucks();buildPeople();buildPedPool();makeBike();buildVehicles();buildVehicles2();useVehicleModels();useVehicleModels2();buildBeacon();buildMinimap();buildWorldReact();buildDebtClock();buildFireworks();addZoneLocs();buildMotorcade();buildRiot();applySettings();initTitleR6();buildCoins();buildRuns();applyVehicle(VK);updCoins();refreshVehUI();buildRadio();
   scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(fogHook);});
   applyQuality();applyTOD(TODk);
   $('#ctlHelp').innerHTML=helpHTML();
@@ -2760,7 +2897,9 @@ $('#vehSeg').addEventListener('click',e=>{const b=e.target.closest('[data-veh]')
 function updParty(){document.querySelectorAll('#partySeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===PLATFORM));}updParty();
 $('#partySeg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;PLATFORM=b.dataset.p;try{localStorage.setItem('dcride_party',PLATFORM);}catch(_){}updParty();});
 $('#todSeg').addEventListener('click',e=>{const b=e.target.closest('[data-tod]');if(b)applyTOD(b.dataset.tod);});
-$('#startBtn').addEventListener('click',()=>{ac();begin(false);});
+$('#startBtn').addEventListener('click',()=>{ac();QUICK=false;begin(false);});
+$('#quickBtn').addEventListener('click',()=>{ac();QUICK=true;begin(false);});
+$('#contBtn').addEventListener('click',()=>{ac();QUICK=false;continueGame();});
 $('#freeBtn').addEventListener('click',()=>{ac();begin(true);});
 function begin(free){$('#start').classList.add('hidden');$('#hud').classList.remove('hidden');if(isTouch){$('#touchBtns').classList.remove('hidden');$('#joyHint').classList.remove('hidden');}
   state='ride';newGame(free);camera.position.set(P.x-6,3,P.z);setStation(RADIO.st,false);
