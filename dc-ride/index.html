@@ -142,6 +142,22 @@ button{font:inherit;color:inherit}
 .legacy{border:1px solid var(--gold);padding:10px 12px;margin:8px 0;border-radius:4px;background:rgba(255,211,110,.06)}.legacy small{display:block;font:700 11px var(--cond);letter-spacing:.2em;color:var(--gold)}.legacy b{display:block;font:800 22px var(--cond)}.legacy span{font-size:13px;color:var(--mut)}
 .elec{padding:10px 12px;margin:8px 0;border-radius:4px;border:1px solid}.elec.g{border-color:var(--good);background:rgba(61,255,168,.07)}.elec.b{border-color:var(--bad);background:rgba(255,77,109,.07)}.elec b{display:block;font:800 18px var(--cond)}
 .runlist button[disabled]{opacity:.45;cursor:default}
+.stat{position:relative;transition:transform .2s}.stat.pop{animation:statpop 1.1s ease-out}.stat.good{box-shadow:0 0 0 2px var(--good),0 0 22px rgba(61,255,168,.55);background:rgba(20,80,50,.75)}.stat.bad{box-shadow:0 0 0 2px var(--bad),0 0 22px rgba(255,77,109,.6);background:rgba(90,20,30,.78)}
+.stat.good b{color:var(--good)!important}.stat.bad b{color:#ff8a9c!important}
+@keyframes statpop{0%{transform:scale(1)}12%{transform:scale(1.32) translateX(-3px)}20%{transform:scale(1.32) translateX(3px)}28%{transform:scale(1.3) translateX(-3px)}36%{transform:scale(1.3) translateX(3px)}44%{transform:scale(1.28) translateX(-2px)}52%{transform:scale(1.26) translateX(2px)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.stat.pop,.stat.good,.stat.bad{z-index:30}.dlt{position:absolute;right:-6px;top:-9px;padding:1px 6px;border-radius:3px;font:800 12px var(--cond);white-space:nowrap;animation:dlt 2.2s ease-out forwards;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.5)}.dlt.g{background:var(--good);color:#042014}.dlt.b{background:var(--bad);color:#fff}
+@keyframes dlt{0%{opacity:0;transform:translateY(6px) scale(.7)}12%{opacity:1;transform:translateY(0) scale(1.15)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+#topl{z-index:20}
+#comms{position:absolute;left:calc(16px + env(safe-area-inset-left));bottom:calc(50px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:flex-start;max-width:min(420px,70vw);padding:10px 14px;border-left:3px solid var(--gold);opacity:0;transform:translateY(10px);transition:.35s;pointer-events:none}
+#comms.on{opacity:1;transform:none}#comms i{font-style:normal;font-size:26px;line-height:1}#comms b{display:block;font:700 13px var(--cond);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}#comms span{font-size:14px;line-height:1.35}
+#pledge{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(134px + env(safe-area-inset-top));padding:5px 10px;font:600 12px/1.3 var(--cond);letter-spacing:.05em;max-width:300px}#pledge b{color:var(--gold);margin-right:6px}#pledge span{color:var(--mut)}
+.pledges{display:grid;gap:6px;margin-top:6px}.pledges button{text-align:left;background:rgba(255,211,110,.06);border:1px solid rgba(255,211,110,.35);border-radius:4px;padding:9px 12px;color:var(--ink);cursor:pointer}.pledges b{display:block;font:700 16px var(--cond);letter-spacing:.04em}.pledges small{color:var(--mut);font-size:12px}
+.story{font-style:italic;color:#dfe6f0;border-left:3px solid var(--neon);padding-left:10px}
+.coach{margin:6px 0 4px}.crow{display:flex;flex-wrap:wrap;gap:5px}.cbtn{background:rgba(46,230,255,.08);border:1px solid rgba(46,230,255,.35);color:var(--ink);border-radius:3px;padding:5px 8px;font:700 12px var(--cond);letter-spacing:.06em;cursor:pointer}
+.ctip{margin:8px 0;padding:8px 10px;background:rgba(0,0,0,.3);border-radius:4px;font-size:13px;line-height:1.4}.csum{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font:700 12px var(--cond);letter-spacing:.04em}
+.fch{display:flex;justify-content:space-between;font:600 11px var(--cond);letter-spacing:.08em;color:var(--mut);flex-wrap:wrap;gap:4px}.fch i{display:inline-block;width:10px;height:3px;margin:0 4px 2px 8px;vertical-align:middle}.fc{width:100%;height:70px;display:block}
+.eff{font:600 11px var(--cond);letter-spacing:.03em;min-height:13px}.explain{margin:6px 0;font-size:13px}.explain summary{cursor:pointer;color:var(--cyan);font:700 13px var(--cond);letter-spacing:.06em}.lesson{background:rgba(255,211,110,.08);border-left:3px solid var(--gold);padding:7px 10px;font-size:13px}
+@media (max-width:700px){#pledge{top:calc(196px + env(safe-area-inset-top));max-width:62vw;font-size:11px}#comms{bottom:calc(170px + env(safe-area-inset-bottom));max-width:86vw}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -163,6 +179,8 @@ button{font:inherit;color:inherit}
   <canvas id="mini" width="360" height="360"></canvas>
   <div id="obj" class="panel"><div id="objA">▲</div><div><div id="objT">Explore</div><div id="objD"></div></div><div id="timer"></div></div>
   <div id="toasts"></div>
+  <div id="pledge" class="panel hidden"></div>
+  <div id="comms" class="panel"></div>
   <div id="place"></div>
   <div id="spd">0 <small>MPH</small></div>
   <div id="coins" class="panel">🪙 <b>0</b></div>
@@ -1030,7 +1048,7 @@ function buildTraffic(){
   for(let ri=0;ri<ROUTES.length;ri++){const rt=ROUTES[ri];const n=Math.max(2,Math.floor(rt.L/(LITE?95:56)));for(let i=0;i<n;i++)CARS.push({r:ri,s:rt.L*i/n+rnd(0,12),v:rnd(10,13),cruise:rnd(10.5,13.5),col:new THREE.Color(pick(PAINT)),rush:i%5>=3});}
   let cg=carGeo(),cmat=new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.55,roughness:.34,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.25});
   if(MODELS.carLo){const o=prepModel(MODELS.carLo,{len:4.6,ry:VEH_RY.carLo});o.updateMatrixWorld(true);let mesh=null;o.traverse(x=>{if(x.isMesh&&!mesh)mesh=x;});
-    if(mesh){const g=mesh.geometry.clone();g.applyMatrix4(mesh.matrixWorld);for(const n of Object.keys(g.attributes))if(!['position','normal','uv'].includes(n))g.deleteAttribute(n);g.computeBoundingSphere();cg=g;
+    if(mesh){const g=deq(mesh.geometry.clone());g.applyMatrix4(mesh.matrixWorld);for(const n of Object.keys(g.attributes))if(!['position','normal','uv'].includes(n))g.deleteAttribute(n);g.computeBoundingSphere();cg=g;
       const m=mesh.material;cmat=new THREE.MeshPhysicalMaterial({map:m.map,normalMap:m.normalMap,roughnessMap:m.roughnessMap,metalnessMap:m.metalnessMap,metalness:m.metalness,roughness:m.roughness,clearcoat:1,clearcoatRoughness:.07,envMapIntensity:1.2});}}
   carMesh=new THREE.InstancedMesh(cg,cmat,CARS.length);carMesh.frustumCulled=false;carMesh.castShadow=true;carMesh.receiveShadow=true;
   FX.carLight=new THREE.MeshBasicMaterial({vertexColors:true});FX.carLights=new THREE.InstancedMesh(carLightGeo(),FX.carLight,CARS.length);FX.carLights.frustumCulled=false;scene.add(FX.carLights);
@@ -1340,9 +1358,9 @@ function endGame__old(){
     <div class="btns"><button class="btn" data-act="restart">RIDE AGAIN</button><button class="btn ghost" data-act="explore">KEEP EXPLORING</button><button class="btn ghost" data-act="feedback">SEND FEEDBACK</button></div>`);
 }
 function showJournal(){if(!G)return;const items=G.journal.length?G.journal.map(e=>{const dap=e.a.ap-e.b.ap,dd=Math.round((e.a.def-e.b.def)*100)/100;return `<li><b>Y${e.y}</b> · ${e.why}<br><em>${dap?`Approval ${dap>0?'+':'−'}${Math.abs(dap)}`:''}${dap&&dd?' · ':''}${dd?`Deficit ${dd>0?'+':'−'}${Math.abs(dd).toFixed(2)} pts`:''}${!dap&&!dd?'No change':''}</em></li>`;}).join(''):'<li>No decisions yet. Follow the gold beacon.</li>';
-  showCard(`<div class="k">JOURNAL</div><h2>Every decision and what it did</h2><ul class="log">${items}</ul><div class="btns"><button class="btn" data-act="close">BACK TO RIDING</button></div>`);}
+  showCard(`<div class="k">JOURNAL</div><h2>Every decision and what it did</h2><ul class="log">${items}</ul><div class="btns"><button class="btn" data-act="resume">BACK TO RIDING</button></div>`);}
 function toggleMenu(){if(state!=='ride')return;if(MODAL_OPEN&&$('#card').dataset.menu){hideCard();return;}if(MODAL_OPEN)return;
-  showCard(`<div class="k">PAUSED</div><h2>Menu</h2><div class="btns" style="flex-direction:column"><button class="btn" data-act="close">RESUME</button><button class="btn ghost" data-act="econ">📊 ECONOMY</button><button class="btn ghost" data-act="capital">🎯 POLITICAL CAPITAL: 🪙 ${FUN.bank}</button><button class="btn ghost" data-act="runs">🏁 TIMED RUNS</button><button class="btn ghost" data-act="radio">📻 RADIO: ${STATIONS.find(x=>x.id===RADIO.st).n.toUpperCase()}</button><button class="btn ghost" data-act="journal">JOURNAL</button><button class="btn ghost" data-act="veh">RIDE: ${VEH[VK].name.toUpperCase()} (tap to change)</button><button class="btn ghost" data-act="tod">TIME: ${TODS[TODk].label} (tap to change)</button><button class="btn ghost" data-act="scenes">SCENES: ${SCENES_ON?'ON':'OFF'} (tap to switch)</button><button class="btn ghost" data-act="quality">GRAPHICS: ${HQ?'HIGH':'FAST'} (tap to switch)</button><button class="btn ghost" data-act="help">CONTROLS</button><button class="btn ghost" data-act="feedback">SEND FEEDBACK</button><button class="btn ghost" data-act="restart">RESTART</button></div>`,true);}
+  showCard(`<div class="k">PAUSED</div><h2>Menu</h2><div class="btns" style="flex-direction:column"><button class="btn" data-act="close">RESUME</button><button class="btn ghost" data-act="econ">📊 ECONOMY</button><button class="btn ghost" data-act="capital">🎯 POLITICAL CAPITAL: 🪙 ${FUN.bank}</button><button class="btn ghost" data-act="runs">🏁 TIMED RUNS</button><button class="btn ghost" data-act="radio">📻 RADIO: ${STATIONS.find(x=>x.id===RADIO.st).n.toUpperCase()}</button><button class="btn ghost" data-act="journal">JOURNAL</button><button class="btn ghost" data-act="veh">RIDE: ${VEH[VK].name.toUpperCase()} (tap to change)</button><button class="btn ghost" data-act="tod">TIME: ${TODS[TODk].label} (tap to change)</button><button class="btn ghost" data-act="narr">NARRATION: ${NARR.on?'ON':'OFF'} (tap to switch)</button><button class="btn ghost" data-act="scenes">SCENES: ${SCENES_ON?'ON':'OFF'} (tap to switch)</button><button class="btn ghost" data-act="quality">GRAPHICS: ${HQ?'HIGH':'FAST'} (tap to switch)</button><button class="btn ghost" data-act="help">CONTROLS</button><button class="btn ghost" data-act="feedback">SEND FEEDBACK</button><button class="btn ghost" data-act="restart">RESTART</button></div>`,true);}
 function helpHTML(){return isTouch?`<div><b>Left thumb</b>: drag to steer and pedal</div><div><b>BOOST</b>: sprint</div><div><b>Right side</b>: drag to look around</div><div><b>🔔</b>: ring the bell</div>`
   :`<div><b>W / ↑</b> pedal · <b>S / ↓</b> brake</div><div><b>A D / ← →</b> steer</div><div><b>Shift</b> boost · <b>B</b> horn · <b>R</b> radio</div><div><b>Mouse drag</b> look · <b>J</b> journal · <b>Esc</b> menu</div>`;}
 function feedback(){const body=encodeURIComponent(`FEDERAL BUDGET TYCOON: DC RIDE (prototype) FEEDBACK\n\nFun (1-5): \nDid riding around DC make the game better or slower? \nWhat confused you: \nWhat would you change: \n\n--- auto stats ---\nYear: ${G?G.year:'-'} | Approval ${G?G.ap:'-'} | Deficit ${G?G.def:'-'}%\nStops: ${G?G.stops:0} | Landmarks: ${G?G.disc.size:0}/${LANDMARKS.length}\nGraphics: ${HQ?'high':'fast'} | Device: ${isTouch?'touch':'desktop'} | FPS ~${Math.round(FPS.v)}\n`);
@@ -1366,6 +1384,11 @@ $('#card').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
   else if(a==='setveh'){if(tryVehicle(b.dataset.k)){hideCard();toast(`Now riding: ${VEH[VK].icon} ${VEH[VK].name}`);}}
   else if(a==='runs'){runsMenu();}
   else if(a==='econ'){econCard();}
+  else if(a==='pledge'){setPledge(b.dataset.k);}
+  else if(a==='preset'){applyPreset(b.dataset.k);}
+  else if(a==='ignore'){hideCard();eFx({ap:-1});syncG();updHUD();comms(`You let ${RIVAL} have the stage. (−1 approval)`,RIVAL,'🦁');G.cur=null;$('#timer').textContent='';nextObjective();}
+  else if(a==='narr'){NARR.on=!NARR.on;try{localStorage.setItem('dcride_narr',NARR.on?'on':'off');}catch(e){}if(!NARR.on&&NARR.a)NARR.a.pause();toggleMenu();toggleMenu();}
+  else if(a==='resume'){hideCard();resumeTerm();}
   else if(a==='econback'){if(ECON_BACK){showCard(ECON_BACK);ECON_BACK=null;}else hideCard();}
   else if(a==='capital'){capitalCard();}
   else if(a==='buycap'){buyCapital(b.dataset.k);}
@@ -1483,7 +1506,7 @@ function waterNear(){return state!=='ride'||P.x<-480||P.z>240||(Math.abs(P.z)<15
 function titleCam(dt){titleT+=dt*.035;const cx=120,r=760;camera.position.set(cx+Math.cos(titleT)*r,175,Math.sin(titleT)*r*.75);camera.lookAt(80,30,0);}
 function updateGame(dt){
   if(!G)return;checkLandmarks();
-  if(G.cur&&!MODAL_OPEN&&G.cur.type!=='whip'){const L=locOf(G.cur);const d=Math.hypot(L.x-P.x,L.z-P.z);$('#objD').textContent=`${Math.round(d)} m away`;
+  if(G.cur&&!MODAL_OPEN&&G.cur.type!=='whip'){const L=locOf(G.cur);const d=Math.hypot(L.x-P.x,L.z-P.z);$('#objD').textContent=`${fmtDist(d)} away`;
     const cf=camera.getWorldDirection(tmpV);const camYawW=Math.atan2(cf.x,cf.z),bear=Math.atan2(L.x-P.x,L.z-P.z);let rel=bear-camYawW;$('#objA').style.transform=`rotate(${-rel}rad)`;
     if(G.cur.type==='crisis'&&!G.late){G.timer-=dt;$('#timer').textContent=Math.max(0,Math.ceil(G.timer))+'s';if(G.timer<=0){G.late=true;$('#timer').textContent='LATE';toast('⏰ Too late! Get there anyway.','b');SFX.bad();
         if(G.cur.d&&G.cur.d.late){arriveLateDefault();}}}
@@ -1591,14 +1614,15 @@ function buildRuns(){
 function labelTex(txt){const c=mk(512,80),g=c.getContext('2d');g.fillStyle='rgba(8,14,28,.78)';g.beginPath();g.roundRect(4,8,504,64,14);g.fill();g.strokeStyle='#2ee6ff';g.lineWidth=3;g.stroke();
   g.font='800 34px "Barlow Condensed", system-ui';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,256,41);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function bestOf(c){return FUN.runs[c.id+':'+VK];}
+function fmtDist(m){const ft=m*3.281;return ft<1000?`${Math.max(10,Math.round(ft/10)*10)} ft`:`${(m/1609.34).toFixed(ft<10560?2:1)} mi`;}
 function fmtT(s){const m=Math.floor(s/60),r=s-m*60;return (m?m+':'+(r<10?'0':''):'')+r.toFixed(1)+'s';}
 function runCard(c,teleport){const p=parTimes(c),b=bestOf(c);
-  showCard(`<div class="k">🏁 TIMED RUN · ${Math.round(c.L)} m</div><h2>${c.n}</h2><p>${c.d}</p>
+  showCard(`<div class="k">🏁 TIMED RUN · ${fmtDist(c.L)}</div><h2>${c.n}</h2><p>${c.d}</p>
   <p class="medals">🥇 ${fmtT(p.gold)} &nbsp; 🥈 ${fmtT(p.silver)} &nbsp; 🥉 ${fmtT(p.bronze)}<br><small>Times for your ${VEH[VK].name}. ${b?`Your best: <b>${fmtT(b.t)}</b> ${b.m||''}`:'No time set yet.'}</small></p>
   <p><small>Race 3 rivals through every cyan ring. Crash and you'll lose seconds getting back on. Hold BOOST.</small></p>
   <div class="btns"><button class="btn" data-act="runstart" data-k="${c.id}" data-tp="${teleport?1:0}">START</button><button class="btn ghost" data-act="close">NOT NOW</button></div>`);}
 function runsMenu(){showCard(`<div class="k">🏁 TIMED RUNS</div><h2>Pick a run</h2><p><small>Medals pay coins: 🥇 40 · 🥈 25 · 🥉 15. You can also ride into a cyan start ring on the map.</small></p>
-  <div class="runlist">${COURSES.map(c=>{const b=bestOf(c);return `<button data-act="runpick" data-k="${c.id}"><b>${c.n}</b><small>${Math.round(c.L)} m · ${b?'best '+fmtT(b.t)+' '+(b.m||''):'not run yet'}</small></button>`;}).join('')}</div>
+  <div class="runlist">${COURSES.map(c=>{const b=bestOf(c);return `<button data-act="runpick" data-k="${c.id}"><b>${c.n}</b><small>${fmtDist(c.L)} · ${b?'best '+fmtT(b.t)+' '+(b.m||''):'not run yet'}</small></button>`;}).join('')}</div>
   <div class="btns">${RUN.state!=='off'?'<button class="btn ghost" data-act="runquit">QUIT CURRENT RUN</button>':''}<button class="btn ghost" data-act="close">BACK</button></div>`);}
 function startRun(id,tp){const c=COURSES.find(x=>x.id===id);if(!c)return;hideCard();
   if(tp){const a=c.pts[0],b=c.pts[1];P.x=a[0];P.z=a[1];P.h=Math.atan2(b[0]-a[0],b[1]-a[1]);P.v=0;lookS.__i=0;camYaw=0;}
@@ -1625,7 +1649,7 @@ function updateRun(dt){
   if(RUN.state==='go'){const p=RUN.c.pts[RUN.i];const cf=camera.getWorldDirection(tmpV);const rel=Math.atan2(p[0]-P.x,p[1]-P.z)-Math.atan2(cf.x,cf.z);$('#runA').style.transform=`rotate(${-rel}rad)`;}}
 let bigTO=0;function bigText(t,col,ms){const e=$('#bigT');e.textContent=t;e.style.color=col;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(bigTO);bigTO=setTimeout(()=>e.classList.remove('pop'),ms);}
 function updateFun(dt,t){if(FUN.comboT>0){FUN.comboT-=dt;if(FUN.comboT<=0&&FUN.combo>1){toast(`Near-miss combo ×${FUN.combo} banked`,'g');FUN.combo=0;}}
-  if(state==='ride'){updateRun(dt);updateWhip(dt);}updateRivals(dt);updateDebtClock(dt);if(cpRing&&cpRing.visible){cpRing.scale.setScalar(1+Math.sin(t*4)*.05);}
+  if(state==='ride'){updateRun(dt);updateWhip(dt);updateStory(dt);watchdog(dt);if(!MODAL_OPEN&&(FPS.n&7)===0)hudFx();if((FPS.n&63)===0)storyCheck();}updateRivals(dt);updateDebtClock(dt);updateFireworks(dt);if(cpRing&&cpRing.visible){cpRing.scale.setScalar(1+Math.sin(t*4)*.05);}
   if(SHK>0&&state==='ride'){SHK=Math.max(0,SHK-dt*1.4);camera.rotateX((Math.random()-.5)*SHK*.06);camera.rotateY((Math.random()-.5)*SHK*.06);}}
 function drawRunOnMinimap(g,R2,sc){drawRivals(g,R2,sc);drawWhip(g,R2,sc);if(RUN.state==='off'){for(const c of COURSES){const dx=(c.pts[0][0]-P.x)*sc,dz=(c.pts[0][1]-P.z)*sc;if(Math.hypot(dx,dz)<R2-10){g.fillStyle='#2ee6ff';g.beginPath();g.arc(R2+dx,R2+dz,7,0,7);g.fill();}}return;}
   const p=RUN.c.pts[RUN.i];let dx=(p[0]-P.x)*sc,dz=(p[1]-P.z)*sc;const d=Math.hypot(dx,dz),m=R2-16;if(d>m){dx*=m/d;dz*=m/d;}g.fillStyle='#2ee6ff';g.strokeStyle='#04222a';g.lineWidth=3;g.beginPath();g.arc(R2+dx,R2+dz,11,0,7);g.fill();g.stroke();}
@@ -1659,8 +1683,9 @@ function fallAngle(){if(!(P.fall>0))return 0;const e=2.4-P.fall;return Math.min(
 
 // ---------- traffic variety + rush hour ----------
 const TRAF={};
+function deq(g){for(const n of Object.keys(g.attributes)){const a=g.attributes[n];if(a.isInterleavedBufferAttribute||a.normalized||!(a.array instanceof Float32Array)){const k=a.itemSize,arr=new Float32Array(a.count*k);for(let i=0;i<a.count;i++){arr[i*k]=a.getX(i);if(k>1)arr[i*k+1]=a.getY(i);if(k>2)arr[i*k+2]=a.getZ(i);if(k>3)arr[i*k+3]=a.getW(i);}g.setAttribute(n,new THREE.BufferAttribute(arr,k));}}return g;}
 function geoFromModel(key,len,ry){const M=MODELS[key];if(!M)return null;const o=prepModel(M.clone(true),{len,ry});o.updateMatrixWorld(true);const parts=[];let mat=null;
-  o.traverse(x=>{if(x.isMesh){const g=x.geometry.clone();g.applyMatrix4(x.matrixWorld);for(const n of Object.keys(g.attributes))if(!['position','normal','uv'].includes(n))g.deleteAttribute(n);parts.push(g);if(!mat)mat=x.material;}});
+  o.traverse(x=>{if(x.isMesh){const g=deq(x.geometry.clone());g.applyMatrix4(x.matrixWorld);for(const n of Object.keys(g.attributes))if(!['position','normal','uv'].includes(n))g.deleteAttribute(n);parts.push(g);if(!mat)mat=x.material;}});
   if(!parts.length)return null;let g=parts.length>1?mergeGeometries(parts.map(p=>p.index?p.toNonIndexed():p),false):parts[0];g.computeBoundingSphere();
   const m=new THREE.MeshPhysicalMaterial({map:mat.map,normalMap:mat.normalMap,roughnessMap:mat.roughnessMap,metalnessMap:mat.metalnessMap,metalness:mat.metalness,roughness:mat.roughness,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.2});return {g,m};}
 const TRAF_DEF={sedan:{len:4.7,tint:1},suv:{len:5.2,tint:0},taxi:{len:4.8,tint:0}};
@@ -1983,31 +2008,36 @@ function planYear(){E.strike=false;const Q=[];
   let x=null;if(E.yearsIn>0&&(E.lowStreak>=2||E.legacy)){const left=E_STRESS.filter(id=>!E.stressUsed.includes(id));if(left.length&&Math.random()<.45){x=E_CRISES.find(c=>c.id===pick(left));E.stressUsed.push(x.id);}}
   if(!x&&E.yearsIn>0&&Math.random()<.7)x=pickECrisis();
   if(x){let loc=crisisLoc(x);if(usedLoc.has(loc)&&loc!=='capitol')loc=x.good?'castle':'whitehouse';Q.splice(Math.min(Q.length,1+Math.floor(Math.random()*2)),0,{type:'crisis',id:x.id,loc});if(x.auto&&x.auto.g)E.gBoost+=x.auto.g;if(x.cat==='strike')E.strike=true;}
+  if(!E.legacy&&Math.random()<(E.yearsIn===0?.35:.5))Q.splice(Math.min(Q.length,2),0,{type:'rebut',loc:'triangle'});
   Q.push({type:'draft',loc:'whitehouse'},{type:'whip',loc:'capitol'},{type:'vote',loc:'capitol'});
   G.queue=Q;G.yearStart=snapshot();G.yearLog=[];E.whip=0;E.shop={};syncG();updHUD();applyWorld();}
-function yearIntro(){const p=project();const stops=G.queue.filter(q=>q.type==='dec'||q.type==='cab').map(q=>`${LOC[q.loc].e} ${LOC[q.loc].n}`);const cr=G.queue.find(q=>q.type==='crisis');
-  showCard(`<div class="k">FISCAL YEAR ${E.fy} · YEAR ${E.yearsIn+1} IN OFFICE</div><div class="who"><div class="av">📋</div><div><b>${COS}</b><span>Chief of Staff</span></div></div>
-   <h2>${E.yearsIn===0?`Welcome to Washington, Mr. or Madam President`:`FY${E.fy} starts now`}</h2>
-   <p>${E.yearsIn===0?`You inherit a <b>${fmtB(REAL.debtTotal)}</b> debt and a deficit of <b>${fpct(p.defPct)}</b> of GDP. Your ${PL().e} ${PL().n} wants: ${PL().d.toLowerCase()} Re-election is every 4 years and you get two terms.`:`Deficit is tracking at <b>${fpct(p.defPct)}</b> of GDP. Debt: <b>${fmtB(E.debtTotal)}</b>. ${nextElectionText()}.`}</p>
+function yearIntro(){const p=project();const stops=G.queue.filter(q=>q.type==='dec'||q.type==='cab').map(q=>`${LOC[q.loc].e} ${LOC[q.loc].n}`);const cr=G.queue.find(q=>q.type==='crisis');const ch=chapterOf();
+  const first=E.yearsIn===0&&!E.pledge;
+  showCard(`<div class="k">${E.legacy?'LEGACY MODE':'CHAPTER '+(E.yearsIn+1)} · FISCAL YEAR ${E.fy}</div><h2>${ch[0]}</h2><p class="story">${ch[1]}</p>
+   <div class="who"><div class="av">📋</div><div><b>${COS}</b><span>Chief of Staff</span></div></div>
+   <p>${first?`You inherit a <b>${fmtB(REAL.debtTotal)}</b> debt and a deficit of <b>${fpct(p.defPct)}</b> of GDP. Your ${PL().e} ${PL().n} wants: ${PL().d.toLowerCase()} Re-election is in 4 years.`:`Deficit is tracking at <b>${fpct(p.defPct)}</b> of GDP. Debt: <b>${fmtB(E.debtTotal)}</b>. ${nextElectionText()}.${E.pledge?` Pledge: <b>${PLEDGES[E.pledge].short}</b> (${PLEDGES[E.pledge].prog()}).`:''}`}</p>
    <p><b>This year:</b> ${stops.join(', ')}${cr?', plus a <b style="color:#ff8a7a">crisis</b>':''}. Then draft your budget at the White House, <b>whip votes</b> on Capitol Hill, and win the floor vote at the Capitol.</p>
    ${E.shut?'<p class="b">⛔ The government is shut down. Monuments are closed and traffic is light.</p>':''}${E.g<.5?'<p class="b">📉 Recession: quieter streets, shuttered food trucks.</p>':''}
-   <div class="btns"><button class="btn" data-act="next">LET'S RIDE</button><button class="btn ghost" data-act="econ">ECONOMY</button></div>`);}
+   ${first?`<div class="sec">MAKE YOUR PLEDGE TO THE COUNTRY</div>${pledgeHTML()}`:`<div class="btns"><button class="btn" data-act="next">LET'S RIDE</button><button class="btn ghost" data-act="econ">ECONOMY</button></div>`}`);
+  if(first){narrate('n_welcome');setTimeout(()=>{if(NARR.a&&!NARR.a.paused){NARR.a.onended=()=>{NARR.a.onended=null;narrate('n_pledge');};}else narrate('n_pledge');},300);}else if(E.yearsIn>=1&&E.yearsIn<=7)narrate('ch'+(E.yearsIn+1));}
 function nextElectionText(){const yrs=E.fy-E.termStart,left=TERM_CYCLE-(yrs%TERM_CYCLE);return E.legacy?'Legacy Mode: no more elections':`Next election in ${left} year${left>1?'s':''}`;}
 function nextObjective(){
   if(FREE||G.ended){G.cur=null;setObj();return;}
   G.cur=G.queue.shift()||null;G.late=false;if(!G.cur)return;const L=locOf(G.cur);
   if(G.cur.type==='whip'){startWhip();return;}
+  if(G.cur.type==='rebut'){const d=Math.hypot(L.x-P.x,L.z-P.z);G.timer=Math.max(40,Math.round(d/(VEH[VK].max*.85)+22));
+    showCard(`<div class="k" style="color:#ffb347">📺 LIVE · FREEDOM PLAZA</div><div class="who"><div class="av">🦁</div><div><b>${RIVAL}</b><span>Senate Minority Leader</span></div></div><div class="q">"${pick(['This President\'s budget is a disaster for working families.','The debt is exploding and this White House is asleep at the wheel.','Washington needs a grown-up. That isn\'t who we have now.'])}"</div><p>Ride to Freedom Plaza within <b>${G.timer} seconds</b> to answer him on camera. Or ignore him (−1 approval).</p><div class="btns"><button class="btn" data-act="close">GO ANSWER HIM</button><button class="btn ghost" data-act="ignore">IGNORE</button></div>`);leadIn(G.cur);setObj();return;}
   if(G.cur.type==='crisis'){const x=E_CRISES.find(c=>c.id===G.cur.id);G.cur.d={};const d=Math.hypot(L.x-P.x,L.z-P.z);G.timer=Math.max(45,Math.round(d/(VEH[VK].max*.85)+26));SFX.alarm();
     showCard(`<div class="k" style="color:#ff8a7a">${x.good?'⭐ BREAKING NEWS':'⚠ CRISIS'} · FY${E.fy}</div><h2>${x.t}</h2><p>${x.q}</p><p><b>Ride to the ${L.n}</b> within <b>${G.timer} seconds</b>. ${x.good?'Get there to take advantage.':'Arrive late and voters notice.'} Hold <b>BOOST</b> to go faster.</p><div class="btns"><button class="btn" data-act="close">GO!</button></div>`);}
   else toast(G.cur.type==='draft'?'🏠 Ride to the White House to draft your budget':G.cur.type==='vote'?'🏛️ Ride to the Capitol for the floor vote':`New stop: ${L.e} ${L.n}`);
-  setObj();}
+  setObj();leadIn(G.cur);}
 function setObj(){const o=$('#obj');o.classList.toggle('crisis',!!(G&&G.cur&&G.cur.type==='crisis'));
   if(!G||!G.cur){$('#objT').textContent=FREE?'Free ride: explore DC':(G&&G.ended?'Term over: keep exploring':'Explore');$('#objD').textContent=`Landmarks found: ${G?G.disc.size:0}/${LANDMARKS.length}`;$('#timer').textContent='';setBeacon(null);return;}
   if(G.cur.type==='whip'){setBeacon(null);return;}
-  const L=locOf(G.cur);const what={budget:'Sign the budget at the',vote:'Floor vote at the',draft:'Draft the budget at the',crisis:'Emergency at the',cab:'Interview at the',bargain:'Grand Bargain talks at the'}[G.cur.type]||'Meeting at the';
+  const L=locOf(G.cur);const what={rebut:'Answer Crane at',budget:'Sign the budget at the',vote:'Floor vote at the',draft:'Draft the budget at the',crisis:'Emergency at the',cab:'Interview at the',bargain:'Grand Bargain talks at the'}[G.cur.type]||'Meeting at the';
   $('#objT').textContent=`${what} ${L.n.replace(/^The /,'')}`;setBeacon(L);}
 function arrive(){const it=G.cur;if(!it||it.type==='whip')return;if(it._sc){arrive0();return;}it._sc=1;P.v=0;const L=locOf(it);
-  let key=it.loc,title=L.n,sub=`FY${E.fy} · `+({crisis:'CRISIS',vote:'FLOOR VOTE',draft:'BUDGET DRAFT',cab:'CABINET INTERVIEW',bargain:'GRAND BARGAIN'}[it.type]||'MEETING');
+  let key=it.loc,title=L.n,sub=`FY${E.fy} · `+({rebut:'PRESS CONFERENCE',crisis:'CRISIS',vote:'FLOOR VOTE',draft:'BUDGET DRAFT',cab:'CABINET INTERVIEW',bargain:'GRAND BARGAIN'}[it.type]||'MEETING');
   if(it.type==='crisis'){const x=E_CRISES.find(c=>c.id===it.id);const ck=crisisClip(x);if(ck)key=ck;title=x.t;}
   if(it.type==='vote'&&project().newTotal>E.ceiling)key='c_ceiling';
   if(it.type==='draft'){arrive0();return;}// no scene for the draft: straight to the sliders
@@ -2018,27 +2048,29 @@ function arrive0(){const it=G.cur;if(!it)return;P.v=0;SFX.ding();setBeacon(null)
   let late='';if(it.type==='crisis'&&G.late){late='<p class="b">You arrived late. Voters noticed (−3 approval).</p>';eFx({ap:-3});syncG();updHUD();}
   if(it.type==='cab'){const C=E_CAB[it.seat];showCard(`<div class="k">FY${E.fy} · ${L.n.toUpperCase()}</div><div class="who"><div class="av">${L.e}</div><div><b>Pick your ${C.seat}</b><span>${L.n}</span></div></div><div class="q">${C.q}</div>${C.opts.map((o,i)=>opt2(o.n,o.d,o.fx,i)).join('')}`);return;}
   if(it.type==='dec'){const d=E_DEC[it.i],N=NPC[d.p];showCard(`<div class="k">FY${E.fy} · ${L.n.toUpperCase()}</div><div class="who"><div class="av">${L.e}</div><div><b>${N.n}</b><span>${N.r}</span></div></div><div class="q">${d.q}</div>${opt2(d.yl||'Yes','',d.y,'y')}${opt2(d.nl||'No','',d.n,'n')}`);return;}
+  if(it.type==='rebut'){showCard(`<div class="k" style="color:#ffb347">📺 FY${E.fy} · FREEDOM PLAZA</div><div class="who"><div class="av">🦁</div><div><b>${RIVAL}</b><span>is still at the podium</span></div></div><div class="q">The cameras turn to you. How do you answer Crane?</div>${REBUT.map(o=>opt2(o.n,o.d,rebutFx(o.k),o.k)).join('')}`);return;}
   if(it.type==='bargain'){showCard(`<div class="k">FY${E.fy} · U.S. CAPITOL</div><div class="who"><div class="av">🤝</div><div><b>Speaker Walt Hennessey</b><span>Speaker of the House</span></div></div><div class="q">Both parties' leaders will sign a Grand Bargain: higher taxes on the wealthy AND slower benefit growth. Your base will hate half of it. Sign?</div>${opt2('Sign the Grand Bargain','Historic. Painful.',E_BARGAIN.y,'y')}${opt2('Walk away','',E_BARGAIN.n,'n')}`);return;}
   if(it.type==='crisis'){const x=E_CRISES.find(c=>c.id===it.id);showCard(`<div class="k" style="color:#ff8a7a">${x.good?'⭐':'⚠'} FY${E.fy} · ${L.n.toUpperCase()}</div><h2>${x.t}</h2>${late}<div class="q">${x.q}</div>${opt2(x.a.l,x.a.s,x.a.fx,'a')}${opt2(x.b.l,x.b.s,x.b.fx,'b')}`);}}
 function choose(k){if(G.ceilingPending){ceilingPick(k);return;}const it=G.cur;if(!it)return;const b=snapshot();let title='',why='';
-  if(it.type==='cab'){const C=E_CAB[it.seat],o=C.opts[+k];E.cab[it.seat]=+k;eFx(o.fx);title=`${C.seat}: ${o.n}`;why=`You picked the ${o.n} as ${C.seat}`;}
-  else if(it.type==='dec'){const d=E_DEC[it.i],f=k==='y'?d.y:d.n;eFx(f);title=f.txt||'Done';why=`${d.q.replace(/\?$/,'')}: ${k==='y'?(d.yl||'YES'):(d.nl||'NO')}`;}
+  if(it.type==='cab'){const C=E_CAB[it.seat],o=C.opts[+k];E.cab[it.seat]=+k;G._fx=o.fx;eFx(o.fx);title=`${C.seat}: ${o.n}`;why=`You picked the ${o.n} as ${C.seat}`;}
+  else if(it.type==='dec'){const d=E_DEC[it.i],f=k==='y'?d.y:d.n;G._fx=f;eFx(f);title=f.txt||'Done';why=`${d.q.replace(/\?$/,'')}: ${k==='y'?(d.yl||'YES'):(d.nl||'NO')}`;}
+  else if(it.type==='rebut'){const o=REBUT.find(x=>x.k===k);G._fx=rebutFx(k);eFx(G._fx);title=o.n;why=`You answered ${RIVAL}: ${o.n.toLowerCase()}`;}
   else if(it.type==='bargain'){E.bargained=true;eFx(k==='y'?E_BARGAIN.y:E_BARGAIN.n);title=k==='y'?'Grand Bargain signed':'Talks collapse';why=k==='y'?'You signed the Grand Bargain':'You walked away from the Grand Bargain';}
-  else if(it.type==='crisis'){const x=E_CRISES.find(c=>c.id===it.id),o=k==='a'?x.a:x.b;eFx(o.fx);title=o.l;why=`${x.t}: ${o.l}`;if(x.id==='shutdown'&&k==='b'){E.shut=true;applyWorld();}}
+  else if(it.type==='crisis'){const x=E_CRISES.find(c=>c.id===it.id),o=k==='a'?x.a:x.b;G._fx=o.fx;eFx(o.fx);title=o.l;why=`${x.t}: ${o.l}`;if(x.id==='shutdown'&&k==='b'){E.shut=true;applyWorld();}}
   syncG();updHUD();const a=snapshot();G.yearLog.push({why,b,a});G.journal.push({y:E.fy,why,b,a});G.stops++;((a.ap-b.ap)-(a.def-b.def)*6>=0?SFX.good:SFX.bad)();
   showCard(`<div class="k">WHAT CHANGED</div><h2>${title}</h2>${changeTable(b,a)}<p class="tiny">Long-term effects (growth, rates, benefit growth) show up when you sign the budget.</p><div class="btns"><button class="btn" data-act="next">RIDE ON</button><button class="btn ghost" data-act="journal">JOURNAL</button></div>`);
-  G.cur=null;}
+  reaction(b,a,G._fx);G._fx=null;G.cur=null;}
 
 // ---------- budget draft (White House) ----------
 function slider(x,isRev){const v=E.pol[x.k],last=E.lastPol[x.k],lo=Math.max(isRev?x.min:-35,last-PCAP),hi=Math.min(isRev?x.max:35,last+PCAP);const w=(PL().w[x.k]||0);
   const hint=w>=.5?`<span class="hint g">${PL().e} wants ${isRev?'higher':'more'}</span>`:w<=-.5?`<span class="hint r">${PL().e} wants ${isRev?'lower':'less'}</span>`:'';
-  return `<div class="sl"><div class="slt"><span>${x.e} ${x.n.replace(/ \(.*\)/,'')} ${hint}</span><b id="amt_${x.k}">—</b></div><input type="range" min="${lo}" max="${hi}" step="1" value="${v}" data-k="${x.k}"><div class="slb"><span>${lo}%</span><em id="v_${x.k}">${v>0?'+':''}${v}%</em><span>+${hi}%</span></div></div>`;}
+  return `<div class="sl"><div class="slt"><span>${x.e} ${x.n.replace(/ \(.*\)/,'')} ${hint}</span><b id="amt_${x.k}">—</b></div><input type="range" min="${lo}" max="${hi}" step="1" value="${v}" data-k="${x.k}"><div class="slb"><span>${lo}%</span><em id="v_${x.k}">${v>0?'+':''}${v}%</em><span>+${hi}%</span></div><div class="eff" id="eff_${x.k}"></div></div>`;}
 function ledger(){const p=project();let bp=0;for(const k in E.pol)bp+=(PL().w[k]||0)*(E.pol[k]-E.lastPol[k])*.45;
   REV.forEach(x=>{const e=$('#amt_'+x.k);if(e)e.textContent=fmtB(p.rev[x.k]);const v=$('#v_'+x.k);if(v)v.textContent=(E.pol[x.k]>0?'+':'')+E.pol[x.k]+'%';});
   OUT.forEach(x=>{const e=$('#amt_'+x.k);if(e)e.textContent=fmtB(p.out[x.k]);const v=$('#v_'+x.k);if(v)v.textContent=(E.pol[x.k]>0?'+':'')+E.pol[x.k]+'%';});
-  const L=$('#ledgerBox');if(L)L.innerHTML=`<div><small>PROJECTED FY${E.fy}</small><b style="color:${p.def<=0?'var(--good)':'#ff9a94'}">${p.def<=0?'Surplus '+fmtB(-p.def):'Deficit '+fmtB(p.def)}</b><small>${fpct(p.defPct)} of GDP · interest ${fmtB(p.interest)}</small></div><div style="text-align:right"><small>VOTE ODDS (before whipping)</small><b>${Math.round(passChance()*100)}%</b><small>${PL().e} party ${bp>=0?'+':''}${bp.toFixed(1)} · debt → ${fmtB(p.newTotal)}</small></div>`;}
+  const L=$('#ledgerBox');if(L)L.innerHTML=`<div><small>PROJECTED FY${E.fy}</small><b style="color:${p.def<=0?'var(--good)':'#ff9a94'}">${p.def<=0?'Surplus '+fmtB(-p.def):'Deficit '+fmtB(p.def)}</b><small>${fpct(p.defPct)} of GDP · interest ${fmtB(p.interest)}</small></div><div style="text-align:right"><small>VOTE ODDS (before whipping)</small><b>${Math.round(passChance()*100)}%</b><small>${PL().e} party ${bp>=0?'+':''}${bp.toFixed(1)} · debt → ${fmtB(p.newTotal)}</small></div>`;coachUpdate();}
 function showDraft(){showCard(`<div class="k">FY${E.fy} BUDGET · THE WHITE HOUSE</div><h2>Draft your budget</h2>
-   <div class="ledger" id="ledgerBox"></div><p class="tiny">Move each line up to ±${PCAP} points a year. Tax hikes and benefit cuts cost approval now; a smaller deficit pays off later. Big changes lower your vote odds.</p>
+   <div class="ledger" id="ledgerBox"></div>${coachHTML()}<p class="tiny">Move each line up to ±${PCAP} points a year. Tax hikes and benefit cuts cost approval now; a smaller deficit pays off later. Big changes lower your vote odds.</p>
    <div class="sec g">REVENUE</div>${REV.map(x=>slider(x,true)).join('')}<div class="sec r">SPENDING</div>${OUT.map(x=>slider(x,false)).join('')}
    <div class="btns"><button class="btn" data-act="senddraft">SEND TO CONGRESS ▸</button><button class="btn ghost" data-act="resetdraft">RESET</button></div>`);
   ledger();$('#card').querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('input',()=>{E.pol[r.dataset.k]=+r.value;ledger();syncG();updHUD();}));}
@@ -2059,7 +2091,7 @@ function startWhip(){const n=5;const spots=shuffle(WHIP_SPOTS.slice()).slice(0,n
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex('🗳️ '+p.lm.n.toUpperCase()),transparent:true,depthWrite:false,fog:false}));s.scale.set(16,2.5,1);s.position.y=7;
     g.add(col,ring,s);g.position.set(p.x,0,p.z);scene.add(g);p.mesh=g;WHIP.meshes.push(g);}
   showCard(`<div class="k">🗳️ WHIP THE VOTE · FY${E.fy}</div><h2>Lock in the votes</h2><p>Your budget heads to the floor. ${WHIP.pins.length} undecided lawmakers are waiting around Capitol Hill, marked by <b style="color:#c99bff">purple beacons</b>. Reach as many as you can in <b>${WHIP.t} seconds</b>. Each visit adds about 4% to your vote odds.</p><p>Vote odds right now: <b>${Math.round(passChance()*100)}%</b></p><div class="btns"><button class="btn" data-act="close">GO WHIP!</button><button class="btn ghost" data-act="skipwhip">SKIP TO THE VOTE</button></div>`);
-  $('#objT').textContent='Whip the vote';updWhipHUD();}
+  $('#objT').textContent='Whip the vote';updWhipHUD();narrate('n_whip');}
 function updWhipHUD(){$('#objD').textContent=`${WHIP.got}/${WHIP.pins.length} votes · odds ${Math.round(passChance()*100)}%`;}
 function endWhip(msg){WHIP.on=false;WHIP.meshes.forEach(m=>scene.remove(m));WHIP.meshes=[];$('#timer').textContent='';if(msg)toast(msg,'g');G.cur=null;nextObjective();}
 function updateWhip(dt){if(!WHIP.on||MODAL_OPEN)return;WHIP.t-=dt;$('#timer').textContent=Math.max(0,Math.ceil(WHIP.t))+'s';
@@ -2072,7 +2104,7 @@ function drawWhip(g,R2,sc){if(!WHIP.on)return;for(const p of WHIP.pins){if(p.don
 
 // ---------- floor vote + year end ----------
 function showVote(){const p=project();
-  if(p.newTotal>E.ceiling){showCard(`<div class="k" style="color:#ff8a7a">⚠ DEBT CEILING · FY${E.fy}</div><h2>You hit the debt limit</h2><p>This budget pushes the debt to <b>${fmtB(p.newTotal)}</b>, past the legal limit of <b>${fmtB(E.ceiling)}</b>. Congress must act before the vote.</p>
+  if(p.newTotal>E.ceiling){showCard(`<div class="k" style="color:#ff8a7a">⚠ DEBT CEILING · FY${E.fy}</div>${(narrate('n_ceiling'),'')}<h2>You hit the debt limit</h2><p>This budget pushes the debt to <b>${fmtB(p.newTotal)}</b>, past the legal limit of <b>${fmtB(E.ceiling)}</b>. Congress must act before the vote.</p>
      ${opt2('Raise it $2 trillion','Approval −3. Fiscal hawks furious.',{ap:-3},'raise')}${opt2('Suspend it for two years','Approval −5. Kick the can.',{ap:-5},'suspend')}${opt2('Extraordinary measures','Buys time. Rates jump.',{r:.15},'ext')}${opt2('Refuse to raise it','The U.S. defaults. Catastrophic.',{ap:-22,g:-4,r:1.5},'default')}`);G.ceilingPending=true;return;}
   const odds=passChance();showCard(`<div class="k">FLOOR VOTE · U.S. CAPITOL · FY${E.fy}</div><h2>Roll call…</h2><div class="rollbar"><i id="rollI"></i></div><p>Vote odds: <b>${Math.round(odds*100)}%</b> (${WHIP.got||0} lawmakers whipped)</p>`);
   setTimeout(()=>finishYearE(),1800);}
@@ -2081,7 +2113,8 @@ function ceilingPick(opt){const p=project();if(opt==='raise'){E.ceiling+=2000;eF
   if(opt==='ext'){E.ceiling=p.newTotal+5;E.rBoost+=.15;}
   if(opt==='default'){E.defaulted=true;E.gBoost-=4;E.rBoost+=1.5;eFx({ap:-22});E.ceiling=p.newTotal+5;}
   G.ceilingPending=false;syncG();updHUD();showVote();}
-function finishYearE(){const prevDebt=E.debtTotal;const passed=Math.random()<passChance();
+function finishYearE(){const prevDebt=E.debtTotal;const passed=Math.random()<passChance();const prevA=E.prevActual||{R:5403,O:7396,interest:1142,once:0};const onceNow=E.once;
+  if(passed&&(E.pol.indiv>Math.min(0,E.lastPol.indiv)||E.pol.payroll>Math.min(0,E.lastPol.payroll))&&(E.pol.indiv>0||E.pol.payroll>0))E.taxBroken=true;
   if(!passed){E.pol={...E.lastPol};E.ap=clamp(E.ap-3,3,97);}
   let dAp=0,dBs=0;REV.forEach(x=>{const d=E.pol[x.k]-E.lastPol[x.k];dAp+=d*x.ap*(d>0?1:.45);});
   OUT.forEach(x=>{const d=E.pol[x.k]-E.lastPol[x.k];const w=x.ap*(x.k==='ss'&&E.lockSS?2:1);dAp+=d>0?d*w*.35:d*w;});
@@ -2100,7 +2133,7 @@ function finishYearE(){const prevDebt=E.debtTotal;const passed=Math.random()<pas
   E.conf=clamp(drop*.3,-.5,.8);E.ap=clamp(E.ap+dAp,3,97);E.bs=clamp(E.bs+dBs,0,100);if(p.def<=0)E.balanced++;
   const tierNow=p.defPct<=0?3:p.defPct<3?2:p.defPct<5?1:0;let tierMsg='';if(tierNow>(E.tier||0)){E.tier=tierNow;tierMsg=['','🥉 BRONZE: deficit under 5% of GDP','🥈 SILVER: deficit under 3% of GDP','🥇 GOLD: the budget is BALANCED'][tierNow];}
   E.lowStreak=p.defPct<3?E.lowStreak+1:0;E.hist.push({fy:E.fy,def:p.def,defPct:p.defPct,debt:E.debtTotal,ap:E.ap,bs:E.bs,fed:E.fed});
-  const fy=E.fy;E.yearsIn++;E.fy++;E.lastG=E.g;E.g=g;E.infl=infl;E.lastPol={...E.pol};E.once=0;E.gBoost=0;E.inflBoost=0;E.rBoost*=.5;E.pass=0;E.whip=0;
+  E.prevActual={R:p.R,O:p.O,interest:p.interest,once:onceNow};E.lastOnce=onceNow;const whyBox=whyHTML(p,prevA);const fy=E.fy;E.yearsIn++;E.fy++;E.lastG=E.g;E.g=g;E.infl=infl;E.lastPol={...E.pol};E.once=0;E.gBoost=0;E.inflBoost=0;E.rBoost*=.5;E.pass=0;E.whip=0;
   const wasShut=E.shut;E.shut=!passed&&Math.random()<.4;E.strike=false;
   let mid='';if(E.yearsIn-(E.presStart||0)===2||E.yearsIn-(E.presStart||0)===6){E.house=E.ap+rnd(-4,4)>=46;mid=`<p class="${E.house?'g':'b'}">🗳️ <b>Midterms:</b> ${E.house?'your allies hold the House.':'you LOST the House. Every budget is now a fight (−15% vote odds).'}</p>`;}
   // coins for results
@@ -2114,14 +2147,14 @@ function finishYearE(){const prevDebt=E.debtTotal;const passed=Math.random()<pas
    ${!passed?'<p class="b">The floor vote failed. Last year\'s policy stays in place.'+(E.shut?' Funding lapsed: <b>the government is shut down</b>.':'')+'</p>':''}${tierMsg?`<p class="g"><b>${tierMsg}</b></p>`:''}
    ${row(p.def<=0?'Surplus':'Deficit',`${fmtB(Math.abs(p.def))} (${fpct(Math.abs(p.defPct))} of GDP)`,p.def<=0?'var(--good)':'#ff9a94')}${row('National debt',fmtB(E.debtTotal))}${row('Real GDP growth',fpct(g),g<0?'#ff9a94':null)}${row('Inflation',fpct(infl),infl>3.5?'#ff9a94':null)}
    ${row('Fed funds rate',fpct(E.fed,2)+(fedMove>0?' ▲':fedMove<0?' ▼':''))}${row('Interest paid',fmtB(p.interest))}${row('Approval',`${Math.round(E.ap)}% (${dAp>=0?'+':''}${dAp.toFixed(1)})`,dAp>=0?'var(--good)':'#ff9a94')}${row(`${PL().e} Party`,`${Math.round(E.bs)}% (${dBs>=0?'+':''}${dBs.toFixed(1)})`,dBs>=0?'var(--good)':'#ff9a94')}
-   ${mid}${elec.html||''}<p>+🪙 ${pay} for this year's results.</p>
+   ${whyBox}${mid}${elec.html||''}<p>+🪙 ${pay} for this year's results.</p>
    <div class="btns"><button class="btn" data-act="${elec.over?'end':'nextyear'}">${elec.over?'SEE FINAL RESULTS':'START FY'+E.fy+' ▸'}</button><button class="btn ghost" data-act="econ">ECONOMY</button></div>`);
-  ((passed&&dAp>=0)?SFX.good:SFX.bad)();G.cur=null;setObj();if(E.debtTotal<prevDebt)DEBTCLOCK.flash=4;}
+  ((passed&&dAp>=0)?SFX.good:SFX.bad)();G.cur=null;setObj();narrate(!passed?'n_fail':p.def<=0?'n_balanced':'n_pass',false);if(elec.won)FW.party=25;if(E.debtTotal<prevDebt)DEBTCLOCK.flash=4;}
 function checkElectionE(){if(E.bs<5){G.over={t:'PRIMARIED',d:'Your own party abandoned you. A challenger takes the nomination.'};return{over:true,html:`<p class="b">${G.over.d}</p>`};}
   if(E.legacy){if(E.ap<20){G.over={t:'LEGACY TARNISHED',d:'Public approval collapsed. The history books will not be kind.'};return{over:true,html:'<p class="b">Approval fell below 20%.</p>'};}return{};}
   const yrs=E.fy-E.termStart;if(yrs%TERM_CYCLE!==0)return{};
-  const vote=clamp(E.ap+(E.bs-50)*.12+7+rnd(-4,4),5,95),won=vote>=50;RADIO.event=won?'electionwin':'electionloss';
-  let html=`<div class="elec ${won?'g':'b'}"><b>🗳️ ELECTION NIGHT</b><span>Your vote share: <b>${vote.toFixed(1)}%</b>. ${won?'You WIN a second term!':'You LOSE.'}</span></div>`;
+  const pb=pledgeElectionBonus();const vote=clamp(E.ap+(E.bs-50)*.12+7+pb.v+rnd(-4,4),5,95),won=vote>=50;RADIO.event=won?'electionwin':'electionloss';
+  let html=pb.html+`<div class="elec ${won?'g':'b'}"><b>🗳️ ELECTION NIGHT</b><span>Your vote share: <b>${vote.toFixed(1)}%</b>. ${won?`You beat ${RIVAL} and WIN another term!`:`${RIVAL} wins the White House.`}</span></div>`;
   if(!won){G.over={t:'VOTED OUT',d:`The voters have spoken. You served ${E.yearsIn} years.`};return{over:true,html};}
   if(E.yearsIn-(E.presStart||0)>=8){G.over={t:'TERM LIMITED',d:'Two full terms. History will judge your budgets.'};return{over:true,won:true,html:html+'<p>You have served the constitutional maximum.</p>'};}
   return{won:true,html};}
@@ -2195,11 +2228,134 @@ function updateDebtClock(dt){if(!DEBTCLOCK.boards.length)return;const st=E||null
     g.fillStyle=down?'#3ee08f':'#ff9a94';g.font='600 34px "Barlow Condensed",system-ui';g.fillText(down?'▼ FALLING: THE BUDGET IS IN SURPLUS':`▲ GROWING $${Math.round(perSec).toLocaleString('en-US')} EVERY SECOND`,512,355);b.t.needsUpdate=true;}}
 
 function updHUD(){if(!G||!E)return;const dp=defPctNow(E);$('#hYear').textContent='FY'+String(E.fy).slice(2);$('#hAp').textContent=Math.round(E.ap)+'%';$('#hApBar').style.width=E.ap+'%';$('#hApBar').style.background=E.ap>=50?'var(--good)':E.ap>=40?'var(--gold)':'var(--bad)';
-  $('#hDef').textContent=(dp<=0?'+':'')+fpct(Math.abs(dp),1);$('#hDef').style.color=dp<=3?'var(--good)':dp>6?'#ff9a94':'';$('#hDebt').textContent='$'+(E.debtTotal/1000).toFixed(1)+'T';$('#hParty').textContent=Math.round(E.bs);$('#hParty').style.color=E.bs<25?'var(--bad)':'';}
+  $('#hDef').textContent=(dp<=0?'+':'')+fpct(Math.abs(dp),1);$('#hDef').style.color=dp<=3?'var(--good)':dp>6?'#ff9a94':'';$('#hDebt').textContent='$'+(E.debtTotal/1000).toFixed(1)+'T';$('#hParty').textContent=Math.round(E.bs);$('#hParty').style.color=E.bs<25?'var(--bad)':'';hudFx();updPledge();}
 function serState(){if(state!=='ride'||!G||!E)return null;return JSON.parse(JSON.stringify({P:{x:P.x,z:P.z,h:P.h},free:FREE,E,q:G.queue,cur:G.cur&&G.cur.type!=='whip'?G.cur:null,disc:[...G.disc],journal:G.journal}));}
 function restore(d){try{if(!d.E)return false;newGame(!!d.free);E=d.E;G.queue=d.q||[];G.cur=d.cur||null;G.disc=new Set(d.disc||[]);G.journal=d.journal||[];
   P.x=d.P.x;P.z=d.P.z;P.h=d.P.h;$('#hud').classList.remove('hidden');if(isTouch)$('#touchBtns').classList.remove('hidden');state='ride';camera.position.set(P.x-6,3,P.z);syncG();updHUD();applyWorld();
   if(!G.cur&&!FREE){if(G.queue.length)nextObjective();else{planYear();yearIntro();}}else setObj();return true;}catch(e){console.warn('restore failed',e);return false;}}
+
+// ===================== STORY, NARRATION, COACH, HUD FX, FIREWORKS =====================
+const RIVAL='Sen. Victor Crane';
+const PLEDGES={
+  half:{n:'Cut the deficit to 3% of GDP',d:'Get the deficit under 3% of GDP by Election Day.',short:'Deficit ≤ 3% by election',check:()=>E.hist[E.hist.length-1].defPct<=3,prog:()=>`deficit ${fpct(defPctNow(E))} → target 3.0%`},
+  debt:{n:'Shrink the debt vs. the economy',d:'Debt held by the public must be a smaller share of GDP on Election Day than when you took office.',short:'Debt/GDP lower by election',check:()=>E.debtPublic/E.gdp<E.pledgeStart.dg,prog:()=>`debt/GDP ${fpct(E.debtPublic/E.gdp*100,0)} → below ${fpct(E.pledgeStart.dg*100,0)}`},
+  taxes:{n:'No tax hikes on working families',d:'Never raise individual income or payroll taxes, AND get the deficit under 5% by Election Day.',short:'No middle-class tax hikes',check:()=>!E.taxBroken&&E.hist[E.hist.length-1].defPct<5,prog:()=>E.taxBroken?'BROKEN: you raised family taxes':`deficit ${fpct(defPctNow(E))} → target 5.0%`},
+  balance:{n:'Balance the budget',d:'The boldest promise: a balanced budget before you leave office. Voters will judge your progress (under 2%) on Election Day.',short:'Balance the budget',check:()=>E.hist[E.hist.length-1].defPct<=2,prog:()=>`deficit ${fpct(defPctNow(E))} → 0% (2% by election)`}};
+const CHAPTERS=[['The First Hundred Days','Markets are nervous, the debt just passed $40 trillion, and '+RIVAL+' is already on every network calling you "in over your head." Get your team in place and show you have a plan.'],
+  ['Midterm Pressure','The midterms come at the end of this year. Every vote is a campaign ad, and Crane wants the House back. Keep the deficit falling and your base on board.'],
+  ['The Long Game','The midterms are behind you. This is the year to make the hard choices that pay off later, before campaign season starts.'],
+  ['Campaign Season','Victor Crane is officially running against you. Everything you do this year, voters will judge in November. Your pledge is on the line.'],
+  ['The Mandate','You won a second term. Now spend that political capital on something that lasts.'],
+  ['Pressure From All Sides','Your party wants wins for 2032. The bond market wants discipline. You can\'t please everyone.'],
+  ['Second-Term Midterms','Protect your majority, or your final two years get much harder.'],
+  ['Legacy Year','One last budget. Make it the one the history books remember.']];
+function chapterOf(){if(E.legacy)return ['The Fiscal Commission','No more campaigns. Keep approval above 20% and the debt falling, for as long as you can.'];return CHAPTERS[Math.min(E.yearsIn,7)];}
+
+// ---------- narration ----------
+const NARR={a:null,on:true,played:new Set()};try{NARR.on=localStorage.getItem('dcride_narr')!=='off';}catch(e){}
+function narrate(key,once=true){if(!NARR.on||!key)return;if(once&&NARR.played.has(key))return;NARR.played.add(key);if(!NARR.a){NARR.a=new Audio();NARR.a.addEventListener('ended',()=>radioDuck(false));}
+  const a=NARR.a;a.pause();a.src='audio/narr/'+key+'.mp3';a.volume=.95;radioDuck(true);const p=a.play();if(p)p.catch(()=>radioDuck(false));}
+let commsTO=0;function comms(text,who='Maya Cole',icon='📋',voice=null,ms=8000){const e=$('#comms');if(!e)return;e.innerHTML=`<i>${icon}</i><div><b>${who}</b><span>${text}</span></div>`;e.classList.add('on');clearTimeout(commsTO);commsTO=setTimeout(()=>e.classList.remove('on'),ms);if(voice)narrate(voice);}
+
+// ---------- story beats ----------
+const PERSONA_LEAD={treasury:'Secretary Brandt has a revenue question waiting for you at the Treasury.',fed:'Chair Sato wants a word at the Fed. Interest rates are on the table.',omb:'Your budget director needs a spending call at the White House.',
+  speaker:'Speaker Hennessey wants to deal over breakfast on Capitol Hill. He always wants something in return.',anchor:'Raj Malhotra has a camera crew at Freedom Plaza. Whatever you say leads the evening news.'};
+function leadIn(it){if(!it||FREE)return;const L=LOC[it.loc];let t='',v=null;
+  if(it.type==='cab'){t=`Markets want to know who'll run the ${E_CAB[it.seat].seat.replace(/^Fed Chair$/,'Federal Reserve')}. Crane's people are calling it your first test. Ride to the ${L.n}.`;v='n_cab';}
+  else if(it.type==='dec'){const d=E_DEC[it.i];t=it.loc==='pentagon'?'The Pentagon brass want a decision, and Crane is watching every defense dollar.':it.loc==='castle'?'Families are gathered at the Smithsonian Castle. They want to hear about their wallets.':it.loc==='lincoln'?'Veterans groups are waiting at the Lincoln Memorial.':it.loc==='jefferson'?'Reporters staked out the Jefferson Memorial. This one is about trust.':PERSONA_LEAD[d.p]||`Next stop: the ${L.n}.`;v='n_dec';}
+  else if(it.type==='crisis'){v='n_crisis';}
+  else if(it.type==='draft'){t=`Budget time. Your pledge: <b>${PLEDGES[E.pledge].short}</b>. Right now: ${PLEDGES[E.pledge].prog()}. Ride to the White House.`;v=E.yearsIn===0?'n_draft1':'n_draft2';}
+  else if(it.type==='vote'){t='Whip count is in. Ride to the Capitol for the floor vote.';v='n_vote';}
+  else if(it.type==='rebut'){t=`${RIVAL} is live at Freedom Plaza trashing your budget. Get there and answer him, or let him have the news cycle.`;v='n_crane';}
+  else if(it.type==='bargain'){t='Both parties\' leaders are waiting at the Capitol. A Grand Bargain might be possible.';}
+  if(E.yearsIn===0&&it.type==='cab'&&it.seat==='treasury'&&!NARR.played.has('n_ride')){comms(t,'Maya Cole','📋','n_ride');NARR.played.add('n_cab');return;}
+  if(t)comms(t,'Maya Cole','📋',v);else if(v)narrate(v);}
+function reaction(b,a,fx){const lines=[];const dap=a.ap-b.ap,dp=a.party-b.party,dd=a.def-b.def;const longGood=fx&&((fx.grow&&Object.values(fx.grow).some(v=>v<0))||(fx.rev&&Object.values(fx.rev).some(v=>v>0)));
+  if(dap<=-2)lines.push([RIVAL,'🦁',pick(['"The President just made life harder for working families. Remember that in November."','"Another bad call from this White House. We can do better."','"Ask yourself: are you better off than you were a year ago?"'])]);
+  else if(dap>=2)lines.push(['Maya Cole','📋',pick(['Voters liked that one. Your numbers are up.','That plays well in the polls.','Good call. Even some of Crane\'s voters agree.'])]);
+  if(longGood&&dap<0)lines.push(['Maya Cole','📋','It stings now, but it lowers future deficits. That shows up in the budget.']);
+  if(dp<=-4)lines.push(['Maya Cole','📋','Your own party isn\'t happy. Keep an eye on the base.']);
+  if(dd>=.1)lines.push(['Maya Cole','📋',`That adds to this year's deficit (${a.def.toFixed(2)}% of GDP). We'll need to make it up in the budget.`]);
+  if(dd<=-.1)lines.push(['Maya Cole','📋',`That lowers this year's deficit to ${a.def.toFixed(2)}% of GDP.`]);
+  if(!lines.length)return;const [w,i,t]=lines[0];setTimeout(()=>comms(t,w,i),600);}
+function storyCheck(){if(!E||FREE||E.storyFY===E.fy)return;const p=project();const flags=E.storyFlags=E.storyFlags||{};
+  if(!flags.rates&&p.interest>p.out.defense){flags.rates=1;E.storyFY=E.fy;comms('Interest on the debt now costs more than the entire defense budget. Every dollar of deficit makes it worse.','Maya Cole','📋','n_rates',10000);return;}
+  if(WORLD.rec&&flags.rec!==E.fy){flags.rec=E.fy;E.storyFY=E.fy;comms('We\'re in a recession. Revenue is falling and voters are scared. Go easy on deep cuts this year.','Maya Cole','📋','n_rec',10000);return;}
+  if(WORLD.boom&&flags.boom!==E.fy){flags.boom=E.fy;E.storyFY=E.fy;comms('The economy is booming. This is the moment to pay down debt while it hurts least.','Maya Cole','📋','n_boom',10000);}}
+function pledgeHTML(){return `<div class="pledges">${Object.entries(PLEDGES).map(([k,p])=>`<button data-act="pledge" data-k="${k}"><b>🎯 ${p.n}</b><small>${p.d}</small></button>`).join('')}</div>`;}
+function setPledge(k){E.pledge=k;E.pledgeStart={dg:E.debtPublic/E.gdp,def:defPctNow(E)};updPledge();hideCard();comms(`Pledge made: <b>${PLEDGES[k].n}</b>. ${RIVAL} says you'll never keep it.`,'Maya Cole','📋');setTimeout(()=>{if(!G.cur)nextObjective();},400);}
+function updPledge(){const e=$('#pledge');if(!e)return;if(!E||FREE||!E.pledge){e.classList.add('hidden');return;}e.classList.remove('hidden');const P_=PLEDGES[E.pledge];e.innerHTML=`🎯 <b>${P_.short}</b><span>${P_.prog()}</span>`;}
+function pledgeElectionBonus(){if(!E.pledge)return {v:0,html:''};const kept=PLEDGES[E.pledge].check();E.pledgeKept=kept;narrate(kept?'n_kept':'n_broke',false);
+  return {v:kept?4:-4,html:`<p class="${kept?'g':'b'}">🎯 Pledge "${PLEDGES[E.pledge].n}": <b>${kept?'KEPT (+4 votes)':'BROKEN (−4 votes)'}</b>${kept?'':`. ${RIVAL} ran ads about it all fall.`}</p>`};}
+
+// ---------- Crane press conferences (optional timed rebuttals) ----------
+const REBUT=[{k:'facts',n:'Hit him with the numbers',d:'Approval +2 if the deficit is falling, otherwise +0'},{k:'base',n:'Fire up the base',d:'Party +5, approval −1'},{k:'high',n:'Take the high road',d:'Approval +1, party +1'}];
+function rebutFx(k){const falling=E.hist.length>1?E.hist[E.hist.length-1].defPct<E.hist[E.hist.length-2].defPct:defPctNow(E)<E.hist[E.hist.length-1].defPct;return k==='facts'?{ap:falling?2:0}:k==='base'?{party:5,ap:-1}:{ap:1,party:1};}
+function updateStory(dt){if(!G||!G.cur||MODAL_OPEN||FREE)return;if(G.cur.type==='rebut'){G.timer-=dt;$('#timer').textContent=Math.max(0,Math.ceil(G.timer))+'s';if(G.timer<=0){eFx({ap:-1});syncG();updHUD();comms(`${RIVAL} owned the news cycle unchallenged. (−1 approval)`,RIVAL,'🦁');G.cur=null;$('#timer').textContent='';nextObjective();}}}
+
+// ---------- idle watchdog: never leave the player without an objective ----------
+let idleT=0;function resumeTerm(){if(FREE||!G||G.ended||state!=='ride')return;if(G.cur||WHIP.on||MODAL_OPEN)return;
+  if(G.queue.length)nextObjective();else if(G.over)endGame();else{planYear();yearIntro();}}
+function watchdog(dt){if(FREE||!G||G.ended||state!=='ride'||G.cur||WHIP.on||MODAL_OPEN||!E||!E.pledge){idleT=0;return;}idleT+=dt;if(idleT>1.5){idleT=0;resumeTerm();}}
+
+// ---------- budget coach ----------
+const PRESETS={trim:{n:'Gentle trim',d:'Small, balanced moves',p:{corp:3,medicare:-1,medicaid:-1,defense:-2,other:-3}},rev:{n:'Revenue first',d:'Raise taxes, mostly on business',p:{indiv:2,corp:5,payroll:1}},
+  spend:{n:'Spending first',d:'Cut programs, no tax hikes',p:{other:-5,defense:-4,medicaid:-3,medicare:-2}},stim:{n:'Stimulus',d:'Spend more to boost growth',p:{other:5,defense:2,indiv:-2}}};
+function applyPreset(k){E.pol={...E.lastPol};if(k==='pledge'){const tgt=pledgePace();let best=null;for(let s=.5;s<=4.01;s+=.5){setPresetScaled('trim',s);if(defPctNow(E)<=tgt){best=s;break;}best=s;}setPresetScaled('trim',best);}else if(k!=='reset')setPresetScaled(k,1);
+  if(E.taxBroken===undefined)E.taxBroken=false;showDraft();}
+function setPresetScaled(k,s){E.pol={...E.lastPol};const P_=PRESETS[k].p;for(const kk in P_){const isRev=REV.some(x=>x.k===kk);const x=(isRev?REV:OUT).find(x=>x.k===kk);const lo=Math.max(isRev?x.min:-35,E.lastPol[kk]-PCAP),hi=Math.min(isRev?x.max:35,E.lastPol[kk]+PCAP);E.pol[kk]=clamp(Math.round(E.lastPol[kk]+P_[kk]*s),lo,hi);}}
+function pledgeTarget(){return {half:3,debt:3.2,taxes:5,balance:2}[E.pledge]||4;}
+function pledgePace(){const start=E.pledgeStart?E.pledgeStart.def:6,yrs=Math.max(1,4-(E.yearsIn%4));const now=E.hist[E.hist.length-1].defPct;return now-(now-pledgeTarget())/yrs;}
+function leverFx(k,isRev){const save=E.pol[k];const pA=project();E.pol[k]=E.lastPol[k];const pB=project();E.pol[k]=save;const d=save-E.lastPol[k];const x=(isRev?REV:OUT).find(x=>x.k===k);
+  const ap=isRev?d*x.ap*(d>0?1:.45):(d>0?d*x.ap*(x.k==='ss'&&E.lockSS?2:1)*.35:d*x.ap*(x.k==='ss'&&E.lockSS?2:1));return {def:pA.def-pB.def,ap,party:(PL().w[k]||0)*d*.45};}
+function forecast(pol,years=4){const st=JSON.parse(JSON.stringify(E));st.pol={...pol};const out=[];for(let y=0;y<years;y++){const p=project(st);out.push({fy:st.fy,debt:st.debtTotal+p.def,defPct:p.defPct});
+    const nominal=1+(1.9+2.4)/100;st.debtPublic+=p.def;st.intra*=1.02;st.debtTotal=st.debtPublic+st.intra;st.gdp*=nominal;REV.forEach(x=>st.base.rev[x.k]*=nominal);st.base.rev.other*=nominal;OUT.forEach(x=>st.base.out[x.k]*=(1+x.g+st.grow[x.k]));st.reff+=.3*((E.fed+Math.max(0,p.defPct-6.5)*.08)-st.reff);st.once=0;st.fy++;}return out;}
+function forecastSVG(a,b){const all=[...a,...b].map(o=>o.debt),mn=Math.min(...all)*.98,mx=Math.max(...all)*1.02,w=300,h=70;const pts=arr=>arr.map((o,i)=>`${10+i*(w-20)/(arr.length-1)},${h-8-((o.debt-mn)/(mx-mn))*(h-16)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" class="fc"><polyline points="${pts(b)}" fill="none" stroke="#ff9a94" stroke-width="2" stroke-dasharray="4 3"/><polyline points="${pts(a)}" fill="none" stroke="#3ee08f" stroke-width="3"/></svg>`;}
+function coachHTML(){return `<div class="coach"><div class="crow"><button class="cbtn" data-act="preset" data-k="pledge">🎯 Match my pledge</button>${Object.entries(PRESETS).map(([k,p])=>`<button class="cbtn" data-act="preset" data-k="${k}" title="${p.d}">${p.n}</button>`).join('')}<button class="cbtn" data-act="preset" data-k="reset">↺ Reset</button></div>
+  <div id="coachTip" class="ctip"></div><div id="coachFc"></div>
+  <details class="explain"><summary>❓ How the budget works</summary><p><b>Revenue</b> is what the government collects (taxes). <b>Spending</b> is what it pays out. If spending is bigger, the gap is the <b>deficit</b>. Every deficit is borrowed and added to the <b>debt</b>. The bigger the debt, the more <b>interest</b> you pay, which makes next year's deficit bigger. To lower the debt you need a <b>surplus</b>.</p><p><b>Approval</b> drops when you raise taxes or cut benefits, but rises later if the deficit falls and the economy grows. Big changes all at once scare Congress (lower vote odds).</p></details></div>`;}
+function coachUpdate(){const tip=$('#coachTip');if(!tip)return;const p=project();const prev=E.hist[E.hist.length-1];const tgt=pledgePace();const odds=passChance();let s='';
+  let tot={def:0,ap:0,party:0};REV.forEach(x=>{const f=leverFx(x.k,true);tot.def+=f.def;tot.ap+=f.ap;tot.party+=f.party;const e=$('#eff_'+x.k);if(e)e.innerHTML=effHTML(f);});OUT.forEach(x=>{const f=leverFx(x.k,false);tot.def+=f.def;tot.ap+=f.ap;tot.party+=f.party;const e=$('#eff_'+x.k);if(e)e.innerHTML=effHTML(f);});
+  if(polShift()===0)s='No changes yet: this is last year\'s policy on autopilot. Try a preset above, or move a slider and watch the colored numbers.';
+  else if(odds<.55)s=`⚠ Vote odds are only ${Math.round(odds*100)}%. Scale back the biggest moves, or plan to whip hard.`;
+  else if(p.defPct>prev.defPct)s=`This budget's deficit (${fpct(p.defPct)}) is <b>bigger</b> than last year's (${fpct(prev.defPct)}). The debt grows faster.`;
+  else if(p.defPct<=tgt)s=`✅ On pace for your pledge: ${fpct(p.defPct)} vs. this year's target of ${fpct(tgt)}. Approval cost now: ${tot.ap.toFixed(1)}.`;
+  else s=`Closer: ${fpct(p.defPct)} vs. this year's pledge target of ${fpct(tgt)}. Try "Match my pledge", or nudge revenue up and spending down.`;
+  tip.innerHTML=`${s}<div class="csum"><span class="${tot.def<=0?'g':'b'}">Deficit ${tot.def<=0?'−':'+'}${fmtB(Math.abs(tot.def))}</span><span class="${tot.ap>=0?'g':'b'}">Approval now ${tot.ap>=0?'+':''}${tot.ap.toFixed(1)}</span><span class="${tot.party>=0?'g':'b'}">${PL().e} ${tot.party>=0?'+':''}${tot.party.toFixed(1)}</span><span>Vote odds ${Math.round(odds*100)}%</span></div>`;
+  const a=forecast(E.pol),b=forecast(E.lastPol);const fc=$('#coachFc');if(fc)fc.innerHTML=`<div class="fch"><span>Debt forecast to FY${a[a.length-1].fy}</span><span><i style="background:#3ee08f"></i>this budget ${fmtB(a[a.length-1].debt)} <i style="background:#ff9a94"></i>no change ${fmtB(b[b.length-1].debt)}</span></div>${forecastSVG(a,b)}`;}
+function effHTML(f){if(Math.abs(f.def)<1&&Math.abs(f.ap)<.05)return '';return `<span class="${f.def<=0?'g':'b'}">${f.def<=0?'−':'+'}${fmtB(Math.abs(f.def))} deficit</span> · <span class="${f.ap>=0?'g':'b'}">approval ${f.ap>=0?'+':''}${f.ap.toFixed(1)}</span>`;}
+function whyHTML(p,prev){if(!prev)return '';const dR=p.R-prev.R,dI=p.interest-prev.interest,dO=(p.O-p.interest+(E.lastOnce||0))-(prev.O-prev.interest+(prev.once||0)),dOnce=-(E.lastOnce||0)+(prev.once||0);
+  const rows=[['Revenue',dR,'Taxes collected','more revenue shrinks the deficit',-1],['Program spending',dO,'Benefits, defense, agencies','more spending grows the deficit',1],['Interest on the debt',dI,'Debt × interest rates','interest grows when debt or rates rise',1]];
+  const big=rows.slice().sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];const lesson=big[0]==='Interest on the debt'?'Interest is snowballing: the only cure is smaller deficits, which shrink future interest.':big[0]==='Revenue'?(dR>0?'Growth and taxes brought in more money. That\'s the easiest way to shrink a deficit.':'Revenue fell. A weak economy or tax cuts mean you have to make it up elsewhere.'):(dO>0?'Spending grew, mostly from an aging population on autopilot. Slowing that growth is the long-term fix.':'You held spending down. That\'s what moves the deficit.');
+  return `<div class="sec">WHY THE DEFICIT CHANGED</div>${rows.map(r=>{const good=r[4]<0?r[1]>0:r[1]<0;return `<div class="kv"><span>${r[0]} <small class="tiny">${r[2]}</small></span><b class="${good?'g':'b'}">${r[1]>=0?'+':'−'}${fmtB(Math.abs(r[1]))}</b></div>`;}).join('')}<p class="lesson">💡 ${lesson}</p>`;}
+
+// ---------- animated status bar ----------
+let HUDV=null;const HUD_TH={ap:.5,def:.05,debt:5,party:.5};
+function hudFx(){if(!E)return;const v={ap:E.ap,def:defPctNow(E),debt:E.debtTotal,party:E.bs};if(!HUDV){HUDV=v;return;}if(MODAL_OPEN||state!=='ride')return;// effects wait until the card closes so the player sees them
+  const map={ap:'#hAp',def:'#hDef',debt:'#hDebt',party:'#hParty'};for(const k in v){const d=v[k]-HUDV[k];if(Math.abs(d)<HUD_TH[k])continue;const good=(k==='ap'||k==='party')?d>0:d<0;const el=$(map[k]).closest('.stat');if(!el)continue;
+    el.classList.remove('pop','good','bad');void el.offsetWidth;el.classList.add('pop',good?'good':'bad');let b=el.querySelector('.dlt');if(!b){b=document.createElement('span');b.className='dlt';el.appendChild(b);}
+    b.textContent=k==='debt'?`${d>0?'+':'−'}${fmtB(Math.abs(d))}`:k==='def'?`${d>0?'+':'−'}${Math.abs(d).toFixed(2)} pts`:`${d>0?'+':'−'}${Math.abs(d).toFixed(1)}`;b.className='dlt '+(good?'g':'b');
+    clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('pop','good','bad');b.remove();},2200);if(!good&&(k==='ap'||k==='def'))tone(150,.18,'sawtooth',.03);else if(good)tone(990,.12,'triangle',.035);}
+  HUDV=v;}
+
+// ---------- fireworks ----------
+const FW={pts:null,n:2400,pos:null,col:null,vel:null,life:null,max:null,i:0,t:1,rockets:[],booms:0};
+const FW_SITES=[[0,-40],[0,40],[-60,0],[60,0],[-380,-55],[-380,55],[700,-90],[700,90],[-560,-60]];const FW_COL=[[1,.15,.2],[1,1,1],[.25,.45,1]];
+function buildFireworks(){const n=FW.n;FW.pos=new Float32Array(n*3).fill(-9999);FW.col=new Float32Array(n*3);FW.vel=new Float32Array(n*3);FW.life=new Float32Array(n);FW.max=new Float32Array(n).fill(1);FW.base=new Float32Array(n*3);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(FW.pos,3));g.setAttribute('color',new THREE.BufferAttribute(FW.col,3));
+  const c=mk(64),x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
+  FW.pts=new THREE.Points(g,new THREE.PointsMaterial({size:7.5,map:new THREE.CanvasTexture(c),vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));FW.pts.frustumCulled=false;FW.pts.visible=false;FW.pts.renderOrder=12;scene.add(FW.pts);}
+function fwSpawn(x,y,z,vx,vy,vz,r,g,b,life){const i=FW.i;FW.i=(FW.i+1)%FW.n;FW.pos[i*3]=x;FW.pos[i*3+1]=y;FW.pos[i*3+2]=z;FW.vel[i*3]=vx;FW.vel[i*3+1]=vy;FW.vel[i*3+2]=vz;FW.base[i*3]=r;FW.base[i*3+1]=g;FW.base[i*3+2]=b;FW.life[i]=life;FW.max[i]=life;}
+function fwBurst(x,y,z){const mode=Math.random();const n=170+Math.floor(Math.random()*110),sp=26+Math.random()*18;const one=FW_COL[Math.floor(Math.random()*3)];
+  for(let k=0;k<n;k++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);const s=sp*(.75+Math.random()*.25);const c=mode<.45?FW_COL[k%3]:one;fwSpawn(x,y,z,r*Math.cos(th)*s,u*s,r*Math.sin(th)*s,c[0],c[1],c[2],1.6+Math.random()*1.1);}
+  const d=Math.hypot(x-camera.position.x,z-camera.position.z);if(d<900&&FW.booms<3){FW.booms++;setTimeout(()=>{tone(55,.5,'sine',clamp(.09-d/12000,.015,.09));tone(90,.25,'triangle',clamp(.05-d/20000,.01,.05),.02);FW.booms--;},d/343*1000);}}
+function updateFireworks(dt){if(!FW.pts)return;const on=TODS[TODk]&&TODS[TODk].night||FW.party>0;FW.pts.visible=on||FW.rockets.length>0;if(FW.party>0)FW.party-=dt;if(!FW.pts.visible)return;
+  if(on){FW.t-=dt;if(FW.t<=0){FW.t=FW.party>0?.35+Math.random()*.4:.9+Math.random()*1.6;const s=FW_SITES[Math.floor(Math.random()*FW_SITES.length)];FW.rockets.push({x:s[0]+rnd(-15,15),y:2,z:s[1]+rnd(-15,15),vy:55+Math.random()*20,top:85+Math.random()*60});}}
+  for(let r=FW.rockets.length-1;r>=0;r--){const k=FW.rockets[r];k.y+=k.vy*dt;k.vy-=9*dt;fwSpawn(k.x+rnd(-.3,.3),k.y,k.z+rnd(-.3,.3),rnd(-1,1),-3,rnd(-1,1),1,.8,.5,.45);if(k.y>=k.top||k.vy<12){fwBurst(k.x,k.y,k.z);FW.rockets.splice(r,1);}}
+  const P_=FW.pos,V=FW.vel,C=FW.col,L=FW.life,M=FW.max,B=FW.base;for(let i=0;i<FW.n;i++){if(L[i]<=0){if(P_[i*3+1]>-9000){P_[i*3+1]=-9999;C[i*3]=C[i*3+1]=C[i*3+2]=0;}continue;}L[i]-=dt;const f=Math.max(0,L[i]/M[i]);
+    V[i*3]*=.985;V[i*3+2]*=.985;V[i*3+1]=V[i*3+1]*.985-9.8*dt*.55;P_[i*3]+=V[i*3]*dt;P_[i*3+1]+=V[i*3+1]*dt;P_[i*3+2]+=V[i*3+2]*dt;const tw=f>.25?1:(Math.random()<.5?1.4:.3);C[i*3]=B[i*3]*f*tw*2.4;C[i*3+1]=B[i*3+1]*f*tw*2.4;C[i*3+2]=B[i*3+2]*f*tw*2.4;}
+  FW.pts.geometry.attributes.position.needsUpdate=true;FW.pts.geometry.attributes.color.needsUpdate=true;}
 
 async function boot(){
   await new Promise(r=>setTimeout(r,30));
@@ -2207,7 +2363,7 @@ async function boot(){
   await loadAssets();upgradeTextures();
   loadS('Surveying the National Mall');await new Promise(r=>setTimeout(r,10));
   buildWorld();loadS('Assembling the city');await new Promise(r=>setTimeout(r,10));
-  finalize();buildTraffic();buildTrafficTypes();buildFoodTrucks();buildPeople();buildPedPool();makeBike();buildVehicles();buildVehicles2();useVehicleModels();useVehicleModels2();buildBeacon();buildMinimap();buildWorldReact();buildDebtClock();buildCoins();buildRuns();applyVehicle(VK);updCoins();refreshVehUI();buildRadio();
+  finalize();buildTraffic();buildTrafficTypes();buildFoodTrucks();buildPeople();buildPedPool();makeBike();buildVehicles();buildVehicles2();useVehicleModels();useVehicleModels2();buildBeacon();buildMinimap();buildWorldReact();buildDebtClock();buildFireworks();buildCoins();buildRuns();applyVehicle(VK);updCoins();refreshVehUI();buildRadio();
   scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(fogHook);});
   applyQuality();applyTOD(TODk);
   $('#ctlHelp').innerHTML=helpHTML();
@@ -2234,7 +2390,7 @@ $('#freeBtn').addEventListener('click',()=>{ac();begin(true);});
 function begin(free){$('#start').classList.add('hidden');$('#hud').classList.remove('hidden');if(isTouch){$('#touchBtns').classList.remove('hidden');$('#joyHint').classList.remove('hidden');}
   state='ride';newGame(free);camera.position.set(P.x-6,3,P.z);setStation(RADIO.st,false);
   if(free){setObj();toast('Free ride. Find all '+LANDMARKS.length+' landmarks.');}else{planYear();yearIntro();}}
-window.__dbg={get E(){return E;},finishYearE,ceilingPick,WHIP,WORLD,project,passChance,planYear,showDraft,showVote,applyWorld,econCard,capitalCard,RADIO,setStation,RIVALS,TRAF,PEDPOOL,get RUSH(){return RUSH;},setRush,crash,playScene,FUN,RUN,COINS,get coinMesh(){return coinMesh;},startRun,endRun,tryVehicle,addCoins,applyTOD:k=>applyTOD(k),applyVehicle:k=>applyVehicle(k),SIGNS,P,get G(){return G;},FPS,scene,renderer,camera,LOC,tp(x,z,h){P.x=x;P.z=z;if(h!==undefined)P.h=h;P.v=0;lookS.__i=0;camera.position.set(x-Math.sin(P.h)*6,3,z-Math.cos(P.h)*6);},arrive:()=>arrive(),begin,isWater,hits,
+window.__dbg={updateFireworks,syncG,updHUD,fwBurst,CARS,ROUTES,routePos,get HUDV(){return HUDV;},hudFx,FW,NARR,setPledge,resumeTerm,applyPreset,get E(){return E;},finishYearE,ceilingPick,WHIP,WORLD,project,passChance,planYear,showDraft,showVote,applyWorld,econCard,capitalCard,RADIO,setStation,RIVALS,TRAF,PEDPOOL,get RUSH(){return RUSH;},setRush,crash,playScene,FUN,RUN,COINS,get coinMesh(){return coinMesh;},startRun,endRun,tryVehicle,addCoins,applyTOD:k=>applyTOD(k),applyVehicle:k=>applyVehicle(k),SIGNS,P,get G(){return G;},FPS,scene,renderer,camera,LOC,tp(x,z,h){P.x=x;P.z=z;if(h!==undefined)P.h=h;P.v=0;lookS.__i=0;camera.position.set(x-Math.sin(P.h)*6,3,z-Math.cos(P.h)*6);},arrive:()=>arrive(),begin,isWater,hits,
   stats(){let tris=0,calls=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){const g=o.geometry;const n=(g.index?g.index.count:g.attributes.position.count)/3;tris+=n*(o.isInstancedMesh?o.count:1);calls++;}});return {tris:Math.round(tris),meshes:calls,info:renderer.info.render};}};
 boot().catch(e=>{console.error(e);$('#loadS').textContent='Error: '+e.message;});
 </script>
