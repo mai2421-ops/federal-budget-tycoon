@@ -569,7 +569,7 @@ function isWater(x,z){
   if(((x-WW2.x)/WW2.rx)**2+((z-WW2.z)/WW2.rz)**2<1)return true;
   return false;
 }
-function outBounds(x,z){return x<BOUNDS.x0||x>BOUNDS.x1||z<BOUNDS.z0||z>BOUNDS.z1;}
+function outBounds(x,z){if(window.__zw&&CURZONE==='main'&&x>=-760&&x<=-340&&z>=-1440&&z<=-1100)return false;return x<BOUNDS.x0||x>BOUNDS.x1||z<BOUNDS.z0||z>BOUNDS.z1;}
 
 // ================= ROADS =================
 const ROADS=[];
@@ -2380,20 +2380,21 @@ function updateFireworks(dt){if(!FW.pts)return;const on=TODS[TODk]&&TODS[TODk].n
 
 // ================= METRO NEIGHBORHOODS + NEW LANDMARKS =================
 const ZONES={main:{n:'Downtown DC',b:{x0:-2000,x1:1400,z0:-1100,z1:1000}}};
-const ZDEF=[['georgetown','Georgetown',2000,-1700],['dupont','Dupont Circle',2600,-1700],['adams','Adams Morgan',3200,-1700],
+const ZDEF=[['georgetown','Georgetown',-760,-1440],['dupont','Dupont Circle',2600,-1700],['adams','Adams Morgan',3200,-1700],
   ['ustreet','U Street',2000,1360],['wharf','The Wharf',2600,1360],['navyyard','Navy Yard',3200,1360]];
 ZDEF.forEach(([k,n,x,z])=>{ZONES[k]={n,b:{x0:x,x1:x+420,z0:z,z1:z+340},cx:x+210,cz:z+170};});
+ZONES.georgetown.joined=true;// Georgetown has no Metro: it's ridden to from downtown
 const ZONE_WATER=[[2560,1620,3060,1800]];// the Wharf's channel
 const ZONE_DRY=[[2802,1618,2818,1684]];// the pier deck over the water
 const ZONE_PED=[];
 let CURZONE='main';
-function zoneAt(x,z){for(const k in ZONES){if(k==='main')continue;const b=ZONES[k].b;if(x>=b.x0-8&&x<=b.x1+8&&z>=b.z0-8&&z<=b.z1+8)return k;}return 'main';}
+function zoneAt(x,z){for(const k in ZONES){if(k==='main'||ZONES[k].joined)continue;const b=ZONES[k].b;if(x>=b.x0-8&&x<=b.x1+8&&z>=b.z0-8&&z<=b.z1+8)return k;}return 'main';}
 function zoneWater(x,z){for(const d of ZONE_DRY)if(x>d[0]&&x<d[2]&&z>d[1]&&z<d[3])return false;for(const w of ZONE_WATER)if(x>w[0]&&x<w[2]&&z>w[1]&&z<w[3])return true;return false;}
 const MSTN={
   smithsonian:{n:'Smithsonian',sub:'National Mall',x:165,z:-30,sp:[165,-14,0]},
   easternmkt:{n:'Eastern Market',sub:'Capitol Hill',x:1100,z:-4,sp:[1084,-4,-Math.PI/2]},
   pentagon:{n:'Pentagon',sub:'Arlington',x:-1630,z:500,sp:[-1648,505,-Math.PI/2]}};
-ZDEF.forEach(([k,n])=>{const Z=ZONES[k];MSTN[k]={n,sub:{georgetown:'M Street',dupont:'The Circle',adams:'18th Street',ustreet:'U Street corridor',wharf:'Waterfront',navyyard:'Ballpark'}[k],x:Z.b.x0+9,z:Z.cz,sp:[Z.b.x0+26,Z.cz,Math.PI/2],zone:k};});
+ZDEF.forEach(([k,n])=>{const Z=ZONES[k];if(Z.joined)return;MSTN[k]={n,sub:{georgetown:'M Street',dupont:'The Circle',adams:'18th Street',ustreet:'U Street corridor',wharf:'Waterfront',navyyard:'Ballpark'}[k],x:Z.b.x0+9,z:Z.cz,sp:[Z.b.x0+26,Z.cz,Math.PI/2],zone:k};});
 for(const k in MSTN)if(!MSTN[k].zone)MSTN[k].zone='main';
 
 // extra materials
@@ -2453,7 +2454,7 @@ function buildZones(){
    building(hx0,hz0,hx1,hz1,22,'granite',[.86,.84,.8],{lm:1,noRoof:1});lm('slate',new THREE.CylinderGeometry(.1,(hz1-hz0)*.72,10,4,1),mx,27,(hz0+hz1)/2,Math.PI/4,(hx1-hx0)/(hz1-hz0)*.98,1,1);
    building(mx-7,hz1-2,mx+7,hz1+12,52,'granite',[.86,.84,.8],{lm:1,noRoof:1});pyramid('slate',mx,hz1+5,52,15,26);
    for(const x of[hx0+4,hx1-4])for(const z of[hz0+4,hz1-4]){cyl('granite',x,z,22,8,1.6,1.6,8);pyramid('slate',x,z,30,3.6,7);}
-   ZLOC.georgetown={n:'Georgetown Hall',x:mx,z:Z.cz-14,e:'🎓',zone:'georgetown'};
+   ZLOC.georgetown={n:'Georgetown Hall',x:mx,z:Z.cz-14,e:'🎓',zone:'main'};
    fillQ(Q(1,0),'rowhouse');fillQ(Q(0,1),'mixed',3,2);fillQ(Q(1,1),'mixed',3,2);banner(Z,'GEORGETOWN','#ffb020');}
   // --- Dupont Circle ---
   {const Z=ZONES.dupont,cx=Z.cx,cz=Z.cz,Q=zoneRoads(Z,{circle:52});
@@ -2505,7 +2506,7 @@ function buildZones(){
    neonSign('NAVY YARD BALLPARK',sx-70,22,sz,30,'#ff4d4d');
    ZLOC.navyyard={n:'Navy Yard Ballpark',x:sx-72,z:sz,e:'⚾',zone:'navyyard'};
    fillQ(Q(0,0),'mixed',3,2);fillQ(Q(1,0),'downtown',2,2);fillQ(Q(0,1),'rowhouse');banner(Z,'NAVY YARD','#ff4d4d');}
-  for(const k in ZONES)if(k!=='main')stationKiosk(k);
+  for(const k in ZONES)if(k!=='main'&&!ZONES[k].joined)stationKiosk(k);
 }
 
 // ---- Metro travel ----
@@ -2550,7 +2551,7 @@ const VISITS=[
   q:'"Keep my clients\' tax breaks in your budget and our donors will fund your campaign. Nobody needs to know."',
   y:{l:'Take the money',s:'+🪙250 coins, tax breaks stay',fx:{ap:-2,rev:{corp:-2},b:{eagle:3,torch:-4,clients:6},coins:250,txt:'The checks clear. So do the loopholes.'}},
   n:{l:'Show him the door',s:'Clean hands',fx:{ap:2,b:{eagle:-1,torch:3,clients:-4},txt:'Word gets out that you turned K Street down. Voters like it.'}}},
- {loc:'georgetown',who:'Eleanor Whitcomb',role:'Georgetown donor',av:'🍷',lead:'Big donors are hosting a dinner in Georgetown. Take the Metro and hear them out.',
+ {loc:'georgetown',who:'Eleanor Whitcomb',role:'Georgetown donor',av:'🍷',lead:'Big donors are hosting a dinner in Georgetown. Ride up past Foggy Bottom and hear them out.',
   q:'"We\'ll back you, but drop the plan to raise taxes on large estates."',
   y:{l:'Drop it',s:'+🪙150 coins, less revenue',fx:{ap:-2,rev:{indiv:-1},b:{eagle:3,torch:-3},coins:150,txt:'The donors are happy. The deficit is not.'}},
   n:{l:'Keep the estate tax',s:'Revenue stays',fx:{ap:1,rev:{indiv:1},b:{eagle:-2,torch:3},txt:'You walked out before dessert. The deficit thanks you.'}}},
