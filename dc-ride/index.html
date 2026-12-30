@@ -2742,8 +2742,8 @@ function applySettings(){document.body.classList.toggle('bigtext',SET.big);if(be
 function saveSet(k){try{localStorage.setItem('dcride_'+k,SET[k]?'on':'off');}catch(_){}}
 
 // ---------- pledges: winnable, honest, something for both parties ----------
-const PLEDGE_ODDS={taxes:['Achievable','about 4 in 5 keep it with smart play'],ss:['Achievable','about 4 in 5 keep it with smart play'],half:['Moderate','about 2 in 3 keep it with smart play'],
-  debt:['Hard','about 1 in 2 keep it with smart play'],prices:['Hard','about 1 in 2 keep it with smart play'],balance:['Very hard','about 2 in 5 keep it, even with smart play']};
+const PLEDGE_ODDS={taxes:['Achievable','about 4 in 5 keep it with smart play'],ss:['Achievable','about 4 in 5 keep it with smart play'],half:['Moderate','about 3 in 4 keep it with smart play'],
+  debt:['Hard','about 1 in 2 keep it with smart play'],prices:['Hard','about 1 in 2 keep it with smart play'],balance:['Very hard','about 1 in 2 keep it, even with smart play']};
 Object.assign(PLEDGES,{
   half:{...PLEDGES.half,goal:2.7},
   debt:{...PLEDGES.debt,goal:3.3,front:1},
@@ -2758,7 +2758,10 @@ pledgeTarget=function(){return (PLEDGES[E.pledge]||{}).goal||4;};
 pledgePace=function(){const yrs=Math.max(1,(E.quick?1:4)-(E.yearsIn%4));const now=E.hist[E.hist.length-1].defPct,goal=pledgeTarget();const P_=PLEDGES[E.pledge]||{};
   if(P_.front)return Math.min(now,goal);return now-(now-goal)/yrs*1.25;};
 PRESETS.pledgeMix={n:'Match my pledge',d:'',p:{corp:4,customs:1,medicare:-1,medicaid:-1.5,defense:-2,other:-3.5}};
-applyPreset=function(k){E.pol={...E.lastPol};if(k==='pledge'){const tgt=pledgePace();let best=0;for(let s=0;s<=6.01;s+=.25){setPresetScaled('pledgeMix',s);best=s;if(defPctNow(E)<=tgt)break;}setPresetScaled('pledgeMix',best);}else if(k!=='reset')setPresetScaled(k,1);
+// each party hits the same target its own way
+PRESETS.pledge_eagle={n:'Match my pledge',d:'',p:{customs:2,medicare:-1.5,medicaid:-2.5,other:-5}};PRESETS.pledge_torch={n:'Match my pledge',d:'',p:{corp:5,indiv:1.5,defense:-3,other:-2,medicaid:-.5}};PRESETS.pledge_torch_nt={n:'Match my pledge',d:'',p:{corp:5,defense:-3.5,other:-2.5,medicaid:-1}};
+function pledgeMixKey(){if(E.platform==='torch'&&E.pledge==='taxes')return 'pledge_torch_nt';return PRESETS['pledge_'+E.platform]?'pledge_'+E.platform:'pledgeMix';}
+applyPreset=function(k){E.pol={...E.lastPol};if(k==='pledge'){const tgt=pledgePace();let best=0;const mk=pledgeMixKey();for(let s=0;s<=6.01;s+=.25){setPresetScaled(mk,s);best=s;if(defPctNow(E)<=tgt)break;}setPresetScaled(mk,best);}else if(k!=='reset')setPresetScaled(k,1);
   if(E.taxBroken===undefined)E.taxBroken=false;showDraft();};
 pledgeHTML=function(){return `<div class="pledges">${PLEDGE_ORDER.map(k=>{const p=PLEDGES[k],o=PLEDGE_ODDS[k];return `<button data-act="pledge" data-k="${k}"><b>🎯 ${p.n} <i class="pd pd${o[0][0]}">${o[0]}</i></b><small>${p.d}</small><small class="po">${o[1]}</small></button>`;}).join('')}</div>`;};
 // what breaks a pledge
@@ -2766,6 +2769,9 @@ function breaksPledge(fx){if(!E||!fx||!E.pledge)return false;if(E.pledge==='ss'&
 const eFx__r6=eFx;eFx=function(fx){if(fx&&E&&!FREE){if(fx.grow&&(fx.grow.ss||0)<0)E.ssCut=true;if(fx.rev&&((fx.rev.indiv||0)>0||(fx.rev.payroll||0)>0))E.taxBroken=true;}return eFx__r6(fx);};
 const opt2__r6=opt2;opt2=function(label,sub,fx,k){let h=opt2__r6(label,sub,fx,k);if(breaksPledge(fx))h=h.replace('</b>','</b><span class="brk">⚠ breaks your pledge</span>');return h;};
 // a balanced Social Security revenue option
+// approval rebalance so neither party's preferred options are written as the unpopular ones (from the 10,000-game party test)
+[[15,'y',1],[22,'y',0],[29,'y',-1],[30,'y',3],[30,'n',-3],[34,'y',3],[10,'y',3],[20,'y',0],[21,'y',2],[0,'y',-4],[19,'y',0],[32,'y',2],[25,'y',1],[40,'y',1],[9,'y',1],[3,'n',2],[5,'n',2],
+ [23,'y',4],[11,'y',5],[6,'y',4],[1,'y',2],[26,'y',2],[28,'y',1],[35,'y',2],[38,'y',2],[14,'y',1],[2,'y',2],[36,'y',1],[27,'y',1],[12,'y',1]].forEach(([i,k,v])=>{if(E_DEC[i]&&E_DEC[i][k])E_DEC[i][k].ap=v;});
 E_DEC.push({p:'treasury',q:'Raise the Social Security payroll tax by 1 point (half on workers, half on employers) to keep full benefits flowing longer?',yl:'Raise it 1 point',nl:'Leave it',
   y:{ap:-3,rev:{payroll:6},b:{eagle:-5,torch:2,clients:-2},txt:'The trust fund gets years of breathing room. Paychecks shrink a little.'},n:{ap:1,b:{eagle:1,torch:-1},txt:'Payroll tax unchanged. The trust fund shortfall is still coming.'}});
 
