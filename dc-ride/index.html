@@ -3064,7 +3064,7 @@ function placePlayer(x,z,h){P.x=x;P.z=z;P.h=h;P.v=0;CURZONE='main';Object.assign
 const RALLY_STATES=[['Philadelphia, Pennsylvania','PA'],['Detroit, Michigan','MI'],['Milwaukee, Wisconsin','WI'],['Phoenix, Arizona','AZ'],['Atlanta, Georgia','GA'],['Las Vegas, Nevada','NV'],['Charlotte, North Carolina','NC']];
 const TRIPS={
   rally:{n:'Campaign rally',icon:'🎤',by:'af1',max:2,desc:'Swing-state rally: fire up voters and fill the war chest.',
-    card:(st)=>({k:'CAMPAIGN RALLY · '+st[0].toUpperCase(),h:`20,000 people in ${st[0].split(',')[0]}`,p:`The arena is packed and the cameras are live. ${RIVAL} rallied here last week. What's your message?`,
+    card:(st)=>({k:'CAMPAIGN RALLY · '+st[0].toUpperCase(),h:`20,000 people at the ${st[0].split(',')[0]} airport hangar`,p:`The hangar is packed and the cameras are live. ${RIVAL} rallied here last week. What's your message?`,
       opts:[{l:'Fire up the base',s:'+4 party, +1 war chest',fx:{party:4,ap:-.5,war:1}},{l:'Talk jobs and the economy',s:'+1.5 approval, +1 war chest',fx:{ap:1.5,party:1,war:1}},{l:'Lay out your debt plan',s:'+0.5 approval, +2 with fiscal hawks',fx:{ap:.5,b:{eagle:2},war:1}}]})},
   g20:{n:'G20 Summit',icon:'🌐',by:'af1',max:1,desc:'World leaders on trade, currencies and debt.',
     card:()=>({k:'G20 SUMMIT',h:'The world\'s 20 biggest economies',p:'Leaders want a deal before the closing session. Markets are watching.',
