@@ -457,8 +457,8 @@ const trimTex=simpleTex('#ddd6c8',3000,.06);
 const sidewalkTex=simpleTex('#bcb7ac',3500,.07,(g,S)=>{g.fillStyle='rgba(0,0,0,.16)';for(let i=0;i<=S;i+=64){g.fillRect(i,0,2,S);g.fillRect(0,i,S,2);}});
 const gravelTex=simpleTex('#c8b28b',9000,.16,null,256,2);
 const paverTex=simpleTex('#d3ccbc',3000,.07,(g,S)=>{g.fillStyle='rgba(0,0,0,.12)';for(let y=0;y<S;y+=16){g.fillRect(0,y,S,1);for(let x=((y/16)%2)*16;x<S;x+=32)g.fillRect(x,y,1,16);}});
-const asphaltTex=simpleTex('#3a3c3f',9000,.12,null,256,2);
-const roadTex=(()=>{const c=mk(256,512),g=c.getContext('2d'),r=mulberry32(9);g.fillStyle='#3a3c3f';g.fillRect(0,0,256,512);speck(g,256,512,14000,.12,2,r);
+const asphaltTex=simpleTex('#5b5e63',9000,.12,null,256,2);
+const roadTex=(()=>{const c=mk(256,512),g=c.getContext('2d'),r=mulberry32(9);g.fillStyle='#5b5e63';g.fillRect(0,0,256,512);speck(g,256,512,14000,.12,2,r);
   for(let i=0;i<10;i++){g.fillStyle=`rgba(0,0,0,${.05+r()*.06})`;g.fillRect(40+r()*170,r()*512,8+r()*20,20+r()*120);}
   g.fillStyle='#d9b23a';g.fillRect(122,0,4,512);g.fillRect(130,0,4,512);
   g.fillStyle='#e8e6df';g.fillRect(6,0,4,512);g.fillRect(246,0,4,512);
@@ -924,8 +924,6 @@ function buildWorld(){
   const hb=new THREE.Path();hb.absarc(BASIN.x,-BASIN.z,BASIN.r,0,Math.PI*2,true);land.holes.push(hb);
   const hp=new THREE.Path();hp.moveTo(POOL.x0,-POOL.z0);hp.lineTo(POOL.x0,-POOL.z1);hp.lineTo(POOL.x1,-POOL.z1);hp.lineTo(POOL.x1,-POOL.z0);hp.lineTo(POOL.x0,-POOL.z0);land.holes.push(hp);
   const hw=new THREE.Path();hw.absellipse(WW2.x,-WW2.z,WW2.rx,WW2.rz,0,Math.PI*2,true);land.holes.push(hw);
-  {const P_=ANACOSTIA,L_=[],R_=[];for(let i=0;i<P_.length;i++){const a=P_[Math.max(0,i-1)],b=P_[Math.min(P_.length-1,i+1)];const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;const nx=-dz/l*RIVER_HW,nz=dx/l*RIVER_HW;L_.push([P_[i][0]+nx,P_[i][1]+nz]);R_.push([P_[i][0]-nx,P_[i][1]-nz]);}
-    const pts=L_.concat(R_.reverse());const p=new THREE.Path();pts.forEach(([x,z],i)=>i?p.lineTo(x,-z):p.moveTo(x,-z));p.lineTo(pts[0][0],-pts[0][1]);land.holes.push(p);}
   ZONE_WATER.forEach(r=>{const p=new THREE.Path();p.moveTo(r[0],-r[1]);p.lineTo(r[0],-r[3]);p.lineTo(r[2],-r[3]);p.lineTo(r[2],-r[1]);p.lineTo(r[0],-r[1]);land.holes.push(p);});
   const va=S([[-4200,-4200],[-1300,-4200],[-1300,4200],[-4200,4200]]);
   const gmat=stdMat({map:grassTex,roughness:1,envMapIntensity:.4});gmat.map.repeat.set(.1,.1);
@@ -937,6 +935,7 @@ function buildWorld(){
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vMXZ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMXZ=(modelMatrix*vec4(position,1.)).xz;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vMXZ;uniform sampler2D macro;').replace('#include <map_fragment>','#include <map_fragment>\nvec3 mc=texture2D(macro,vMXZ/230.).rgb;diffuseColor.rgb*=mix(.8,1.12,mc.r);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.08,.97,.74),clamp(mc.g*.7,0.,1.));');};
   gmat.customProgramCacheKey=()=>'ground-macro';gmat.__fog=1;
+  GMAT=gmat;
   for(const sh of[land,va]){const g=new THREE.ShapeGeometry(sh,96);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,gmat);m.receiveShadow=true;scene.add(m);}
   // Water
   const wmat=stdMat({color:0x23495a,roughness:.12,metalness:.02,normalMap:waterNormal,normalScale:new THREE.Vector2(.09,.09),envMapIntensity:.95});
@@ -1085,7 +1084,7 @@ function buildTraffic(){
   for(const r of ROADS){if(!r.car)continue;const dx=r.x2-r.x1,dz=r.z2-r.z1,L=Math.hypot(dx,dz),rx=-dz/L,rz=dx/L,o=Math.max(2.8,r.w*.2);
     ROUTES.push(mkRoute([[r.x1+rx*o,r.z1+rz*o],[r.x2+rx*o,r.z2+rz*o],[r.x2-rx*o,r.z2-rz*o],[r.x1-rx*o,r.z1-rz*o]]));}
   const ring=[];for(let i=0;i<40;i++){const a=-i/40*Math.PI*2;ring.push([-640+Math.cos(a)*83,Math.sin(a)*83]);}ROUTES.push(mkRoute(ring));
-  for(let ri=0;ri<ROUTES.length;ri++){const rt=ROUTES[ri];const mid=rt.seg&&rt.seg.length?rt.seg[Math.floor(rt.seg.length/2)].a:null;const inCore=!mid||(mid[0]>=-2000&&mid[0]<=1400&&mid[1]>=-1100&&mid[1]<=1000);const n=Math.max(inCore?2:1,Math.floor(rt.L/(inCore?(LITE?70:36):(LITE?260:140))));for(let i=0;i<n;i++)CARS.push({r:ri,s:rt.L*i/n+rnd(0,12),v:rnd(10,13),cruise:rnd(10.5,13.5),col:new THREE.Color(pick(PAINT)),rush:i%5>=3});}
+  for(let ri=0;ri<ROUTES.length;ri++){const rt=ROUTES[ri];const mid=rt.seg&&rt.seg.length?rt.seg[Math.floor(rt.seg.length/2)].a:null;const inCore=!mid||(mid[0]>=-2000&&mid[0]<=1400&&mid[1]>=-1100&&mid[1]<=1000);const n=Math.max(inCore?2:1,Math.floor(rt.L/(inCore?(LITE?70:(SET.relaxed?56:36)):(LITE?260:140))));for(let i=0;i<n;i++)CARS.push({r:ri,s:rt.L*i/n+rnd(0,12),v:rnd(10,13),cruise:rnd(10.5,13.5),col:new THREE.Color(pick(PAINT)),rush:i%5>=3});}
   let cg=carGeo(),cmat=new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.55,roughness:.34,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.25});
   if(MODELS.carLo){const o=prepModel(MODELS.carLo,{len:4.6,ry:VEH_RY.carLo});o.updateMatrixWorld(true);let mesh=null;o.traverse(x=>{if(x.isMesh&&!mesh)mesh=x;});
     if(mesh){const g=deq(mesh.geometry.clone());g.applyMatrix4(mesh.matrixWorld);for(const n of Object.keys(g.attributes))if(!['position','normal','uv'].includes(n))g.deleteAttribute(n);g.computeBoundingSphere();cg=g;
@@ -1500,7 +1499,7 @@ function buildMinimap(){const w=(MM.x1-MM.x0)*MM.s,h=(MM.z1-MM.z0)*MM.s;const c=
   g.fillStyle='#f3eee2';[[0,0,9],[-640,0,30],[-60,690,30],[862,0,26],[380,185,32]].forEach(([x,z,r])=>{g.beginPath();g.arc(X(x),Z(z),r*MM.s,0,7);g.fill();});
   mmBase=c;}
 const mctx=$('#mini').getContext('2d');
-function drawMinimap(){if(!mmBase)return;const W2=360,R2=W2/2,view=520,sc=W2/(view*2);const g=mctx;g.save();g.clearRect(0,0,W2,W2);g.beginPath();g.arc(R2,R2,R2,0,7);g.clip();
+function drawMinimap(){if(!mmBase)return;const W2=360,R2=W2/2,view=(typeof MMZ!=='undefined'?MMZ[MMZi]:520),sc=W2/(view*2);const g=mctx;g.save();g.clearRect(0,0,W2,W2);g.beginPath();g.arc(R2,R2,R2,0,7);g.clip();
   g.fillStyle='#55704a';g.fillRect(0,0,W2,W2);
   const sx=(P.x-view-MM.x0)*MM.s,sz=(P.z-view-MM.z0)*MM.s,sw=view*2*MM.s;{const a0=Math.max(0,sx),b0=Math.max(0,sz),a1=Math.min(mmBase.width,sx+sw),b1=Math.min(mmBase.height,sz+sw);if(a1>a0&&b1>b0)g.drawImage(mmBase,a0,b0,a1-a0,b1-b0,(a0-sx)/sw*W2,(b0-sz)/sw*W2,(a1-a0)/sw*W2,(b1-b0)/sw*W2);}
   if(beaconLoc){let dx=(beaconLoc.x-P.x)*sc,dz=(beaconLoc.z-P.z)*sc;const d=Math.hypot(dx,dz),m=R2-16;const out=d>m;if(out){dx*=m/d;dz*=m/d;}
@@ -1693,7 +1692,7 @@ function updateRun(dt){
   if(RUN.state==='go'){const p=RUN.c.pts[RUN.i];const cf=camera.getWorldDirection(tmpV);const rel=Math.atan2(p[0]-P.x,p[1]-P.z)-Math.atan2(cf.x,cf.z);$('#runA').style.transform=`rotate(${-rel}rad)`;}}
 let bigTO=0;function bigText(t,col,ms){const e=$('#bigT');e.textContent=t;e.style.color=col;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(bigTO);bigTO=setTimeout(()=>e.classList.remove('pop'),ms);}
 function updateFun(dt,t){if(FUN.comboT>0){FUN.comboT-=dt;if(FUN.comboT<=0&&FUN.combo>1){toast(`Near-miss combo ×${FUN.combo} banked`,'g');FUN.combo=0;}}
-  if(state==='ride'){updateRun(dt);updateWhip(dt);updateStory(dt);watchdog(dt);if(!MODAL_OPEN&&(FPS.n&7)===0)hudFx();if((FPS.n&63)===0)storyCheck();}updateRivals(dt);updateDebtClock(dt);updateFireworks(dt);syncZone();updateMetro(dt);updateMotorcade(dt);updateRiot(dt);updateR6(dt);updateR7(dt);if(cpRing&&cpRing.visible){cpRing.scale.setScalar(1+Math.sin(t*4)*.05);}
+  if(state==='ride'){updateRun(dt);updateWhip(dt);updateStory(dt);watchdog(dt);if(!MODAL_OPEN&&(FPS.n&7)===0)hudFx();if((FPS.n&63)===0)storyCheck();}updateRivals(dt);updateDebtClock(dt);updateFireworks(dt);syncZone();updateMetro(dt);updateMotorcade(dt);updateRiot(dt);updateR6(dt);updateR7(dt);updateR8(dt);if(cpRing&&cpRing.visible){cpRing.scale.setScalar(1+Math.sin(t*4)*.05);}
   if(SHK>0&&state==='ride'){SHK=Math.max(0,SHK-dt*1.4);camera.rotateX((Math.random()-.5)*SHK*.06);camera.rotateY((Math.random()-.5)*SHK*.06);}}
 function drawRunOnMinimap(g,R2,sc){drawRivals(g,R2,sc);drawWhip(g,R2,sc);if(RUN.state==='off'){for(const c of COURSES){const dx=(c.pts[0][0]-P.x)*sc,dz=(c.pts[0][1]-P.z)*sc;if(Math.hypot(dx,dz)<R2-10){g.fillStyle='#2ee6ff';g.beginPath();g.arc(R2+dx,R2+dz,7,0,7);g.fill();}}return;}
   const p=RUN.c.pts[RUN.i];let dx=(p[0]-P.x)*sc,dz=(p[1]-P.z)*sc;const d=Math.hypot(dx,dz),m=R2-16;if(d>m){dx*=m/d;dz*=m/d;}g.fillStyle='#2ee6ff';g.strokeStyle='#04222a';g.lineWidth=3;g.beginPath();g.arc(R2+dx,R2+dz,11,0,7);g.fill();g.stroke();}
@@ -2161,7 +2160,7 @@ function finishYearE(){const prevDebt=E.debtTotal;const passed=Math.random()<pas
   if(passed&&(E.pol.indiv>Math.min(0,E.lastPol.indiv)||E.pol.payroll>Math.min(0,E.lastPol.payroll))&&(E.pol.indiv>0||E.pol.payroll>0))E.taxBroken=true;
   if(!passed){E.pol={...E.lastPol};E.ap=clamp(E.ap-3,3,97);}
   let dAp=0,dBs=0;REV.forEach(x=>{const d=E.pol[x.k]-E.lastPol[x.k];dAp+=d*x.ap*(d>0?1:.45);});
-  OUT.forEach(x=>{const d=E.pol[x.k]-E.lastPol[x.k];const w=x.ap*(x.k==='ss'&&E.lockSS?2:1);dAp+=d>0?d*w*.35:d*w;});
+  OUT.forEach(x=>{const d=E.pol[x.k]-E.lastPol[x.k];const w=x.ap*(x.k==='ss'&&E.lockSS?2:1);dAp+=d>0?d*w*.35:d*w*CUT_W;});
   for(const k in E.pol)dBs+=(PL().w[k]||0)*(E.pol[k]-E.lastPol[k])*.45;
   const p=project();
   const revDelta=REV.reduce((a,x)=>a+REAL.rev[x.k]*(E.pol[x.k]/100),0)/E.gdp*100,spDelta=OUT.reduce((a,x)=>a+REAL.out[x.k]*(E.pol[x.k]/100),0)/E.gdp*100;
@@ -2548,7 +2547,7 @@ function metroCard(from){P.v=0;
   const want=G&&G.cur&&!FREE?locOf(G.cur):null,wz=want?(want.zone||'main'):null;
   const btn=k=>{const S=MSTN[k];const hot=wz&&S.zone===wz&&(wz!=='main'||closestMainStation(want)===k);return `<button class="opt${hot?' hot':''}" data-act="metro" data-k="${k}"><b>${hot?'⭐ ':''}${S.n} ${lineDots(k)}</b><small>${S.sub}${hot?' · your next stop':''}</small></button>`;};
   showCard(`<div class="k">🚇 METRO · ${MSTN[from].n.toUpperCase()}</div><h2>Where to?</h2><p class="tiny">Trains run every few minutes. Tap a stop to ride there.</p>
-    <div class="metrogrid">${Object.keys(MSTN).filter(k=>k!==from).map(btn).join('')}</div><button class="opt" data-act="motorcade" data-k="andrews"><b>🚘 Motorcade to Joint Base Andrews</b><small>Air Force One${FUN.unl.has('af1')?' is ready':' (buy it in the coin shop)'} · no Metro goes there</small></button><div class="btns"><button class="btn ghost" data-act="close">STAY HERE</button></div>`);
+    <div class="metrogrid">${Object.keys(MSTN).filter(k=>k!==from).map(btn).join('')}</div><button class="opt" data-act="motorcade" data-k="andrews" ${canFly('af1')?'':'disabled'}><b>🚘 Motorcade to Joint Base Andrews</b><small>${FUN.unl.has('af1')?'Air Force One is ready':freeFlight('af1')?'🎁 Your first Air Force One trip this term is free':'Needs Air Force One: win re-election or 🪙 '+AC_PRICE.af1+' in the coin shop'}</small></button><div class="btns"><button class="btn ghost" data-act="close">STAY HERE</button></div>`);
   if(!METRO.used){METRO.used=true;narrate('n_metro');}}
 function closestMainStation(L){let best=null,bd=1e9;for(const k in MSTN){const S=MSTN[k];if(S.zone!=='main')continue;const d=Math.hypot(S.x-L.x,S.z-L.z);if(d<bd){bd=d;best=k;}}return best;}
 function metroGo(k){const S=MSTN[k];if(!S)return;hideCard();METRO.busy=true;
@@ -2774,7 +2773,7 @@ applyPreset=function(k){E.pol={...E.lastPol};if(k==='pledge'){const tgt=pledgePa
   if(E.taxBroken===undefined)E.taxBroken=false;showDraft();};
 pledgeHTML=function(){return `<div class="pledges">${PLEDGE_ORDER.map(k=>{const p=PLEDGES[k],o=PLEDGE_ODDS[k];return `<button data-act="pledge" data-k="${k}"><b>🎯 ${p.n} <i class="pd pd${o[0][0]}">${o[0]}</i></b><small>${p.d}</small><small class="po">${o[1]}</small></button>`;}).join('')}</div>`;};
 // what breaks a pledge
-function breaksPledge(fx){if(!E||!fx||!E.pledge)return false;if(E.pledge==='ss'&&fx.grow&&(fx.grow.ss||0)<0)return true;if(E.pledge==='taxes'&&fx.rev&&((fx.rev.indiv||0)>0||(fx.rev.payroll||0)>0))return true;return false;}
+let breaksPledge=function(fx){if(!E||!fx||!E.pledge)return false;if(E.pledge==='ss'&&fx.grow&&(fx.grow.ss||0)<0)return true;if(E.pledge==='taxes'&&fx.rev&&((fx.rev.indiv||0)>0||(fx.rev.payroll||0)>0))return true;return false;}
 const eFx__r6=eFx;eFx=function(fx){if(fx&&E&&!FREE){if(fx.grow&&(fx.grow.ss||0)<0)E.ssCut=true;if(fx.rev&&((fx.rev.indiv||0)>0||(fx.rev.payroll||0)>0))E.taxBroken=true;}return eFx__r6(fx);};
 const opt2__r6=opt2;opt2=function(label,sub,fx,k){let h=opt2__r6(label,sub,fx,k);if(breaksPledge(fx))h=h.replace('</b>','</b><span class="brk">⚠ breaks your pledge</span>');return h;};
 // a balanced Social Security revenue option
@@ -2871,6 +2870,7 @@ function initTitleR6(){const d=savedGame(),b=$('#contBtn');if(!b)return;if(d&&d.
 // ================= ROUND 7: the whole city, Andrews + flights, aircraft shop, world conflicts =================
 // ---------- city shape (all 8 wards) ----------
 
+let GMAT=null;
 const DC_POLY=[[-760,780],[-760,-3950],[-540,-4250],[3900,-370],[200,2775],[320,780]];
 const ANDREWS={x0:2700,x1:3700,z0:1950,z1:2550};
 const SUITLAND=[[1770,1420],[2160,1720],[2480,2000],[2760,2250]];
@@ -2914,7 +2914,20 @@ function bridgeEdge(x1,z1,x2,z2,w){const L=Math.hypot(x2-x1,z2-z1),n=Math.ceil(L
     else{lbox('concrete',r[0],0,r[1],r[2],1.1,r[1]+.5);lbox('concrete',r[0],0,r[3]-.5,r[2],1.1,r[3]);addBox(r[0],r[1]-.2,r[2],r[1]+.5);addBox(r[0],r[3]-.5,r[2],r[3]+.2);}}
   return segs.length>0;}
 function scatterT(n,x0,x1,z0,z1,type){for(let i=0;i<n;i++){const x=rnd(x0,x1),z=rnd(z0,z1);if(okTree(x,z,2))tree(x,z,type,rnd(.8,1.25));}}
-function buildWards(){WARDGEN=true;const S=420,zr=Object.keys(ZONES).filter(k=>k!=='main').map(k=>ZONES[k].b);const edges=new Map();
+function buildOuterGround(){if(!GMAT)return;const pos=[],uv=[],idx=[];const S=200;let n=0;
+  for(let x=-760;x<4300;x+=S)for(let z=-4400;z<4200;z+=S){const x1=x+S,z1=z+S;
+    if(x<1400&&x1>-2000&&z<1000&&z1>-1100)continue; // downtown has its own ground
+    if(x1<=320&&z>=1000)continue; // Potomac
+    pos.push(x,0,z, x1,0,z, x1,0,z1, x,0,z1);uv.push(x,-z,x1,-z,x1,-z1,x,-z1);idx.push(n,n+2,n+1,n,n+3,n+2);n+=4;}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  const nr=g.attributes.normal;if(nr.getY(0)<0)for(let i=0;i<idx.length;i+=3){const t=idx[i+1];idx[i+1]=idx[i+2];idx[i+2]=t;}g.setIndex(idx);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,GMAT);m.position.y=-.03;m.receiveShadow=true;scene.add(m);}
+function buildRiverRibbon(){const P_=ANACOSTIA,pos=[],idx=[];for(let i=0;i<P_.length;i++){const a=P_[Math.max(0,i-1)],b=P_[Math.min(P_.length-1,i+1)];const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;const nx=-dz/l*RIVER_HW,nz=dx/l*RIVER_HW;
+  pos.push(P_[i][0]+nx,.04,P_[i][1]+nz,P_[i][0]-nx,.04,P_[i][1]-nz);if(i>0){const k=i*2;idx.push(k-2,k-1,k,k-1,k+1,k);}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x1d4a5c,roughness:.12,metalness:.3,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6}));m.receiveShadow=true;m.renderOrder=1;scene.add(m);
+}
+function buildWards(){buildRiverRibbon();WARDGEN=true;const S=420,zr=Object.keys(ZONES).filter(k=>k!=='main').map(k=>ZONES[k].b);const edges=new Map();
   const ov=(a,b,m=0)=>a[0]<b.x1+m&&a[1]>b.x0-m&&a[2]<b.z1+m&&a[3]>b.z0-m;
   const PARK={x0:-625,x1:-340,z0:-3960,z1:-1450};const BASIL={x:1560,z:-2150};
   for(let x0=-330;x0<3900;x0+=S)for(let z0=-4460;z0<2800;z0+=S){const c=[x0,x0+S,z0,z0+S];const cx=x0+S/2,cz=z0+S/2;
@@ -2926,7 +2939,7 @@ function buildWards(){WARDGEN=true;const S=420,zr=Object.keys(ZONES).filter(k=>k
     const isBas=BASIL.x>x0&&BASIL.x<x0+S&&BASIL.z>z0&&BASIL.z<z0+S;
     if(isBas){basilica(cx,cz);}
     else if(Math.random()<(LITE?.34:.13))scatterT(LITE?30:70,x0+16,x0+S-16,z0+16,z0+S-16,R()<.5?'oak':'elm');
-    else{const n=LITE?2:3;district(x0+12,x0+S-12,z0+12,z0+S-12,n,n,14,wardKind(cx,cz));}
+    else{const lmN=wardChunkHook(x0,z0,cx,cz);const n=lmN||(LITE?2:3);district(x0+12,x0+S-12,z0+12,z0+S-12,n,n,14,wardKind(cx,cz));if(!lmN)wardFoodTruck(x0,z0,cx);}
     // edge roads, shared between neighbours
     const E4=[['h',x0,z0],['h',x0,z0+S],['v',x0,z0],['v',x0+S,z0]];
     for(const [t,ex,ez] of E4){const k=t+ex+':'+ez;if(edges.has(k))continue;edges.set(k,1);
@@ -2953,7 +2966,7 @@ function cathedral(x,z){EXCL.push([x-48,z-70,x+48,z+70]);building(x-40,z-60,x+40
   for(const dx of[-22,22]){building(x+dx-6,z+40,x+dx+6,z+52,40,'granite',[.82,.8,.76],{lm:1,noRoof:1});pyramid('slate',x+dx,z+46,40,13,9);}
   neonSign('NATIONAL CATHEDRAL',x,76,z+47,28,'#ffd36e');LANDMARKS.push({n:'National Cathedral',x,z,r:80});}
 function basilica(x,z){EXCL.push([x-70,z-80,x+70,z+80]);flat('paver',x-60,z+30,x+60,z+90,.08,6);building(x-30,z-60,x+30,z+30,22,'limestone',[.95,.93,.88],{lm:1,noRoof:1});
-  cyl('limestone',x,z-15,22,8,18,18,32);dome('dome',x,30,z-15,18,.8);cyl('limestone',x+40,z+10,0,62,5,5,8);pyramid('slate',x+40,z+10,62,10,10);
+  cyl('marble2',x,z-15,22,8,18,18,32);dome('dome',x,30,z-15,18,.8);cyl('marble2',x+40,z+10,0,62,5,5,8);pyramid('slate',x+40,z+10,62,10,10);
   neonSign('BASILICA',x,52,z+30,18,'#ffd36e');LANDMARKS.push({n:'Basilica of the National Shrine',x,z,r:80});}
 function bigChair(x,z){lm('wood',G_BOX,x,6,z,0,6,.8,6);for(const dx of[-2.6,2.6])for(const dz of[-2.6,2.6])lm('wood',G_BOX,x+dx,3,z+dz,0,.8,6,.8);lm('wood',G_BOX,x,11,z-2.6,0,6,10,.8);addBox(x-3.2,z-3.2,x+3.2,z+3.2);}
 const _cullList=[];
@@ -3175,6 +3188,120 @@ const settingsHTML__r7=settingsHTML;settingsHTML=function(){return settingsHTML_
 // ---------- per-frame ----------
 function updateR7(dt){updateCull(dt);updateAir(dt);updateDayCycle(dt);if(CINE.on){P.v=0;}}
 
+
+// ================= ROUND 8: earnable aircraft, readable city, fair parties, ward landmarks =================
+// ---------- aircraft: free first flights, re-election unlock, fair prices ----------
+AC_PRICE.m1=350;AC_PRICE.af1=700;
+function canFly(k){return FUN.unl.has(k)||(!!E&&!FREE&&!(E.freeUsed&&E.freeUsed[k]));}
+function freeFlight(k){return !FUN.unl.has(k)&&!!E&&!FREE&&!(E.freeUsed&&E.freeUsed[k]);}
+function useFree(k){if(freeFlight(k)){E.freeUsed=E.freeUsed||{};E.freeUsed[k]=1;setTimeout(()=>toast(k==='af1'?'✈️ That was your free Air Force One trip this term. Win re-election or buy it (🪙 '+AC_PRICE.af1+') to keep it.':'🚁 That was your free Marine One flight this term. Win re-election or buy it (🪙 '+AC_PRICE.m1+') to keep it.','g'),2500);}}
+const flightMenu__r8=flightMenu;flightMenu=function(from){const had={af1:FUN.unl.has('af1'),m1:FUN.unl.has('m1')};const fr={af1:freeFlight('af1'),m1:freeFlight('m1')};
+  if(fr.af1)FUN.unl.add('af1');if(fr.m1)FUN.unl.add('m1');try{flightMenu__r8(from);}finally{if(fr.af1&&!had.af1)FUN.unl.delete('af1');if(fr.m1&&!had.m1)FUN.unl.delete('m1');}
+  const c=$('#card');const k=from==='af1'?'af1':'m1';if(c&&fr[k]){const h=c.querySelector('h2');if(h)h.insertAdjacentHTML('afterend',`<p class="g" style="margin:4px 0 8px"><b>🎁 Your first ${k==='af1'?'Air Force One trip':'Marine One flight'} this term is free.</b></p>`);}
+  else if(c&&!canFly(k)){const p=c.querySelector('p');if(p)p.insertAdjacentHTML('beforeend',` Or win re-election: the next President always gets the planes.`);}};
+const runTrip__r8=runTrip;runTrip=function(k){useFree('af1');return runTrip__r8(k);};
+const runHeli__r8=runHeli;runHeli=function(to,from){useFree('m1');return runHeli__r8(to,from);};
+parkM1=(function(orig){return function(k){orig(k);if(AIR.m1&&!PADS[k].off)AIR.m1.visible=canFly('m1')||FUN.unl.has('m1');};})(parkM1);
+const checkElectionE__r8=checkElectionE;checkElectionE=function(){const r=checkElectionE__r8();try{if(r&&r.won&&!(FUN.unl.has('af1')&&FUN.unl.has('m1'))){FUN.unl.add('af1');FUN.unl.add('m1');funSave();setTimeout(()=>{bigText('AIR FORCE ONE + MARINE ONE ARE YOURS','#ffd36e',2200);toast('✈️🚁 Re-elected presidents keep the planes. Fly from Joint Base Andrews or the South Lawn.','g');},1800);}}catch(_){}return r;};
+// shop wording + aircraft note
+const capitalCard__r8=capitalCard;capitalCard=function(){capitalCard__r8();const c=$('#card');if(!c)return;c.querySelectorAll('p').forEach(p=>{p.innerHTML=p.innerHTML.replace('Each move works once per fiscal year, and each one costs 50% more every time you use it.','Each move below can be used once per fiscal year. Using it again in a later year costs 50% more.');});
+  const k=[...c.querySelectorAll('.k')].find(x=>x.textContent.includes('PRESIDENTIAL AIRCRAFT'));if(k)k.textContent='PRESIDENTIAL AIRCRAFT · ONE-TIME · FREE IF RE-ELECTED';};
+// cutscenes: no stale place label; nicer Marine One
+function updateR8a(){if(CINE.on){const pl=$('#place');if(pl&&pl.textContent)pl.textContent='';}}
+function tintM1(){if(!AIR.m1)return;AIR.m1.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHex()===0x1f3b26){o.material=o.material.clone();o.material.color.setHex(0x3a6a46);o.material.emissive=new THREE.Color(0x0c1a10);}});
+  const nav=(c,x)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,3.1,1.5);AIR.m1.add(m);};nav(0xff2020,-2);nav(0x20ff40,2);
+  const sl=new THREE.Mesh(new THREE.BoxGeometry(.2,.2,.2),new THREE.MeshBasicMaterial({color:0xffffff}));sl.position.set(0,5.9,0);AIR.m1.add(sl);}
+
+// ---------- readability ----------
+Object.assign(TODS.night,{exp:1.45,hi:3.1,lamp:9,car:6});Object.assign(TODS.sunset,{exp:.82});
+try{if(localStorage.getItem('dcride_cycle')===null&&((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||SET.relaxed))DAYC.on=false;}catch(_){}
+let _nightTold=false;function nightTip(){if(_nightTold||!DAYC.on||state!=='ride')return;if(TODk==='night'){_nightTold=true;try{if(localStorage.getItem('dcride_nighttip'))return;localStorage.setItem('dcride_nighttip','1');}catch(_){}toast('🌙 Night is falling. Prefer daylight? Menu → DAY-NIGHT CYCLE: OFF.','g');}}
+// minimap zoom: tap the minimap (or press M) to see the whole city
+const MMZ=[520,1300,3400];let MMZi=0;
+function mmToggle(){MMZi=(MMZi+1)%MMZ.length;toast(['🗺️ Minimap: close','🗺️ Minimap: neighborhood','🗺️ Minimap: whole city'][MMZi],'g');}
+try{mctx.canvas.style.pointerEvents='auto';mctx.canvas.style.cursor='pointer';mctx.canvas.addEventListener('click',e=>{e.stopPropagation();mmToggle();});}catch(_){}
+addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&state==='ride'&&!MODAL_OPEN)mmToggle();});
+// ward banners
+let _ward='';function updateWardBanner(){if(state!=='ride'||CINE.on)return;const inCore=P.x>=CORE.x0&&P.x<=CORE.x1&&P.z>=CORE.z0&&P.z<=CORE.z1;
+  if(inCore){_ward='';return;}let best=null,bd=300;for(const [n,x,z] of WARD_SIGNS){const d=Math.hypot(P.x-x,P.z-z);if(d<bd){bd=d;best=n;}}
+  if(best&&best!==_ward){_ward=best;bigText(best,'#ffd36e',1400);}}
+
+// ---------- travel time ----------
+const startWhip__r8=startWhip;startWhip=function(){startWhip__r8();WHIP.t=Math.round(WHIP.t*1.25);};
+
+// ---------- fairer politics ----------
+var CUT_W=.8;
+PRESETS.pledge_eagle={n:'Match my pledge',d:'',p:{customs:1,medicare:-1.5,medicaid:-2.5,other:-5.5,veterans:0}};
+REV.find(x=>x.k==='corp').ap=-.07;
+// pledges that aren't about the deficit, one for each side
+Object.assign(PLEDGES,{
+  military:{n:'Rebuild the military',d:'Raise defense spending at least 6% over your term, never raise family income or payroll taxes, AND keep the deficit under 6.5%.',short:'Defense +6%, no family tax hikes',goal:6.1,
+    check:()=>E.pol.defense>=6&&!E.taxBroken&&E.hist[E.hist.length-1].defPct<6.5,prog:()=>E.taxBroken?'BROKEN: you raised family taxes':`defense ${E.pol.defense>=0?'+':''}${E.pol.defense}% → +6% · deficit ${fpct(defPctNow(E))} → under 6.5%`},
+  care:{n:'Expand health coverage',d:'Raise Medicaid funding at least 6% over your term, never cut Social Security, AND keep the deficit under 6.5%.',short:'Medicaid +6%, protect Social Security',goal:6.1,
+    check:()=>E.pol.medicaid>=6&&!E.ssCut&&E.hist[E.hist.length-1].defPct<6.5,prog:()=>E.ssCut?'BROKEN: you cut Social Security':`Medicaid ${E.pol.medicaid>=0?'+':''}${E.pol.medicaid}% → +6% · deficit ${fpct(defPctNow(E))} → under 6.5%`}});
+PLEDGE_ODDS.military=['Achievable','built for Eagle presidents'];PLEDGE_ODDS.care=['Achievable','built for Torch presidents'];
+PLEDGE_ORDER.splice(2,0,'military','care');
+PRESETS.pledge_military={n:'Match my pledge',d:'',p:{defense:2,customs:2,medicaid:-2,other:-4.5,corp:.5}};
+PRESETS.pledge_care={n:'Match my pledge',d:'',p:{medicaid:2,corp:5,defense:-3,other:-2}};
+const pledgeMixKey__r8=pledgeMixKey;pledgeMixKey=function(){if(E.pledge==='military')return 'pledge_military';if(E.pledge==='care')return 'pledge_care';return pledgeMixKey__r8();};
+const applyPreset__r8=applyPreset;applyPreset=function(k){applyPreset__r8(k);if(k==='pledge'&&E&&(E.pledge==='military'||E.pledge==='care')){const key=E.pledge==='military'?'defense':'medicaid';const yrs=Math.max(1,4-(E.yearsIn%4));
+  const need=Math.min(6,(E.lastPol[key]||0)+Math.ceil((6-(E.lastPol[key]||0))/yrs));if(E.pol[key]<need){E.pol[key]=need;showDraft();}}};
+// story-stop fairness (from the party test): the Eagle-side answers shouldn't cost approval by default
+(function(){const V=k=>VISITS.find(v=>v.loc===k);const g=V('georgetown');if(g&&g.n.fx.rev)delete g.n.fx.rev;
+  const pe=V('pentagon');if(pe)pe.n.fx.ap=1;const du=V('dupont');if(du){du.n.fx.ap=0;du.n.fx.once=(du.n.fx.once||0)+10;}
+  const sc=V('scotus');if(sc)sc.n.fx.ap=0;const nm=V('nmaahc');if(nm)nm.n.fx.ap=0;})();
+// the new pledges carry the same promises as the old ones: warn on the cards that break them
+breaksPledge=function(fx){if(!E||!fx||!E.pledge)return false;const tax=fx.rev&&((fx.rev.indiv||0)>0||(fx.rev.payroll||0)>0),ss=fx.grow&&(fx.grow.ss||0)<0;
+  if((E.pledge==='taxes'||E.pledge==='military')&&tax)return true;if((E.pledge==='ss'||E.pledge==='care')&&ss)return true;return false;};
+// options that strengthen programs instead of only cutting them
+E_DEC.push(
+ {p:'omb',q:'Let Medicare negotiate prices on 50 more brand-name drugs? Seniors pay less; drugmakers warn of fewer new cures.',yl:'Negotiate',nl:'Leave prices alone',
+  y:{ap:3,grow:{medicare:-.006},b:{torch:4,eagle:-1,clients:-6},txt:'Medicare saves billions a year and seniors pay less at the pharmacy.'},n:{ap:-1,b:{clients:3,eagle:1,torch:-2},txt:'Drug prices stay where they are.'}},
+ {p:'omb',q:'End farm subsidies for farms earning over $1 million a year?',yl:'End them',nl:'Keep them',
+  y:{ap:1,grow:{other:-.01},b:{eagle:2,torch:2,clients:-1},txt:'Big agribusiness loses its checks. Family farms keep theirs.'},n:{ap:0,txt:'The subsidies continue.'}},
+ {p:'speaker',q:'Give states Medicaid as a block grant that grows with inflation, with freedom to design their own programs?',yl:'Block-grant it',nl:'Keep it federal',
+  y:{ap:-1,grow:{medicaid:-.025},b:{eagle:5,torch:-5},txt:'States get flexibility; Medicaid costs grow far slower. Advocates warn of coverage losses.'},n:{ap:0,b:{torch:2,eagle:-2},txt:'Medicaid stays as is.'}},
+ {p:'treasury',q:'Move new federal hires to a 401(k)-style retirement plan instead of a pension?',yl:'Modernize it',nl:'Keep pensions',
+  y:{ap:0,grow:{other:-.012},b:{eagle:4,torch:-2},txt:'Long-term pension costs fall. Unions object.'},n:{ap:0,b:{torch:1},txt:'Pensions continue for new hires.'}},
+ {p:'omb',q:'Close 50 duplicate federal programs that the watchdog says do the same job?',yl:'Close them',nl:'Leave them',
+  y:{ap:1,grow:{other:-.015},b:{eagle:4,torch:1},txt:'Fifty programs fold into a dozen. Savings add up every year.'},n:{ap:0,txt:'The duplicates live on.'}},
+ {p:'omb',q:'Sell unused federal buildings and land? The government owns thousands of empty properties.',yl:'Sell them',nl:'Keep them',
+  y:{ap:1,once:40,b:{eagle:3,torch:1},txt:'Empty offices become homes and businesses. The Treasury collects $40B.'},n:{ap:0,txt:'The buildings sit empty.'}},
+ {p:'treasury',q:'Claw back $60B in unspent emergency funds that agencies never used?',yl:'Claw it back',nl:'Leave it',
+  y:{ap:1,once:60,b:{eagle:3,torch:-1},txt:'$60B returns to the Treasury.'},n:{ap:0,b:{torch:1},txt:'Agencies keep the leftover money.'}},
+ {p:'speaker',q:'Freeze hiring at non-defense agencies for two years, replacing only critical roles?',yl:'Freeze hiring',nl:'Keep hiring',
+  y:{ap:0,grow:{other:-.012},b:{eagle:4,torch:-2},txt:'The workforce shrinks by attrition. Some lines get longer.'},n:{ap:0,b:{torch:1,eagle:-1},txt:'Agencies keep hiring.'}},
+ {p:'omb',q:'Fund a crackdown on Medicare and Medicaid fraud and billing errors? About $1 of cost recovers $5.',yl:'Crack down',nl:'Skip it',
+  y:{ap:2,once:-3,grow:{medicare:-.003,medicaid:-.003},b:{eagle:3,torch:2},txt:'Investigators recover billions. Both parties claim the win.'},n:{ap:0,txt:'Improper payments keep flowing.'}},
+ {p:'treasury',q:'A family-owned factory in Ohio wants to expand and hire 2,000 workers if you speed up permits and extend the factory-equipment tax break.',yl:'Back the expansion',nl:'Not now',
+  y:{ap:2,rev:{corp:-2},g:.1,b:{eagle:4,clients:2,torch:1},txt:'Ground breaks next spring. 2,000 jobs, and growth ticks up.'},n:{ap:-1,b:{eagle:-2},txt:'The factory expands in another country instead.'}},
+ {p:'omb',q:'Cut red tape: let small businesses file one simple federal form instead of six?',yl:'Simplify it',nl:'Leave it',
+  y:{ap:2,g:.06,b:{eagle:3,torch:1},txt:'Small business owners get hours of their lives back.'},n:{ap:0,txt:'The paperwork stays.'}});
+// year-end report: show what taxes and spending did to growth
+const whyHTML__r8=whyHTML;whyHTML=function(p,prevA){let h=whyHTML__r8(p,prevA);try{const rd=REV.reduce((a,x)=>a+REAL.rev[x.k]*(E.pol[x.k]/100),0)/E.gdp*100,sd=OUT.reduce((a,x)=>a+REAL.out[x.k]*(E.pol[x.k]/100),0)/E.gdp*100;
+  const gt=-.45*rd,gs=.35*sd;const f=v=>(v>=0?'+':'')+v.toFixed(2);
+  h+=`<div class="tiny" style="margin-top:6px">📈 <b>Growth effects:</b> your tax levels ${f(gt)} pts · your spending levels ${f(gs)} pts. ${gt>.05?'Lower taxes boosted growth, which brings some revenue back.':gt<-.05?'Higher taxes slowed growth a little.':''}</div>`;}catch(_){}return h;};
+
+// ---------- ward landmarks + street life ----------
+const WARD_LM=[
+ {n:'Cedar Hill · Frederick Douglass Home',x:1900,z:1350,r:900,f:(x,z)=>{lbox('turf',x-55,0,z-55,x+55,.09,z+55);lbox('granite',x-30,0,z-20,x+30,4,z+20);building(x-18,z-12,x+18,z+10,11,'classic',[1,1,1],{lm:1,noRoof:1});pyramid('slate',x,z-1,11,20,6);
+   lbox('wood',x-18,0,z+10,x+18,.6,z+16);for(let i=0;i<6;i++)lbox('wood',x-16+i*6.4,.6,z+15,x-15.4+i*6.4,6,z+15.6);lbox('wood',x-18,6,z+10,x+18,6.6,z+16);addBox(x-30,z-20,x+30,z+20);neonSign('CEDAR HILL',x,14,z+17,16,'#ffd36e');}},
+ {n:"Lincoln's Cottage",x:510,z:-2750,f:(x,z)=>{lbox('turf',x-55,0,z-55,x+55,.09,z+55);building(x-22,z-14,x+22,z+14,10,'limestone',[1,.97,.92],{lm:1,noRoof:1});for(const dx of[-14,0,14])pyramid('slate',x+dx,z,10,9,8);addBox(x-22,z-14,x+22,z+14);neonSign("LINCOLN'S COTTAGE",x,20,z+15,20,'#ffd36e');}},
+ {n:'Fort Reno Tower',x:-120,z:-3200,f:(x,z)=>{lbox('turf',x-55,0,z-55,x+55,.09,z+55);cyl('granite',x,z,0,38,7,7,16);lbox('granite',x-8,38,z-8,x+8,42,z+8);for(let i=0;i<4;i++){const a=i*Math.PI/2;lbox('granite',x+Math.cos(a)*7-1,42,z+Math.sin(a)*7-1,x+Math.cos(a)*7+1,44,z+Math.sin(a)*7+1);}addCirc(x,z,7.5);neonSign('FORT RENO',x,48,z+9,14,'#ffd36e');}},
+ {n:'NoMa Market Hall',x:930,z:-1490,f:(x,z)=>{flat('paver',x-55,z-55,x+55,z+55,.08,6);building(x-45,z-25,x+45,z+25,12,'brick',[1,1,1],{lm:1,noRoof:1});lm('slate',new THREE.CylinderGeometry(25,25,90,16,1,false,0,Math.PI),x,12,z,Math.PI/2,1,.35,1);
+   for(let i=0;i<6;i++){const tx=x-40+i*16;lbox('redp',tx,0,z+28,tx+10,3,z+34);}addBox(x-45,z-25,x+45,z+25);neonSign('NOMA MARKET',x,22,z+26,18,'#ff7a3c');}},
+ {n:'Columbia Heights Plaza',x:90,z:-2330,f:(x,z)=>{flat('paver',x-58,z-58,x+58,z+58,.08,6);cyl('granite',x,z,0,1,9,9,32);cyl('water2',x,z,1,.2,8,8,32);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;cyl('granite',x+Math.cos(a)*5,z+Math.sin(a)*5,1,2.5,.5,.5,8);}addCirc(x,z,9.5);
+   building(x-50,z-55,x+50,z-30,34,'glass',[.9,.95,1],{lm:1,noRoof:1});neonSign('COLUMBIA HEIGHTS',x,38,z-29,22,'#2ee6ff');}},
+ {n:'Kenilworth Aquatic Gardens',x:2610,z:-680,f:(x,z)=>{lbox('turf',x-58,0,z-58,x+58,.09,z+58);for(const [dx,dz,r] of[[-25,-20,16],[20,-15,13],[-10,25,15],[28,28,11]]){cyl('water2',x+dx,z+dz,.02,.12,r,r,28);for(let i=0;i<10;i++){const a=Math.random()*7,rr=Math.random()*r*.8;cyl('turf',x+dx+Math.cos(a)*rr,z+dz+Math.sin(a)*rr,.14,.05,1.2,1.2,10);}addCirc(x+dx,z+dz,r);}neonSign('AQUATIC GARDENS',x,8,z-50,18,'#7cff9a');}},
+ {n:'Congress Heights Clock Tower',x:1600,z:1950,r:900,f:(x,z)=>{flat('paver',x-55,z-55,x+55,z+55,.08,6);building(x-30,z-15,x+30,z+15,14,'brick',[1,1,1],{lm:1,noRoof:1});lbox('brick',x-6,14,z-6,x+6,34,z+6);lbox('marble',x-6.2,26,z+6,x+6.2,32,z+6.3);pyramid('slate',x,z,34,9,8);addBox(x-30,z-15,x+30,z+15);neonSign('CONGRESS HEIGHTS',x,40,z+16,20,'#ffd36e');}}];
+let _ftWard=0;
+function wardChunkHook(x0,z0,cx,cz){const L=WARD_LM.find(l=>!l.done&&Math.abs(l.x-cx)<=(l.r||420)&&Math.abs(l.z-cz)<=(l.r||420));
+  if(L){L.done=1;L.at=[cx,cz];EXCL.push([cx-60,cz-60,cx+60,cz+60]);try{L.f(cx,cz);}catch(e){console.warn('ward lm',L.n,e);}LANDMARKS.push({n:L.n,x:cx,z:cz,r:90});return 3;}
+  return 0;}
+function wardFoodTruck(x0,z0,cx){if(_ftWard>=(LITE?6:14)||Math.random()>.35)return;_ftWard++;FT_SPOTS.push({x:cx+70,z:z0+13.4,ry:Math.PI});}
+
+function updateR8(dt){updateR8a();nightTip();updateWardBanner();}
+
 // ---------- full reset ----------
 const PROGRESS_KEYS=['dcride_bank','dcride_runs','dcride_unl','dcride_best','dcride_party','dcride_veh'];
 function fullReset(wipeAll){clearSave();try{if(RUN&&RUN.state!=='off')endRun(true);}catch(_){}
@@ -3197,7 +3324,7 @@ async function boot(){
   await loadAssets();upgradeTextures();
   loadS('Surveying the National Mall');await new Promise(r=>setTimeout(r,10));
   buildWorld();loadS('Assembling the city');await new Promise(r=>setTimeout(r,10));
-  finalize();buildTraffic();buildTrafficTypes();buildFoodTrucks();buildPeople();buildPedPool();makeBike();buildVehicles();buildVehicles2();useVehicleModels();useVehicleModels2();buildBeacon();buildMinimap();buildWorldReact();buildDebtClock();buildFireworks();addZoneLocs();buildMotorcade();buildRiot();applySettings();initTitleR6();registerCull();buildAircraft();window.DAYC_READY=1;if(DAYC.on){DAYC.t=cyclePhaseOf(TODk);DAYC.last=-1;}buildCoins();buildRuns();applyVehicle(VK);updCoins();refreshVehUI();buildRadio();
+  finalize();buildTraffic();buildTrafficTypes();buildFoodTrucks();buildPeople();buildPedPool();makeBike();buildVehicles();buildVehicles2();useVehicleModels();useVehicleModels2();buildBeacon();buildMinimap();buildWorldReact();buildDebtClock();buildFireworks();addZoneLocs();buildMotorcade();buildRiot();applySettings();initTitleR6();registerCull();buildAircraft();tintM1();window.DAYC_READY=1;if(DAYC.on){DAYC.t=cyclePhaseOf(TODk);DAYC.last=-1;}buildCoins();buildRuns();applyVehicle(VK);updCoins();refreshVehUI();buildRadio();
   scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(fogHook);});
   applyQuality();applyTOD(TODk);
   $('#ctlHelp').innerHTML=helpHTML();
@@ -3227,7 +3354,7 @@ $('#freeBtn').addEventListener('click',()=>{ac();begin(true);});
 function begin(free){$('#start').classList.add('hidden');$('#hud').classList.remove('hidden');if(isTouch){$('#touchBtns').classList.remove('hidden');$('#joyHint').classList.remove('hidden');}
   state='ride';newGame(free);camera.position.set(P.x-6,3,P.z);setStation(RADIO.st,false);
   if(free){setObj();toast('Free ride. Find all '+LANDMARKS.length+' landmarks.');}else{planYear();yearIntro();}}
-window.__dbg={get state(){return state},get E(){return E},get P(){return P},get TODk(){return TODk},setVK(v){VK=v;},metroCard,hideCard:()=>hideCard(),AIR,CINE,DAYC,TRIPS,flightMenu,runTrip,runHeli,inCity,riverWater,BRIDGES,WORLD_CRISES,worldHTML,MOTOR,capitalCard,FUN,placePlayer,get mmBase(){return mmBase;},metroGo,MSTN,ZONES,RIOT,MOTOR,VISITS,riotWanted,LOC,zoneAt,navTarget,get CURZONE(){return CURZONE;},addVisits,updateRiot,P,updateFireworks,syncG,updHUD,fwBurst,CARS,ROUTES,routePos,get HUDV(){return HUDV;},hudFx,FW,NARR,setPledge,resumeTerm,applyPreset,get E(){return E;},finishYearE,ceilingPick,WHIP,WORLD,project,passChance,planYear,showDraft,showVote,applyWorld,econCard,capitalCard,RADIO,setStation,RIVALS,TRAF,PEDPOOL,get RUSH(){return RUSH;},setRush,crash,playScene,FUN,RUN,COINS,get coinMesh(){return coinMesh;},startRun,endRun,tryVehicle,addCoins,applyTOD:k=>applyTOD(k),applyVehicle:k=>applyVehicle(k),SIGNS,P,get G(){return G;},FPS,scene,renderer,camera,LOC,tp(x,z,h){P.x=x;P.z=z;if(h!==undefined)P.h=h;P.v=0;lookS.__i=0;camera.position.set(x-Math.sin(P.h)*6,3,z-Math.cos(P.h)*6);},arrive:()=>arrive(),begin,isWater,hits,
+window.__dbg={downAll(x,z){const rc=new THREE.Raycaster(new THREE.Vector3(x,8,z),new THREE.Vector3(0,-1,0),0,20);rc.camera=camera;const ms=[];scene.traverse(o=>{if(o.isMesh)ms.push(o);});return rc.intersectObjects(ms,false).slice(0,5).map(o=>({y:+o.point.y.toFixed(3),inst:!!o.object.isInstancedMesh,id:o.instanceId,cnt:o.object.count,type:o.object.material.type,col:o.object.material.color&&o.object.material.color.getHexString(),tr:o.object.material.transparent,op:o.object.material.opacity,geo:o.object.geometry.type}))},testPanel(x,z){if(!window.__tp){window.__tp=new THREE.Mesh(new THREE.PlaneGeometry(30,30).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8}));scene.add(window.__tp);}window.__tp.position.set(x,window.__tpy||6,z);return 1},groundInfo(){const out=[];scene.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==="ShapeGeometry"){const g=o.geometry;g.computeBoundingSphere();out.push({vis:o.visible,fc:o.frustumCulled,mau:o.matrixAutoUpdate,par:o.parent===scene,pos:o.position.toArray(),c:g.boundingSphere.center.toArray().map(Math.round),r:Math.round(g.boundingSphere.radius),n:g.attributes.position.count,idx:g.index?g.index.count:0,mat:o.material.type,ro:o.renderOrder});}});return out},normals(){scene.overrideMaterial=new THREE.MeshNormalMaterial();return 1},shadowsOff(){scene.traverse(o=>{if(o.material){[].concat(o.material).forEach(m=>{m.needsUpdate=true;});}});renderer.shadowMap.enabled=false;sun.castShadow=false;return 1},toDir(x,z){const d=sun.position.clone().sub(sun.target.position).normalize();const rc=new THREE.Raycaster(new THREE.Vector3(x,.3,z),d,0,3000);rc.camera=camera;const ms=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.castShadow)ms.push(o);});return rc.intersectObjects(ms,false).slice(0,3).map(o=>({d:Math.round(o.distance),y:+o.point.y.toFixed(1),geo:o.object.geometry.type,r:o.object.geometry.boundingSphere&&Math.round(o.object.geometry.boundingSphere.radius),col:o.object.material.color&&o.object.material.color.getHexString()}))},get camera(){return camera},redLand(){const out=[];scene.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='ShapeGeometry'){out.push([o.material.type,o.geometry.attributes.position.count,o.material.side]);o.material=new THREE.MeshBasicMaterial({color:0xff0000,side:THREE.DoubleSide});}});const lt=[];scene.traverse(o=>{if(o.isLight)lt.push([o.type,+o.intensity.toFixed(2),o.visible]);});return {out,lt,exp:renderer.toneMappingExposure};},up(x,z){const rc=new THREE.Raycaster(new THREE.Vector3(x,.3,z),new THREE.Vector3(0,1,0),0,500);rc.camera=camera;const ms=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh)ms.push(o);});return rc.intersectObjects(ms,false).slice(0,4).map(o=>({y:+o.point.y.toFixed(2),type:o.object.material.type,col:o.object.material.color&&o.object.material.color.getHexString(),side:o.object.material.side,vis:o.object.visible,geo:o.object.geometry.type,r:o.object.geometry.boundingSphere&&Math.round(o.object.geometry.boundingSphere.radius)}))},sunInfo(){return {pos:sun.position.toArray().map(v=>+v.toFixed(0)),tgt:sun.target.position.toArray().map(v=>+v.toFixed(0)),cam:[sun.shadow.camera.left,sun.shadow.camera.far]}},probe(x,z){const rc=new THREE.Raycaster(new THREE.Vector3(x,60,z),new THREE.Vector3(0,-1,0),0,80);rc.camera=camera;const ms=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh)ms.push(o);});const h=rc.intersectObjects(ms,false).slice(0,4);return h.map(o=>{const m=o.object.material;return {y:+o.point.y.toFixed(2),type:m&&m.type,col:m&&m.color&&m.color.getHexString(),map:!!(m&&m.map),vis:o.object.visible,vc:!!(m&&m.vertexColors),name:Object.keys(MAT).find(k=>MAT[k]===m)||Object.keys(LMAT).find(k=>LMAT[k]===m)||'?'}})},WARD_LM,get MMZi(){return MMZi},mmToggle,canFly,get state(){return state},get E(){return E},get P(){return P},get TODk(){return TODk},setVK(v){VK=v;},metroCard,hideCard:()=>hideCard(),AIR,CINE,DAYC,TRIPS,flightMenu,runTrip,runHeli,inCity,riverWater,BRIDGES,WORLD_CRISES,worldHTML,MOTOR,capitalCard,FUN,placePlayer,get mmBase(){return mmBase;},metroGo,MSTN,ZONES,RIOT,MOTOR,VISITS,riotWanted,LOC,zoneAt,navTarget,get CURZONE(){return CURZONE;},addVisits,updateRiot,P,updateFireworks,syncG,updHUD,fwBurst,CARS,ROUTES,routePos,get HUDV(){return HUDV;},hudFx,FW,NARR,setPledge,resumeTerm,applyPreset,get E(){return E;},finishYearE,ceilingPick,WHIP,WORLD,project,passChance,planYear,showDraft,showVote,applyWorld,econCard,capitalCard,RADIO,setStation,RIVALS,TRAF,PEDPOOL,get RUSH(){return RUSH;},setRush,crash,playScene,FUN,RUN,COINS,get coinMesh(){return coinMesh;},startRun,endRun,tryVehicle,addCoins,applyTOD:k=>applyTOD(k),applyVehicle:k=>applyVehicle(k),SIGNS,P,get G(){return G;},FPS,scene,renderer,camera,LOC,tp(x,z,h){P.x=x;P.z=z;if(h!==undefined)P.h=h;P.v=0;lookS.__i=0;camera.position.set(x-Math.sin(P.h)*6,3,z-Math.cos(P.h)*6);},arrive:()=>arrive(),begin,isWater,hits,
   stats(){let tris=0,calls=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){const g=o.geometry;const n=(g.index?g.index.count:g.attributes.position.count)/3;tris+=n*(o.isInstancedMesh?o.count:1);calls++;}});return {tris:Math.round(tris),meshes:calls,info:renderer.info.render};}};
 boot().catch(e=>{console.error(e);$('#loadS').textContent='Error: '+e.message;});
 </script>
