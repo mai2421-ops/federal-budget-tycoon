@@ -3344,7 +3344,7 @@ function setupHTML(){const o=(k,v,l)=>`<button class="btn ${SETUP[k]===v?'':'gho
   return `<div class="k">BEFORE YOU START</div><h2>Set up your presidency</h2><p>You can change any of this later in the menu.</p>
   <div class="sec">TEXT SIZE</div><div class="btns">${o('big',false,'Normal')}${o('big',true,'LARGE')}</div>
   <div class="sec">PACE</div><div class="btns">${o('relaxed',false,'Standard')}${o('relaxed',true,'Relaxed · new to games')}</div>
-  <div class="sec">LENGTH</div><div class="btns">${o('quick',false,'Full term · ~40 min')}${o('quick',true,'Quick term · ~12 min')}</div>
+  <div class="sec">LENGTH</div><div class="btns">${o('quick',false,'Full term · ~50 min')}${o('quick',true,'Quick term · ~12 min')}</div>
   <div class="sec">PLAYING WITH KIDS?</div><div class="btns">${o('family',false,'No')}${o('family',true,'Family mode')}</div>
   <div class="btns" style="margin-top:12px"><button class="btn" data-act="setupgo">START MY TERM ▸</button></div>`;}
 let _setupPending=null;
@@ -3416,7 +3416,7 @@ function reportCanvas(){const c=document.createElement('canvas');c.width=1080;c.
   const grd=g.createLinearGradient(0,0,0,1350);grd.addColorStop(0,'#0b1a33');grd.addColorStop(1,'#1d0f2e');g.fillStyle=grd;g.fillRect(0,0,1080,1350);
   g.fillStyle='#ffd36e';g.font='900 54px Barlow Condensed, Impact, sans-serif';g.textAlign='center';g.fillText('FEDERAL BUDGET TYCOON · DC RIDE',540,96);
   g.fillStyle='#fff';g.font='900 96px Barlow Condensed, Impact, sans-serif';g.fillText('PRESIDENTIAL REPORT CARD',540,210);
-  const pl=E?E_PLAT[E.platform]:null,L=E?legacyTitle():['Explorer',''];g.font='700 46px system-ui, sans-serif';g.fillStyle='#bcd3ff';g.fillText(`${pl?pl.e+' '+pl.n:'Free ride'} · ${E?E.yearsIn+' year'+(E.yearsIn===1?'':'s'):''}`,540,290);
+  const pl=E?E_PLAT[E.platform]:null,L=E?legacyTitle():['Explorer',''];g.font='700 46px system-ui, sans-serif';g.fillStyle='#bcd3ff';g.fillText(`${pl?pl.e+' '+pl.n:'Free ride'} · ${E?(G&&G.ended?E.yearsIn+' year'+(E.yearsIn===1?'':'s')+' in office':'Year '+(E.yearsIn+1)+' of the term'):''}`,540,290);
   g.fillStyle='#ffd36e';g.font='900 74px Barlow Condensed, Impact, sans-serif';g.fillText(L[0],540,400);
   const rows=E?[['Approval',Math.round(E.ap)+'%'],['Deficit',fpct(defPctNow(E))+' of GDP'],['Debt',`$${(E.debtTotal/1000).toFixed(1)}T`],['Pledge',E.pledge?(PLEDGES[E.pledge]?PLEDGES[E.pledge].short||PLEDGES[E.pledge].n:'—')+(E.pledgeKept?' ✅':E.pledgeKept===false?' ❌':''):'—'],['Balanced budgets',String(E.balanced||0)],['Landmarks found',`${G.disc.size}/${LANDMARKS.length}`],['Score',scoreE().toLocaleString()]]:[['Landmarks found',`${G?G.disc.size:0}/${LANDMARKS.length}`]];
   let y=500;g.textAlign='left';for(const [k,v] of rows){g.fillStyle='rgba(255,255,255,.08)';g.fillRect(90,y-58,900,84);g.fillStyle='#9fb6d8';g.font='700 40px system-ui, sans-serif';g.fillText(k,120,y);g.fillStyle='#fff';g.font='900 50px Barlow Condensed, Impact, sans-serif';g.textAlign='right';g.fillText(v,960,y);g.textAlign='left';y+=104;}
