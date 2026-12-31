@@ -2957,6 +2957,8 @@ function buildWards(){buildRiverRibbon();WARDGEN=true;const S=420,zr=Object.keys
   // Suitland Parkway to Joint Base Andrews
   for(let i=0;i<SUITLAND.length-1;i++)road(SUITLAND[i][0],SUITLAND[i][1],SUITLAND[i+1][0],SUITLAND[i+1][1],24,{car:true});
   for(let i=0;i<SUITLAND.length-1;i++){const a=SUITLAND[i],b=SUITLAND[i+1];for(let t=0;t<1;t+=.08){const x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;for(const s of[-1,1]){const nx=-(b[1]-a[1]),nz=b[0]-a[0],L=Math.hypot(nx,nz);const tx=x+nx/L*24*s,tz=z+nz/L*24*s;if(okTree(tx,tz,2))tree(tx,tz,'oak',rnd(.9,1.2));}}}
+  {const L=WARD_LM.find(l=>!l.done&&l.n.startsWith('Congress Heights'));if(L){const cx=1615,cz=1445;L.done=1;L.at=[cx,cz];EXCL.push([cx-60,cz-60,cx+60,cz+60]);try{L.f(cx,cz);}catch(e){console.warn(e);}LANDMARKS.push({n:L.n,x:cx,z:cz,r:90});
+    road(cx,cz+30,1735,1400,16,{car:false});}}
   buildAndrews();
   for(const [n,x,z] of WARD_SIGNS)if(inCity(x,z)&&!riverWater(x,z))neonSign(n,x,10,z,Math.max(18,n.length*1.6),'#ffd36e');
   for(const k of['colheights','brookland','takoma','tenley','minnave','anacostia'])stationKiosk(k);
@@ -3300,6 +3302,9 @@ function wardChunkHook(x0,z0,cx,cz){const L=WARD_LM.find(l=>!l.done&&Math.abs(l.
   return 0;}
 function wardFoodTruck(x0,z0,cx){if(_ftWard>=(LITE?6:14)||Math.random()>.35)return;_ftWard++;FT_SPOTS.push({x:cx+70,z:z0+13.4,ry:Math.PI});}
 
+// real Air Force One takeoff clip, with the in-engine flight as the fallback
+try{if(!SCENE_KEYS.includes('af1'))SCENE_KEYS.push('af1');}catch(_){}
+const takeoffAF1__r8=takeoffAF1;takeoffAF1=function(done){if(typeof SCENES_ON!=='undefined'&&SCENES_ON){AIR.af1.userData.stairs.visible=false;playScene('af1','AIR FORCE ONE','Wheels up from Joint Base Andrews',done);}else takeoffAF1__r8(done);};
 function updateR8(dt){updateR8a();nightTip();updateWardBanner();}
 
 // ---------- full reset ----------
